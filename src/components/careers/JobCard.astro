@@ -1,0 +1,85 @@
+---
+/**
+ * One vacancy from jobs.json. "Apply by email" opens a prepared email to the
+ * career address with the job title and reference in the subject.
+ */
+import Icon from '../ui/Icon.astro';
+import type { Job } from '../../lib/data';
+import { site } from '../../lib/data';
+
+interface Props { job: Job; headingLevel?: 'h3' | 'h2'; detailed?: boolean }
+const { job, headingLevel: H = 'h3', detailed = false } = Astro.props;
+
+const location = [job.location.city, job.location.region].filter(Boolean).join(', ');
+const subject = `Job Application | ${job.title} | ${job.id}`;
+const body = [
+  'Dear NorthBridge Consultancy Recruitment Team,',
+  '',
+  `I would like to apply for the ${job.title} position (reference: ${job.id}).`,
+  '',
+  'Full name:',
+  'Phone number:',
+  'Current location:',
+  'Total experience:',
+  'Current or most recent role:',
+  'Notice period:',
+  '',
+  'My resume is attached.',
+  '',
+  'Regards,',
+].join('\r\n');
+const mailto = `mailto:${site.emails.career}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+const fmt = (n: number, c: string) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: c, maximumFractionDigits: 0 }).format(n);
+const salary = job.salary ? `${fmt(job.salary.min, job.salary.currency)} to ${fmt(job.salary.max, job.salary.currency)} per ${job.salary.period === 'YEAR' ? 'year' : 'month'}` : null;
+const closes = new Date(job.validThrough + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<article class="job" id={`job-${job.id}`} data-job data-valid-through={job.validThrough}>
+  <div class="job-head">
+    <H class="job-title">{job.title}</H>
+    {job.hiringOrganization && <p class="job-org">{job.hiringOrganization}</p>}
+  </div>
+  <dl class="job-facts">
+    <div><dt>Location</dt><dd>{location}</dd></div>
+    <div><dt>Work arrangement</dt><dd>{job.workArrangement}</dd></div>
+    <div><dt>Employment type</dt><dd>{job.employmentType}</dd></div>
+    <div><dt>Experience</dt><dd>{job.experience}</dd></div>
+    <div><dt>Industry</dt><dd>{job.industry}</dd></div>
+    {salary && <div><dt>Salary</dt><dd>{salary}</dd></div>}
+  </dl>
+  <p class="job-summary">{job.summary}</p>
+  {detailed && (
+    <details class="job-more">
+      <summary>Responsibilities and requirements</summary>
+      <h4>Responsibilities</h4>
+      <ul>{job.responsibilities.map((r) => <li>{r}</li>)}</ul>
+      <h4>Requirements</h4>
+      <ul>{job.requirements.map((r) => <li>{r}</li>)}</ul>
+    </details>
+  )}
+  <div class="job-foot">
+    <a class="btn btn--candidate btn--small" href={mailto}><Icon name="mail" class="btn-icon" /> Apply by email</a>
+    <p class="job-meta">Reference {job.id}. Applications close {closes}.</p>
+  </div>
+</article>
+
+<style>
+  .job {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    border-radius: var(--radius-l);
+    background: #fff;
+    border: 1px solid var(--line);
+  }
+  .job-title { font-size: var(--step-2); letter-spacing: -0.02em; }
+  .job-org { margin: 0.25rem 0 0; color: var(--slate); }
+  .job-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 0.75rem 1.25rem; margin: 0; }
+  .job-facts dt { font-size: 0.85rem; color: var(--slate); }
+  .job-facts dd { margin: 0; font-weight: 600; }
+  .job-summary { margin: 0; color: var(--ink); max-width: 64ch; }
+  .job-more summary { cursor: pointer; font-weight: 700; color: var(--lagoon); }
+  .job-more h4 { margin: 1rem 0 0.4rem; font-size: 1rem; }
+  .job-more ul { padding-left: 1.2rem; display: grid; gap: 0.3rem; }
+  .job-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+  .job-meta { margin: 0; font-size: 0.9rem; color: var(--slate); }
+</style>

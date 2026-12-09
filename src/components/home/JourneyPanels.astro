@@ -1,0 +1,132 @@
+---
+/** "Choose your journey": two large panels, one per audience. */
+import Icon from '../ui/Icon.astro';
+---
+<section class="band band--light journeys" aria-labelledby="journeys-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="journeys-title">Two ambitions. One powerful connection.</h2>
+      <p class="lede">Whether you are building a team or taking the next step in your career, start where it makes sense for you.</p>
+    </div>
+
+    <div class="panels">
+      <article class="panel panel--employer">
+        <svg class="panel-art" viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+          <path pathLength="1" d="M40 260H360M60 260V70M80 260V70M60 70H80M70 80L200 260M70 110L170 260M70 140L140 260M70 170L110 260M70 80L330 250" />
+          <circle cx="70" cy="70" r="6" />
+        </svg>
+        <div class="panel-body">
+          <p class="panel-who">For employers</p>
+          <h3>Build the team that builds your future.</h3>
+          <p class="panel-text">Connect with professionals who align with your organization's requirements, ambitions and business objectives.</p>
+          <ul class="panel-list">
+            <li><Icon name="document" size={20} /> Share a structured hiring brief by email</li>
+            <li><Icon name="layers" size={20} /> Explore our recruitment services</li>
+            <li><Icon name="building" size={20} /> See the industries we recruit for</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn--employer btn--large" href="/hire-talent">Hire Talent <Icon name="arrow" class="btn-icon" /></a>
+            <a class="link link--employer panel-link" href="/employers">How we work with employers</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel panel--candidate">
+        <svg class="panel-art" viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+          <path pathLength="1" d="M40 260H120V215H190V170H260V125H330V80" />
+          <path pathLength="1" d="M40 260C140 250 230 190 330 80" class="panel-art-curve" />
+          <circle cx="330" cy="80" r="6" />
+        </svg>
+        <div class="panel-body">
+          <p class="panel-who">For candidates</p>
+          <h3>Your ambition deserves the right opportunity.</h3>
+          <p class="panel-text">Explore meaningful career possibilities aligned with your skills, experience and professional aspirations.</p>
+          <ul class="panel-list">
+            <li><Icon name="mail" size={20} /> Email your resume to our recruitment team</li>
+            <li><Icon name="compass" size={20} /> See the areas we recruit for</li>
+            <li><Icon name="chat" size={20} /> Read practical career guidance</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn--candidate btn--large" href="/careers">Find a Job <Icon name="arrow" class="btn-icon" /></a>
+            <a class="link link--candidate panel-link" href="/candidates">How we work with candidates</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .panels { display: grid; gap: 1.25rem; }
+  .panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 36rem;
+    padding: clamp(1.5rem, 3.5vw, 3rem);
+    border-radius: var(--radius-l);
+    transition: flex-grow 0.6s var(--ease-out), box-shadow 0.4s;
+  }
+  .panel--employer {
+    color: var(--on-dark);
+    background:
+      linear-gradient(transparent 0 calc(100% - 1px), rgba(127, 156, 255, 0.09) calc(100% - 1px)) 0 0 / 100% 40px,
+      linear-gradient(90deg, transparent 0 calc(100% - 1px), rgba(127, 156, 255, 0.09) calc(100% - 1px)) 0 0 / 40px 100%,
+      linear-gradient(160deg, #13306a, var(--ocean) 55%, var(--midnight));
+  }
+  .panel--candidate {
+    color: var(--ink);
+    background:
+      radial-gradient(80% 70% at 100% 0%, var(--lagoon-tint), transparent 70%),
+      #fff;
+    border: 1px solid var(--line);
+  }
+  .panel-art {
+    align-self: flex-end;
+    width: min(62%, 19rem);
+    margin-bottom: auto;
+    padding-bottom: 2rem;
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .panel--employer .panel-art { stroke: #7f9cff; opacity: 0.65; }
+  .panel--employer .panel-art circle { fill: var(--champagne); stroke: none; }
+  .panel--candidate .panel-art { stroke: var(--lagoon); opacity: 0.55; }
+  .panel--candidate .panel-art circle { fill: var(--champagne-deep); stroke: none; }
+  .panel-art-curve { stroke-dasharray: 4 7; }
+  .panel-body { display: grid; gap: 1rem; max-width: 34rem; }
+  .panel-who { margin: 0; font-weight: 700; font-size: 0.95rem; }
+  .panel--employer .panel-who { color: #a9bcff; }
+  .panel--candidate .panel-who { color: var(--lagoon); }
+  .panel h3 { font-size: var(--step-4); letter-spacing: -0.035em; line-height: 1.08; }
+  .panel-text { margin: 0; font-size: var(--step-1); }
+  .panel--employer .panel-text { color: var(--on-dark-muted); }
+  .panel--candidate .panel-text { color: var(--slate); }
+  .panel-list { list-style: none; display: grid; gap: 0.55rem; margin: 0.25rem 0 0.75rem; }
+  .panel-list li { display: grid; grid-template-columns: 1.6rem 1fr; gap: 0.5rem; align-items: center; font-weight: 600; }
+  .panel--employer .panel-list :global(svg) { color: #a9bcff; }
+  .panel--candidate .panel-list :global(svg) { color: var(--lagoon); }
+  .panel-link { margin-left: 0.5rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .panel-art path:not(.panel-art-curve) { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.2s var(--ease-in-out); }
+    .panel:hover .panel-art path:not(.panel-art-curve) { animation: redraw 1.4s var(--ease-in-out); }
+  }
+  @keyframes redraw { 0% { stroke-dashoffset: 1; } 100% { stroke-dashoffset: 0; } }
+
+  @media (min-width: 900px) {
+    .panels { display: flex; gap: 1.25rem; }
+    .panel { flex: 1 1 0; }
+    .panels:hover .panel:hover { flex-grow: 1.18; }
+    .panel--employer:hover { box-shadow: 0 40px 80px -40px rgba(49, 94, 251, 0.55); }
+    .panel--candidate:hover { box-shadow: 0 40px 80px -40px rgba(10, 111, 128, 0.35); }
+  }
+  @media (max-width: 899px) {
+    .panel { min-height: 0; }
+    .panel-art { width: 11rem; padding-bottom: 1rem; }
+  }
+</style>

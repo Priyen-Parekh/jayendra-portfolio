@@ -1,0 +1,110 @@
+---
+/** Challenges on both sides of hiring, each paired with how NorthBridge approaches it. */
+interface Props { only?: 'employers' | 'candidates'; headingLevel?: 'h2' | 'h3' }
+const { only } = Astro.props;
+
+const employers = [
+  { c: 'Hiring takes too long', a: 'We take on sourcing, first-round screening and interview coordination, so your team spends its time on decisions.' },
+  { c: 'Irrelevant applications', a: 'Profiles are screened against a brief we agree with you before anyone is shared.' },
+  { c: 'Hard-to-fill positions', a: 'We look beyond active job seekers and discuss openly where a requirement may need to flex.' },
+  { c: 'Limited access to qualified professionals', a: 'We search professional networks and approach people who may not be applying anywhere.' },
+  { c: 'Interview coordination', a: 'We schedule rounds, relay feedback and keep candidates informed between stages.' },
+  { c: 'Candidates who do not fit the business', a: 'We ask about the business context, not just the job description, and screen for it.' },
+];
+const candidates = [
+  { c: 'Finding relevant jobs', a: 'Share your preferences once, and we consider your profile for relevant requirements as they arise.' },
+  { c: 'Limited access to recruiters', a: 'Our career email reaches our recruitment team directly, not an automated job portal.' },
+  { c: 'Unclear application processes', a: 'Before your profile is shared, we explain the role, the process and what happens next.' },
+  { c: 'Changing careers', a: 'We talk through transferable experience and which roles could be a realistic next step.' },
+  { c: 'Explaining your strengths', a: 'Our career inquiry builder and articles help you present your experience clearly.' },
+];
+const sides = [
+  { key: 'employers', title: 'What employers tell us', items: employers, cls: 'employer' },
+  { key: 'candidates', title: 'What candidates tell us', items: candidates, cls: 'candidate' },
+].filter((s) => !only || s.key === only);
+---
+<section class="band band--mist challenges" aria-labelledby={`challenges-title-${only ?? 'all'}`}>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id={`challenges-title-${only ?? 'all'}`}>{only === 'employers' ? 'Typical hiring challenges, and how we approach them.' : only === 'candidates' ? 'Common job search challenges, and how we help.' : 'The right connection changes everything.'}</h2>
+      <p class="lede">
+        No recruiter can guarantee a hire or a job. What we offer is a structured, honest approach to the problems
+        that slow hiring down on both sides.
+      </p>
+    </div>
+    <div class:list={['ledgers', { 'ledgers--single': sides.length === 1 }]}>
+      {sides.map((side) => (
+        <div class:list={['ledger', `ledger--${side.cls}`]}>
+          {!only && <h3 class="ledger-title">{side.title}</h3>}
+          <ul role="list">
+            {side.items.map((item) => (
+              <li class="row">
+                <p class="row-challenge">{item.c}</p>
+                <span class="row-span" aria-hidden="true"></span>
+                <p class="row-answer"><span class="visually-hidden">Our approach: </span>{item.a}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ledgers { display: grid; gap: var(--space-xl); }
+  .ledger-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: var(--step-2);
+    margin-bottom: 1rem;
+  }
+  .ledger-title::before { content: ''; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--signal); }
+  .ledger--candidate .ledger-title::before { background: var(--lagoon); }
+  .ledger ul { list-style: none; }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .row-challenge {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step-1);
+    letter-spacing: -0.015em;
+  }
+  .row-answer { margin: 0; color: var(--slate); }
+  .row-span { display: none; }
+  .row:hover .row-span { background: var(--signal); }
+  .ledger--candidate .row:hover .row-span { background: var(--lagoon); }
+
+  @media (min-width: 720px) {
+    .row { grid-template-columns: minmax(0, 0.8fr) 3rem minmax(0, 1.2fr); align-items: center; gap: 1rem; }
+    .row-span {
+      display: block;
+      height: 1px;
+      background: color-mix(in srgb, var(--ink) 25%, transparent);
+      position: relative;
+      transition: background 0.3s;
+    }
+    .row-span::after {
+      content: '';
+      position: absolute;
+      right: -3px;
+      top: -3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--champagne-deep);
+    }
+  }
+  @media (min-width: 1100px) {
+    .ledgers:not(.ledgers--single) { grid-template-columns: 1fr 1fr; gap: var(--space-xl) clamp(2rem, 4vw, 4rem); }
+    .ledgers:not(.ledgers--single) .row { grid-template-columns: 1fr; gap: 0.35rem; }
+    .ledgers:not(.ledgers--single) .row-span { display: none; }
+  }
+</style>

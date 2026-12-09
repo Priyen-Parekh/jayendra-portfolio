@@ -1,0 +1,28 @@
+---
+/** One step of a multi-step inquiry form. Steps after the first start hidden. */
+interface Props {
+  index: number;
+  title: string;
+  heading: string;
+  intro?: string;
+  total: number;
+  cols?: 1 | 2;
+}
+const { index, title, heading, intro, total, cols = 2 } = Astro.props;
+---
+<section class="step" data-step={index} data-title={title} hidden={index > 0 ? true : undefined} aria-labelledby={`step-h-${title.replace(/\W+/g, '-').toLowerCase()}`}>
+  <div class="step-head">
+    <p class="step-count">Step {index + 1} of {total}</p>
+    <h3 id={`step-h-${title.replace(/\W+/g, '-').toLowerCase()}`} data-step-heading tabindex="-1">{heading}</h3>
+    {intro && <p class="step-intro">{intro}</p>}
+  </div>
+  <div class:list={['form-grid', { 'form-grid--2': cols === 2 }]}>
+    <slot />
+  </div>
+  <div class="step-nav" data-step-nav>
+    {index > 0 && <button type="button" class="btn btn--ghost" data-back>Back</button>}
+    <button type="button" class="btn btn--dark-step" data-next>
+      {index === total - 2 ? 'Review inquiry' : 'Continue'}
+    </button>
+  </div>
+</section>

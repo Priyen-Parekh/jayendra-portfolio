@@ -1,0 +1,80 @@
+---
+/**
+ * Inner-page hero: headline and lede on the left, an architectural bridge
+ * elevation on the right. Each page family uses its own bridge type.
+ */
+import BridgeArt from './ui/BridgeArt.astro';
+
+interface Props {
+  title: string;
+  lede?: string;
+  kicker?: string;
+  audience?: 'employer' | 'candidate' | 'brand';
+  bridge?: 'arch' | 'cable' | 'truss' | 'suspension' | 'beam' | 'broken';
+  compact?: boolean;
+}
+const { title, lede, kicker, audience = 'brand', bridge = 'beam', compact = false } = Astro.props;
+---
+<section class:list={['page-hero', 'band--dark', `page-hero--${audience}`, { 'page-hero--compact': compact }]} data-hero>
+  <div class="wrap page-hero-grid">
+    <div class="page-hero-copy">
+      {kicker && <p class:list={['kicker', `kicker--${audience}`]}>{kicker}</p>}
+      <h1>{title}</h1>
+      {lede && <p class="page-hero-lede">{lede}</p>}
+      {Astro.slots.has('default') && <div class="page-hero-actions"><slot /></div>}
+    </div>
+    {!compact && (
+      <div class="page-hero-art">
+        <BridgeArt type={bridge} />
+      </div>
+    )}
+  </div>
+  <div class="page-hero-rule" aria-hidden="true"></div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    padding: clamp(2.5rem, 6vw, 5.5rem) 0 clamp(3rem, 6vw, 5rem);
+    overflow: hidden;
+    background:
+      radial-gradient(60% 80% at 85% 40%, color-mix(in srgb, var(--signal) 16%, transparent), transparent 70%),
+      var(--midnight);
+  }
+  .page-hero--candidate {
+    background:
+      radial-gradient(60% 80% at 85% 40%, color-mix(in srgb, var(--glacier) 13%, transparent), transparent 70%),
+      var(--midnight);
+  }
+  .page-hero--brand {
+    background:
+      radial-gradient(60% 80% at 85% 40%, color-mix(in srgb, var(--champagne) 10%, transparent), transparent 70%),
+      var(--midnight);
+  }
+  .page-hero-grid { display: grid; gap: var(--space-xl); align-items: center; }
+  .page-hero-copy { position: relative; z-index: 1; }
+  .page-hero h1 { font-size: var(--step-5); max-width: 15ch; }
+  .page-hero--compact h1 { max-width: 22ch; }
+  .page-hero-lede {
+    margin-top: 1.5rem;
+    max-width: 56ch;
+    font-size: var(--step-1);
+    color: var(--on-dark-muted);
+  }
+  .page-hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .page-hero-art { color: var(--on-dark); opacity: 0.95; }
+  .page-hero--employer .page-hero-art :global(.ba-cable) { stroke: #7f9cff; }
+  .page-hero-rule {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--ocean-line) 20%, var(--ocean-line) 80%, transparent);
+  }
+  @media (min-width: 960px) {
+    .page-hero-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+    .page-hero--compact .page-hero-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 959px) {
+    .page-hero-art { max-width: 560px; margin-top: -0.5rem; }
+  }
+</style>

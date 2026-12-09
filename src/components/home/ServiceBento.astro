@@ -1,0 +1,134 @@
+---
+/**
+ * Services, laid out by weight: the first published service gets the large
+ * tile. Tiles are generated from services.json, so unpublished services
+ * never appear. A final tile links to the service recommendation tool.
+ */
+import Icon from '../ui/Icon.astro';
+import BridgeArt from '../ui/BridgeArt.astro';
+import { services } from '../../lib/data';
+
+interface Props { title?: string; lede?: string; showTool?: boolean }
+const {
+  title = 'Built around the way businesses grow.',
+  lede = 'Recruitment support shaped by the role in front of you: one key hire, a hard-to-find specialist, or help with a hiring process that has stalled.',
+  showTool = true,
+} = Astro.props;
+---
+<section class="band band--light services-band" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="services-title">{title}</h2>
+      <p class="lede">{lede}</p>
+    </div>
+
+    <div class:list={['bento', `bento--${services.length}`]}>
+      {services.map((s, i) => (
+        <article class:list={['tile', i === 0 ? 'tile--lead' : 'tile--light']}>
+          <div class="tile-top">
+            <span class="tile-icon"><Icon name={s.icon} size={26} /></span>
+            <h3><a href={`/services/${s.slug}`} class="tile-link">{s.name}</a></h3>
+            <p class="tile-summary">{s.summary}</p>
+          </div>
+          <ul class="tile-uses" aria-label={`Typical situations for ${s.name}`}>
+            {s.useCases.slice(0, i === 0 ? 4 : 3).map((u) => <li>{u}</li>)}
+          </ul>
+          <span class="tile-more" aria-hidden="true">Explore {s.name.toLowerCase()} <Icon name="arrow" size={18} /></span>
+          <BridgeArt type={s.bridge} animate={false} class="tile-bridge" />
+        </article>
+      ))}
+      {showTool && (
+        <article class="tile tile--tool">
+          <div>
+            <h3>Not sure which service fits?</h3>
+            <p class="tile-summary">Answer four short questions about your requirement. You'll get a suggested approach, and you can email it straight to our team.</p>
+          </div>
+          <a class="btn btn--employer" href="/employers#recommender">Find the right service <Icon name="arrow" class="btn-icon" /></a>
+        </article>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .bento { display: grid; gap: 1rem; }
+  .tile {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 2.6vw, 2.25rem);
+    border-radius: var(--radius-l);
+  }
+  .tile--lead { background: var(--ocean); color: var(--on-dark); }
+  .tile--light { background: #fff; border: 1px solid var(--line); }
+  .tile--tool {
+    background: var(--signal-tint);
+    border: 1px solid color-mix(in srgb, var(--signal) 22%, transparent);
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .tile-top { display: grid; gap: 0.75rem; }
+  .tile-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--radius-m);
+    background: var(--signal-tint);
+    color: var(--signal);
+  }
+  .tile--lead .tile-icon { background: rgba(127, 156, 255, 0.14); color: #a9bcff; }
+  .tile h3 { font-size: var(--step-3); letter-spacing: -0.03em; line-height: 1.1; }
+  .tile-link { color: inherit; text-decoration: none; }
+  .tile-link::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+  .tile-link:focus-visible { outline: none; }
+  .tile:has(.tile-link:focus-visible) { outline: 3px solid var(--signal); outline-offset: 3px; }
+  .tile--lead:has(.tile-link:focus-visible) { outline-color: var(--glacier); }
+  .tile-summary { margin: 0; color: var(--slate); max-width: 46ch; }
+  .tile--lead .tile-summary { color: var(--on-dark-muted); }
+  .tile-uses { list-style: none; display: grid; gap: 0.4rem; font-size: 0.95rem; }
+  .tile-uses li { display: grid; grid-template-columns: 1rem 1fr; gap: 0.5rem; }
+  .tile-uses li::before { content: ''; width: 6px; height: 6px; margin-top: 0.6em; border-radius: 50%; background: var(--signal); }
+  .tile--lead .tile-uses li::before { background: var(--champagne); }
+  .tile-more {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 700;
+    color: var(--signal-deep);
+  }
+  .tile--lead .tile-more { color: #a9bcff; }
+  .tile-more :global(svg) { transition: transform 0.3s var(--ease-out); }
+  .tile:hover .tile-more :global(svg) { transform: translateX(4px); }
+  .tile :global(.tile-bridge) {
+    position: absolute;
+    right: -6%;
+    bottom: -8%;
+    width: 78%;
+    z-index: -1;
+    opacity: 0.16;
+    pointer-events: none;
+  }
+  .tile--light :global(.tile-bridge) { color: var(--ink); --glacier: var(--signal); opacity: 0.1; }
+  .tile--lead :global(.tile-bridge) { opacity: 0.32; width: 92%; }
+
+  @media (min-width: 760px) {
+    .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .tile { grid-column: span 3; }
+    .tile--tool { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+    .bento--1 .tile--lead { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1100px) {
+    .bento--3 .tile--lead,
+    .bento--5 .tile--lead { grid-row: span 2; min-height: 34rem; }
+    .bento--3 .tile--light { min-height: 16rem; }
+    .bento--4 .tile,
+    .bento--6 .tile:not(.tile--tool) { grid-column: span 2; }
+    .bento--4 .tile--lead { grid-column: span 4; }
+    .bento--2 .tile--tool { grid-column: 1 / -1; }
+  }
+</style>

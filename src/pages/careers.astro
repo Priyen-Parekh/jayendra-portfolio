@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/ui/Icon.astro';
+import JobCard from '../components/careers/JobCard.astro';
+import NoVacancies from '../components/careers/NoVacancies.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { absoluteUrl, careerAreas, jobs, site } from '../lib/data';
+
+/**
+ * JobPosting structured data is generated only for real, published,
+ * unexpired vacancies in jobs.json. With no vacancies, none is output.
+ */
+const jobLd = jobs.map((job) => ({
+  '@context': 'https://schema.org',
+  '@type': 'JobPosting',
+  title: job.title,
+  description: `<p>${job.summary}</p><h3>Responsibilities</h3><ul>${job.responsibilities.map((r) => `<li>${r}</li>`).join('')}</ul><h3>Requirements</h3><ul>${job.requirements.map((r) => `<li>${r}</li>`).join('')}</ul>`,
+  identifier: { '@type': 'PropertyValue', name: site.name, value: job.id },
+  datePosted: job.datePosted,
+  validThrough: `${job.validThrough}T23:59:59+05:30`,
+  employmentType: job.employmentType.toUpperCase().replace('-', '_'),
+  hiringOrganization: job.hiringOrganization
+    ? { '@type': 'Organization', name: job.hiringOrganization }
+    : { '@type': 'Organization', name: site.name, sameAs: site.url },
+  jobLocation: {
+    '@type': 'Place',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: job.location.city,
+      ...(job.location.region ? { addressRegion: job.location.region } : {}),
+      addressCountry: job.location.country,
+    },
+  },
+  ...(job.workArrangement === 'Remote' ? { jobLocationType: 'TELECOMMUTE' } : {}),
+  ...(job.salary
+    ? { baseSalary: { '@type': 'MonetaryAmount', currency: job.salary.currency, value: { '@type': 'QuantitativeValue', minValue: job.salary.min, maxValue: job.salary.max, unitText: job.salary.period } } }
+    : {}),
+  directApply: false,
+  url: absoluteUrl(`/careers#job-${job.id}`),
+}));
+---
+<BaseLayout
+  title="Careers: Current Openings and Career Areas"
+  description="Current openings and the career areas NorthBridge Consultancy recruits for. Share your resume at career@northbridge.fit for relevant roles."
+  path="/careers"
+  breadcrumbs={[{ name: 'For candidates', href: '/candidates' }, { name: 'Careers', href: '/careers' }]}
+  structuredData={jobLd}
+>
+  <PageHero
+    title="Find your next opportunity."
+    lede="Current openings appear below when we are recruiting for them. You can share your resume at any time, and we'll consider you for relevant roles as they come up."
+    audience="candidate"
+    kicker="Careers"
+    bridge="suspension"
+  >
+    <a class="btn btn--candidate btn--large" href="/submit-resume">Submit Your Resume <Icon name="arrow" class="btn-icon" /></a>
+  </PageHero>
+
+  <section class="band band--mist" id="openings" aria-labelledby="openings-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="openings-title">Current openings</h2>
+        <p class="lede">Each opening shows its location, experience and closing date. Apply by email with your resume attached.</p>
+      </div>
+      {jobs.length > 0 ? (
+        <>
+          <div class="jobs" data-jobs>
+            {jobs.map((job) => <JobCard job={job} detailed />)}
+          </div>
+          <div data-jobs-empty hidden><NoVacancies /></div>
+        </>
+      ) : (
+        <NoVacancies />
+      )}
+    </div>
+  </section>
+
+  <section class="band band--white" aria-labelledby="career-areas-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="career-areas-title">Career areas we recruit for.</h2>
+        <p class="lede">Not seeing a matching opening? These are the functions we recruit for most often. Share your resume and tell us which area interests you.</p>
+      </div>
+      <ul class="areas" role="list">
+        {careerAreas.map((a) => (
+          <li class="area">
+            <h3>{a.name}</h3>
+            <p>{a.text}</p>
+            <p class="area-eg">For example: {a.examples.join(', ')}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--light" aria-labelledby="apply-title">
+    <div class="wrap apply">
+      <h2 id="apply-title">How to apply</h2>
+      <ol class="apply-steps">
+        <li><strong>Prepare your resume.</strong> Make sure it is current and saved as a PDF.</li>
+        <li><strong>Email us.</strong> Apply for a listed opening with its "Apply by email" button, or prepare a career inquiry for future roles.</li>
+        <li><strong>Attach your resume and send.</strong> This website never uploads or stores resumes. Your email goes straight to our recruitment team.</li>
+        <li><strong>We get in touch</strong> when your profile matches a requirement. Sharing a resume does not guarantee an interview or employment.</li>
+      </ol>
+      <div class="btn-row">
+        <a class="btn btn--candidate" href="/submit-resume">Prepare a career inquiry</a>
+        <a class="btn btn--ghost" href="/insights#for-candidates">Read career guidance</a>
+      </div>
+    </div>
+  </section>
+
+  <FinalCta focus="candidate" />
+</BaseLayout>
+
+<script>
+  import '../scripts/jobs';
+</script>
+
+<style>
+  .jobs { display: grid; gap: 1rem; }
+  .areas { list-style: none; display: grid; gap: 1rem; }
+  .area { padding: 1.5rem; border-radius: var(--radius-m); border: 1px solid var(--line); background: var(--porcelain); display: grid; gap: 0.4rem; align-content: start; }
+  .area h3 { font-size: var(--step-1); }
+  .area p { margin: 0; color: var(--slate); }
+  .area-eg { font-size: 0.92rem; }
+  .apply { display: grid; gap: 1.5rem; max-width: 52rem; }
+  .apply-steps { display: grid; gap: 0.9rem; padding-left: 1.4rem; font-size: var(--step-1); }
+  .apply-steps li::marker { color: var(--lagoon); font-weight: 700; }
+  @media (min-width: 720px) { .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .areas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

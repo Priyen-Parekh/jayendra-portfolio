@@ -1,0 +1,12 @@
+[
+  { "name": "Technology", "text": "Software, data, infrastructure and IT support roles.", "examples": ["Developers", "QA engineers", "IT support"] },
+  { "name": "Finance and banking", "text": "Relationship, credit, accounts and operations roles in banks, NBFCs and finance teams.", "examples": ["Relationship managers", "Credit analysts", "Accounts executives"] },
+  { "name": "Engineering", "text": "Design, site, service and technical roles across disciplines.", "examples": ["Site engineers", "Service engineers", "Design engineers"] },
+  { "name": "Sales", "text": "Field, channel, inside and key account sales across industries.", "examples": ["Sales officers", "Area sales managers", "Key account managers"] },
+  { "name": "Marketing", "text": "Trade, brand and digital marketing roles.", "examples": ["Trade marketing executives", "Marketing coordinators"] },
+  { "name": "Operations", "text": "Process, administration and business operations roles.", "examples": ["Operations executives", "MIS executives", "Administrators"] },
+  { "name": "Manufacturing", "text": "Production, maintenance, quality and plant support roles.", "examples": ["Production supervisors", "Maintenance technicians", "Quality inspectors"] },
+  { "name": "Pharmaceutical", "text": "Quality, production, documentation and pharmaceutical sales roles.", "examples": ["QC chemists", "QA officers", "Medical representatives"] },
+  { "name": "Customer service", "text": "Voice, chat and email support, and customer success roles.", "examples": ["Support associates", "Team leaders", "Quality analysts"] },
+  { "name": "Management", "text": "Team leadership and managerial roles across functions.", "examples": ["Branch managers", "Operations managers", "Team leads"] }
+]

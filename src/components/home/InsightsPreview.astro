@@ -1,0 +1,31 @@
+---
+/** Latest articles. Renders nothing if there are no published articles. */
+import ArticleCard from '../insights/ArticleCard.astro';
+import { getInsights } from '../../lib/insights';
+
+interface Props { audience?: 'employers' | 'candidates'; title?: string; limit?: number }
+const { audience, title = 'Practical guidance for both sides of hiring.', limit = 3 } = Astro.props;
+const posts = (await getInsights()).filter((p) => !audience || p.data.audience === audience).slice(0, limit);
+---
+{posts.length > 0 && (
+  <section class="band band--light insights-band" aria-labelledby={`insights-title-${audience ?? 'all'}`}>
+    <div class="wrap">
+      <div class="insights-head">
+        <div class="section-head">
+          <h2 id={`insights-title-${audience ?? 'all'}`}>{title}</h2>
+        </div>
+        <a class="link" href={audience === 'candidates' ? '/insights#for-candidates' : '/insights'}>All articles</a>
+      </div>
+      <div class="insights-grid">
+        {posts.map((post) => <ArticleCard post={post} />)}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .insights-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: var(--space-l); }
+  .insights-head .section-head { margin-bottom: 0; }
+  .insights-grid { display: grid; gap: 1rem; }
+  @media (min-width: 760px) { .insights-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

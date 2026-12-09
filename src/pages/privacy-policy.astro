@@ -1,0 +1,80 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { site } from '../lib/data';
+---
+<LegalLayout
+  title="Privacy Policy"
+  heading="Privacy policy"
+  description="How the NorthBridge Consultancy website handles information: forms run in your browser, nothing is stored on our servers, and you send every email."
+  path="/privacy-policy"
+>
+  <h2>The short version</h2>
+  <ul>
+    <li>This website has no database, no user accounts and no file uploads.</li>
+    <li>The inquiry forms run entirely in your browser. What you type is not sent to or stored on our servers, and is not saved in your browser.</li>
+    <li>When you choose to send an inquiry, your own email application sends it to us. We receive only what you send.</li>
+    <li>We do not use advertising or analytics cookies, and we do not sell personal information.</li>
+  </ul>
+
+  <h2>Who we are</h2>
+  <p>
+    This website is operated by {site.name} ("NorthBridge", "we", "us"), a recruitment consultancy. You can contact us about
+    privacy at <a href={`mailto:${site.emails.client}`}>{site.emails.client}</a> or, if you are a candidate,
+    <a href={`mailto:${site.emails.career}`}>{site.emails.career}</a>.
+  </p>
+
+  <h2>How the inquiry forms work</h2>
+  <p>
+    The hiring brief, career inquiry, contact and service guide tools on this website help you write a well-organized email.
+    Your answers are processed by JavaScript in your browser to build the email text. They are not transmitted to this website's
+    servers, not written to cookies, local storage or any other browser storage, and they are cleared when you leave or reload the page.
+  </p>
+  <p>
+    When you select the button to open your email, your device opens your default email application with the draft. Nothing is sent
+    until you choose to send it. If you use a copy button, the text is placed on your device's clipboard, which only you control.
+  </p>
+
+  <h2>Information we receive by email</h2>
+  <p>When you email us, we receive the contents of your message, any attachments (such as a resume or job description) and your email address. We use this information to:</p>
+  <ul>
+    <li>reply to your inquiry;</li>
+    <li>for employers, understand and work on your hiring requirements;</li>
+    <li>for candidates, consider your profile for relevant opportunities and contact you about them.</li>
+  </ul>
+  <p>
+    We share a candidate's details with a prospective employer only after discussing the specific opportunity with the candidate.
+    Emails are stored in our email service, which is operated by our email provider on our behalf.
+  </p>
+
+  <h2>How long we keep it</h2>
+  <p>
+    We keep emails and resumes only for as long as they are useful for the purpose you shared them for, or as required by law.
+    You can ask us to delete your information at any time.
+  </p>
+
+  <h2>Your choices and rights</h2>
+  <p>
+    You can ask us what information we hold about you, ask us to correct it, or ask us to delete it, by emailing the address you
+    originally wrote to. You can also ask us to stop considering your profile for opportunities. Depending on where you live, you may
+    have further rights under applicable data protection law.
+  </p>
+
+  <h2>Website hosting and technical logs</h2>
+  <p>
+    Like any website, our hosting provider processes technical information, such as IP addresses and the pages requested, to deliver
+    the website and protect it from abuse. We do not use this information to identify visitors. Fonts and images are served from this
+    website, not from third-party services.
+  </p>
+
+  <h2>Cookies</h2>
+  <p>This website does not set cookies. If that changes, for example if analytics are added, this policy will be updated first.</p>
+
+  <h2>Sending sensitive information</h2>
+  <p>
+    Please do not include identity document numbers, bank details or other sensitive personal information in your inquiry. We do not
+    need them at the inquiry stage.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>We may update this policy when the website or our practices change. The date at the top of this page shows the latest version.</p>
+</LegalLayout>

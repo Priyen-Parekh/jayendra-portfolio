@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/ui/Icon.astro';
+import Challenges from '../components/home/Challenges.astro';
+import ProcessSwitcher from '../components/home/ProcessSwitcher.astro';
+import ReadinessChecklist from '../components/tools/ReadinessChecklist.astro';
+import CareerInquiryForm from '../components/forms/CareerInquiryForm.astro';
+import FormAside from '../components/forms/FormAside.astro';
+import FaqList from '../components/faq/FaqList.astro';
+import InsightsPreview from '../components/home/InsightsPreview.astro';
+import FinalCta from '../components/FinalCta.astro';
+import EmailLine from '../components/ui/EmailLine.astro';
+import { careerAreas, faqs, site } from '../lib/data';
+
+const levels = [
+  { title: 'Fresh graduates', text: 'Starting out? Tell us your qualification, the kind of work that interests you and where you can work. Entry-level roles do come up in sales, operations and customer service.' },
+  { title: 'Experienced professionals', text: 'Tell us what you do now, what you want to do next and what would make a move worthwhile.' },
+  { title: 'Managers and leaders', text: 'We handle senior conversations discreetly, and share your profile only for roles you agree to.' },
+  { title: 'Career changers', text: 'Moving into a new function or industry? We can talk through which roles your experience transfers to.' },
+];
+---
+<BaseLayout
+  title="Career Opportunities for Professionals"
+  description="Looking for your next role? Share your resume with NorthBridge Consultancy at career@northbridge.fit to be considered for relevant opportunities."
+  path="/candidates"
+  breadcrumbs={[{ name: 'For candidates', href: '/candidates' }]}
+>
+  <PageHero
+    title="Your talent. Your ambition. Your next opportunity."
+    lede="Share your resume and tell us what you're looking for. When a requirement matches your experience and goals, we'll get in touch to talk it through."
+    audience="candidate"
+    kicker="For candidates"
+    bridge="arch"
+  >
+    <a class="btn btn--candidate btn--large" href="#career-form">Submit Your Resume <Icon name="arrow" class="btn-icon" /></a>
+    <a class="btn btn--ghost btn--large" href="/careers">See career areas</a>
+  </PageHero>
+
+  <section class="band band--light" aria-labelledby="levels-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="levels-title">Wherever you are in your career.</h2>
+        <p class="lede">We recruit for roles from entry level to management. Here's how to get the most from getting in touch.</p>
+      </div>
+      <ul class="levels" role="list">
+        {levels.map((l) => (
+          <li class="level">
+            <h3>{l.title}</h3>
+            <p>{l.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Challenges only="candidates" />
+
+  <section class="band band--white" aria-labelledby="areas-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="areas-title">Areas we recruit for.</h2>
+        <p class="lede">Openings vary over time. These are the functions we recruit for most often.</p>
+      </div>
+      <ul class="area-grid" role="list">
+        {careerAreas.map((a) => (
+          <li class="area">
+            <h3>{a.name}</h3>
+            <p>{a.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ReadinessChecklist />
+  <ProcessSwitcher id="candidate-process" initial="candidates" title="What happens after you get in touch." lede="Six clear stages. Your profile is shared with an employer only after we have discussed the role with you." />
+
+  <section class="band band--mist form-band" id="career-form" aria-labelledby="career-form-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="career-form-title">Share your career profile.</h2>
+        <p class="lede">Answer a few questions and we'll prepare an email to {site.emails.career}. You attach your resume and send it from your own email application.</p>
+      </div>
+      <div class="form-layout">
+        <FormAside
+          audience="candidate"
+          email={site.emails.career}
+          steps={[
+            { title: 'Build your profile', text: 'About you, your experience and the role you want next.' },
+            { title: 'Review it', text: 'Check the summary and the full email text.' },
+            { title: 'Attach your resume', text: 'Your email application opens with the draft. Attach your latest resume and send.' },
+            { title: 'We consider your profile', text: 'We contact you when a relevant opportunity comes up.' },
+          ]}
+          prepare={['Your latest resume as a PDF', 'Notice period', 'Expected compensation range', 'Preferred locations']}
+        />
+        <div class="form-col"><CareerInquiryForm id="candidate-inquiry" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--white" aria-labelledby="cand-faq-title">
+    <div class="wrap faq-two">
+      <div class="faq-side">
+        <h2 id="cand-faq-title">Questions candidates ask.</h2>
+        <p class="muted">Anything else? Email <EmailLine email={site.emails.career} /></p>
+      </div>
+      <FaqList items={faqs.candidates} tone="candidate" />
+    </div>
+  </section>
+
+  <InsightsPreview audience="candidates" title="Career guidance." />
+  <FinalCta focus="candidate" />
+</BaseLayout>
+
+<style>
+  .levels { list-style: none; display: grid; gap: 1rem; }
+  .level { padding: 1.5rem; border-radius: var(--radius-m); background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--lagoon); }
+  .level h3 { font-size: var(--step-1); margin-bottom: 0.4rem; }
+  .level p { margin: 0; color: var(--slate); }
+  .area-grid { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .area { padding: 1.1rem 0; border-bottom: 1px solid var(--line); display: grid; gap: 0.25rem; }
+  .area h3 { font-size: var(--step-1); }
+  .area p { margin: 0; color: var(--slate); }
+  .form-layout { display: grid; gap: var(--space-xl); align-items: start; }
+  .faq-two { display: grid; gap: var(--space-l); }
+  .faq-side { display: grid; gap: 1rem; align-content: start; }
+  .faq-side p { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; }
+  @media (min-width: 720px) {
+    .levels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .area-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+  }
+  @media (min-width: 1040px) {
+    .levels { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .form-layout { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+    .faq-two { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+  }
+</style>

@@ -1,0 +1,121 @@
+{
+  "_help": "Questions shown on the FAQ page, the homepage and the employer and candidate pages. Set published to false to hide a question without deleting it.",
+  "employers": [
+    {
+      "q": "How do I submit hiring requirements?",
+      "a": "Use the hiring brief on our Hire Talent page. It prepares a structured email to client@northbridge.fit, which you review and send from your own email application. You can also email client@northbridge.fit directly. If you have a job description, attach it to the email before sending.",
+      "home": true,
+      "published": true
+    },
+    {
+      "q": "Which industries do you serve?",
+      "a": "We recruit across banking, financial services and NBFCs, information technology, FMCG, KPO and BPO, pharmaceuticals, manufacturing, engineering and technical roles, real estate and construction, and corporate functions. If your industry is not listed, send your requirement and we will tell you honestly whether we can help.",
+      "home": true,
+      "published": true
+    },
+    {
+      "q": "What information should I provide?",
+      "a": "The job title, number of openings, work location, experience range, essential skills, employment type, compensation or budget range and your timeline. A job description helps, as do details about the team, the reporting line and your interview stages.",
+      "home": true,
+      "published": true
+    },
+    {
+      "q": "Can I submit multiple hiring requirements?",
+      "a": "Yes. You can prepare a separate brief for each role, or describe several roles in one email. Separate briefs usually make it easier to discuss each requirement clearly.",
+      "home": false,
+      "published": true
+    },
+    {
+      "q": "How does the recruitment process work?",
+      "a": "We discuss your requirement, agree the candidate profile, identify and screen relevant professionals, share suitable profiles, coordinate interviews and support communication through to joining. Our recruitment process page explains each step.",
+      "home": true,
+      "published": true
+    },
+    {
+      "q": "How can I discuss recruitment fees?",
+      "a": "Fees and terms are agreed with each client before work begins and depend on the role and the scope of support. Email client@northbridge.fit with your requirement and we will discuss them with you.",
+      "home": false,
+      "published": true
+    },
+    {
+      "q": "Can you guarantee that a role will be filled?",
+      "a": "No. Hiring depends on the market, the requirement and the decisions of both employers and candidates, so no honest recruiter can promise a hire. What we can do is understand your requirement properly, search carefully and keep you informed about what we find.",
+      "home": false,
+      "published": true
+    },
+    {
+      "q": "What if the search needs to stay confidential?",
+      "a": "Say so in your email. We will discuss how the role should be described to candidates and what information can be shared at each stage.",
+      "home": false,
+      "published": true
+    }
+  ],
+  "candidates": [
+    {
+      "q": "How do I share my resume?",
+      "a": "Email it to career@northbridge.fit. Our career inquiry form can prepare a structured email for you: your email application opens with your details filled in, and you attach your resume before sending. This website does not upload or store resumes.",
+      "home": true,
+      "published": true
+    },
+    {
+      "q": "Can fresh graduates contact NorthBridge?",
+      "a": "Yes. Share your qualification, skills, internships or projects and the kind of role you are looking for. Some roles we recruit for are open to fresh graduates; others need specific experience.",
+      "home": true,
+      "published": true
+    },
+    {
+      "q": "Can experienced professionals apply?",
+      "a": "Yes. Include your current role, total experience, key skills, notice period and the kind of move you are considering. The more specific you are, the easier it is to match your profile to relevant requirements.",
+      "home": false,
+      "published": true
+    },
+    {
+      "q": "How can I learn about opportunities?",
+      "a": "When we publish current openings, they appear on our Careers page. Many roles are discussed directly with candidates whose profiles match, so sharing your resume with career@northbridge.fit is the best way to be considered.",
+      "home": true,
+      "published": true
+    },
+    {
+      "q": "Does submitting a resume guarantee a job?",
+      "a": "No. Sharing your resume does not guarantee an interview or a job offer. If your profile matches a requirement we are working on, a member of our team may contact you to discuss it.",
+      "home": true,
+      "published": true
+    },
+    {
+      "q": "How do I contact the recruitment team?",
+      "a": "Email career@northbridge.fit for anything related to your career or a job application. Employers with hiring requirements should email client@northbridge.fit.",
+      "home": false,
+      "published": true
+    },
+    {
+      "q": "How do I update or remove the information I sent?",
+      "a": "Email career@northbridge.fit from the address you used before and tell us what you would like updated or deleted. Our privacy policy explains how emailed information is handled.",
+      "home": false,
+      "published": true
+    },
+    {
+      "q": "Do you charge candidates a fee?",
+      "a": "No. NorthBridge does not charge candidates for recruitment services. If anyone asks you for money in NorthBridge's name, do not pay, and email career@northbridge.fit.",
+      "home": false,
+      "published": false,
+      "_note": "Publish only after NorthBridge confirms this policy."
+    }
+  ],
+  "general": [
+    {
+      "q": "Is NorthBridge a job portal?",
+      "a": "No. NorthBridge is a recruitment consultancy. This website has no accounts, application tracking or resume uploads. Employers and candidates contact our team directly by email.",
+      "published": true
+    },
+    {
+      "q": "Why do the forms open my email application?",
+      "a": "So that you stay in control. The forms only help you organize your details into a clear email. Nothing is sent or stored by this website: you review the draft, attach any documents and send it yourself.",
+      "published": true
+    },
+    {
+      "q": "The email application did not open. What can I do?",
+      "a": "Some devices have no default email application set up. Use the Copy email button to copy the prepared text, then paste it into a new message to the address shown, from whichever email service you use.",
+      "published": true
+    }
+  ]
+}

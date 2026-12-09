@@ -1,0 +1,178 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/ui/Icon.astro';
+import FaqList from '../../components/faq/FaqList.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { industries, servicesFor, site, type Industry } from '../../lib/data';
+
+export const getStaticPaths = (() => industries.map((industry) => ({ params: { slug: industry.slug }, props: { industry } }))) satisfies GetStaticPaths;
+
+interface Props { industry: Industry }
+const { industry } = Astro.props;
+const svc = servicesFor(industry);
+const others = industries.filter((i) => i.slug !== industry.slug);
+const faqLd = industry.faqs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: industry.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    }
+  : null;
+const careerMail = `mailto:${site.emails.career}?subject=${encodeURIComponent(`Career Inquiry | ${industry.shortName}`)}`;
+---
+<BaseLayout
+  title={industry.metaTitle}
+  description={industry.metaDescription}
+  path={`/industries/${industry.slug}`}
+  breadcrumbs={[{ name: 'Industries', href: '/industries' }, { name: industry.name, href: `/industries/${industry.slug}` }]}
+  structuredData={faqLd ? [faqLd] : []}
+>
+  <PageHero title={`Recruitment for ${industry.name}`} lede={industry.intro} audience="brand" kicker="Industry" bridge={industry.bridge}>
+    <a class="btn btn--employer btn--large" href={`/hire-talent?industry=${encodeURIComponent(industry.name)}#brief`}>Share a Requirement <Icon name="arrow" class="btn-icon" /></a>
+    <a class="btn btn--ghost btn--large" href="#for-candidates">For candidates</a>
+  </PageHero>
+
+  <section class="band band--light" aria-labelledby="ind-challenges">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="ind-challenges">What makes hiring in {industry.shortName} difficult.</h2>
+        <p class="lede">{industry.summary}</p>
+      </div>
+      <ul class="challenge-grid" role="list">
+        {industry.challenges.map((c) => (
+          <li class="challenge">
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--white" aria-labelledby="ind-roles">
+    <div class="wrap roles">
+      <div>
+        <h2 id="ind-roles">Roles we recruit for.</h2>
+        <p class="muted">Examples, not a complete list. If your requirement is close to these, we can help.</p>
+      </div>
+      <div class="roles-body">
+        <h3>Hiring areas</h3>
+        <ul class="chip-list" role="list">{industry.categories.map((c) => <li class="chip">{c}</li>)}</ul>
+        <h3>Typical roles</h3>
+        <ul class="role-list" role="list">{industry.roles.map((r) => <li>{r}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--ocean" aria-labelledby="ind-approach">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="ind-approach">How we approach it.</h2>
+      </div>
+      <ol class="approach">
+        {industry.approach.map((a, i) => (
+          <li>
+            <span class="approach-n">Step {i + 1}</span>
+            <h3>{a.title}</h3>
+            <p>{a.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {svc.length > 0 && (
+    <section class="band band--mist" aria-labelledby="ind-services">
+      <div class="wrap">
+        <div class="section-head"><h2 id="ind-services">Relevant services.</h2></div>
+        <ul class="svc-links" role="list">
+          {svc.map((s) => (
+            <li>
+              <a href={`/services/${s.slug}`}>
+                <span class="svc-icon"><Icon name={s.icon} size={24} /></span>
+                <span class="svc-name">{s.name}</span>
+                <span class="svc-note">{s.navNote}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="band band--white" id="for-candidates" aria-labelledby="ind-candidates">
+    <div class="wrap cand">
+      <div>
+        <h2 id="ind-candidates">Working in {industry.shortName}?</h2>
+        <p class="lede muted">{industry.candidateNote}</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--candidate" href="/submit-resume">Prepare a career inquiry</a>
+        <a class="btn btn--ghost" href={careerMail}><Icon name="mail" class="btn-icon" /> Email Your Resume</a>
+      </div>
+    </div>
+  </section>
+
+  {industry.faqs.length > 0 && (
+    <section class="band band--light" aria-labelledby="ind-faq">
+      <div class="wrap faq-two">
+        <h2 id="ind-faq">Questions about {industry.shortName} hiring.</h2>
+        <FaqList items={industry.faqs} />
+      </div>
+    </section>
+  )}
+
+  <section class="band band--white" aria-labelledby="ind-others">
+    <div class="wrap">
+      <h2 id="ind-others" class="others-title">Other industries</h2>
+      <ul class="chip-list" role="list">
+        {others.map((o) => <li><a class="chip chip--link" href={`/industries/${o.slug}`}>{o.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <FinalCta />
+</BaseLayout>
+
+<style>
+  .challenge-grid { list-style: none; display: grid; gap: 1rem; }
+  .challenge { padding: 1.5rem; border-radius: var(--radius-m); background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--champagne-deep); }
+  .challenge h3 { font-size: var(--step-1); margin-bottom: 0.4rem; }
+  .challenge p { margin: 0; color: var(--slate); }
+  .roles, .cand, .faq-two { display: grid; gap: var(--space-l); }
+  .roles-body { display: grid; gap: 1rem; }
+  .roles-body h3 { font-size: 1rem; font-family: var(--font-body); font-weight: 700; }
+  .role-list { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .role-list li { padding: 0.7rem 0; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .approach { list-style: none; display: grid; gap: 1rem; }
+  .approach li { padding: 1.5rem; border-radius: var(--radius-m); border: 1px solid var(--ocean-line); background: rgba(255, 255, 255, 0.03); display: grid; gap: 0.4rem; align-content: start; }
+  .approach-n { font-weight: 700; color: var(--glacier); font-size: 0.9rem; }
+  .approach h3 { font-size: var(--step-1); color: var(--on-dark); }
+  .approach p { margin: 0; color: var(--on-dark-muted); }
+  .svc-links { list-style: none; display: grid; gap: 1rem; }
+  .svc-links a { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; align-items: center; padding: 1.25rem; border-radius: var(--radius-m); background: #fff; border: 1px solid var(--line); color: inherit; text-decoration: none; height: 100%; }
+  .svc-links a:hover { border-color: var(--signal); }
+  .svc-icon { grid-row: 1 / span 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-m); background: var(--signal-tint); color: var(--signal); }
+  .svc-name { font-family: var(--font-display); font-weight: 600; font-size: var(--step-1); }
+  .svc-note { color: var(--slate); font-size: 0.92rem; }
+  .cand { align-items: end; }
+  .cand .lede { margin: 1rem 0 0; }
+  .others-title { font-size: var(--step-2); margin-bottom: 1rem; }
+  .chip--link { text-decoration: none; color: inherit; }
+  .chip--link:hover { border-color: var(--signal); color: var(--signal-deep); }
+  @media (min-width: 760px) {
+    .challenge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .approach { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .svc-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .role-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+  }
+  @media (min-width: 1040px) {
+    .roles, .faq-two { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+    .cand { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+    .cand .btn-row { justify-content: flex-end; }
+    .challenge-grid { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+    .approach { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  }
+</style>

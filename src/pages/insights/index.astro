@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ArticleCard from '../../components/insights/ArticleCard.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { getInsights } from '../../lib/insights';
+
+const posts = await getInsights();
+const employers = posts.filter((p) => p.data.audience === 'employers');
+const candidates = posts.filter((p) => p.data.audience === 'candidates');
+const sections = [
+  { id: 'for-employers', title: 'For employers', lede: 'Hiring strategy, briefs and recruitment decisions.', posts: employers },
+  { id: 'for-candidates', title: 'For candidates', lede: 'Resumes, interviews and career moves.', posts: candidates },
+];
+---
+<BaseLayout
+  title="Insights: Hiring and Career Guidance"
+  description="Practical articles from NorthBridge Consultancy for employers and candidates: hiring briefs, recruitment strategy, resumes, interviews and career moves."
+  path="/insights"
+  breadcrumbs={[{ name: 'Insights', href: '/insights' }]}
+>
+  <PageHero
+    title="Practical guidance for both sides of hiring."
+    lede="Short, useful articles on writing a clear hiring brief, preparing a strong resume, handling interviews and making career moves."
+    audience="brand"
+    kicker="Insights"
+    bridge="truss"
+    compact
+  >
+    <a class="btn btn--light" href="#for-employers">For employers</a>
+    <a class="btn btn--ghost" href="#for-candidates">For candidates</a>
+  </PageHero>
+
+  {sections.map((s, i) => (
+    <section class:list={['band', i === 0 ? 'band--light' : 'band--mist', 'insight-section']} id={s.id} aria-labelledby={`${s.id}-title`}>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id={`${s.id}-title`}>{s.title}</h2>
+          <p class="lede">{s.lede}</p>
+        </div>
+        {s.posts.length > 0 ? (
+          <div class="grid">
+            {s.posts.map((post) => <ArticleCard post={post} />)}
+          </div>
+        ) : (
+          <p class="muted">New articles are on the way.</p>
+        )}
+      </div>
+    </section>
+  ))}
+
+  <FinalCta />
+</BaseLayout>
+
+<style>
+  .insight-section { scroll-margin-top: var(--header-h); }
+  .grid { display: grid; gap: 1rem; }
+  @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

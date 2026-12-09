@@ -1,0 +1,301 @@
+---
+import Logo from './ui/Logo.astro';
+import Icon from './ui/Icon.astro';
+import { nav, site } from '../lib/data';
+
+interface Props { current?: string }
+const { current = '' } = Astro.props;
+const is = (href: string) => (current === href || (href !== '/' && current.startsWith(href + '/')) ? 'page' : undefined);
+
+const companyLinks = [
+  { label: 'About NorthBridge', href: '/about' },
+  { label: 'Recruitment services', href: '/services' },
+  { label: 'Industries', href: '/industries' },
+  { label: 'Recruitment process', href: '/process' },
+  { label: 'Insights', href: '/insights' },
+  { label: 'FAQs', href: '/faq' },
+  { label: 'Contact', href: '/contact' },
+];
+---
+<header class="site-header on-dark" data-header>
+  <div class="wrap header-inner">
+    <a href="/" class="brand" aria-label={`${site.name}, home`}>
+      <Logo variant="full" tone="dark" title={site.name} />
+    </a>
+
+    <nav class="primary-nav" aria-label="Main">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="/about" aria-current={is('/about')}>About</a></li>
+        <li class="has-menu" data-menu>
+          <a class="nav-link" href="/employers" aria-current={is('/employers')}>For Employers</a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-employers" data-menu-btn>
+            <Icon name="chevron" size={16} />
+            <span class="visually-hidden">Employer links</span>
+          </button>
+          <div class="menu menu--employer" id="menu-employers">
+            <p class="menu-title">Hiring with NorthBridge</p>
+            <ul>
+              {nav.employers.map((l) => (
+                <li>
+                  <a href={l.href} class:list={['menu-link', { 'menu-link--cta': 'emphasis' in l && l.emphasis }]}>
+                    <span class="menu-label">{l.label}</span>
+                    <span class="menu-note">{l.note}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+        <li class="has-menu" data-menu>
+          <a class="nav-link" href="/candidates" aria-current={is('/candidates')}>For Candidates</a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-candidates" data-menu-btn>
+            <Icon name="chevron" size={16} />
+            <span class="visually-hidden">Candidate links</span>
+          </button>
+          <div class="menu menu--candidate" id="menu-candidates">
+            <p class="menu-title">Your next opportunity</p>
+            <ul>
+              {nav.candidates.map((l) => (
+                <li>
+                  <a href={l.href} class:list={['menu-link', { 'menu-link--cta': 'emphasis' in l && l.emphasis }]}>
+                    <span class="menu-label">{l.label}</span>
+                    <span class="menu-note">{l.note}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+        <li><a class="nav-link" href="/services" aria-current={is('/services')}>Services</a></li>
+        <li><a class="nav-link" href="/industries" aria-current={is('/industries')}>Industries</a></li>
+        <li><a class="nav-link" href="/insights" aria-current={is('/insights')}>Insights</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-ctas">
+      <a class="btn btn--small btn--ghost header-job" href="/careers">Find a Job</a>
+      <a class="btn btn--small btn--employer" href="/hire-talent">Hire Talent</a>
+    </div>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-mobile-toggle>
+      <span class="menu-toggle-bars" aria-hidden="true"><span></span><span></span></span>
+      <span class="menu-toggle-label">Menu</span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <div class="wrap mobile-menu-inner">
+      <div class="mobile-ctas">
+        <a class="btn btn--employer btn--large" href="/hire-talent">Hire Talent <Icon name="arrow" class="btn-icon" /></a>
+        <a class="btn btn--candidate btn--large" href="/careers">Find a Job <Icon name="arrow" class="btn-icon" /></a>
+      </div>
+      <nav class="mobile-groups" aria-label="Mobile">
+        <div class="mobile-group">
+          <p class="mobile-group-title"><a href="/employers">For employers</a></p>
+          <ul>{nav.employers.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+        <div class="mobile-group">
+          <p class="mobile-group-title"><a href="/candidates">For candidates</a></p>
+          <ul>{nav.candidates.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+        <div class="mobile-group">
+          <p class="mobile-group-title">NorthBridge</p>
+          <ul>{companyLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+      </nav>
+      <div class="mobile-emails">
+        <p><span>Employers</span> <a href={`mailto:${site.emails.client}`}>{site.emails.client}</a></p>
+        <p><span>Candidates</span> <a href={`mailto:${site.emails.career}`}>{site.emails.career}</a></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  /* The translucent background lives on ::before: a backdrop-filter on the
+     header itself would trap the fixed-position mobile menu inside it. */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    color: var(--on-dark);
+    isolation: isolate;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--midnight);
+    transition: background 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+  }
+  .site-header[data-scrolled]::before {
+    background: color-mix(in srgb, var(--midnight) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--on-dark) 10%, transparent);
+  }
+  .site-header:has(.mobile-menu:not([hidden]))::before { background: var(--midnight); }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: var(--header-h);
+  }
+  .brand { display: inline-flex; flex: none; border-radius: 6px; }
+  .brand :global(.nb-logo) { height: 2.55rem; }
+
+  .primary-nav { margin-left: auto; }
+  .nav-list { display: flex; align-items: center; gap: 0.15rem; list-style: none; }
+  .nav-list > li { position: relative; display: flex; align-items: center; }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.7rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: color-mix(in srgb, var(--on-dark) 86%, transparent);
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav-link:hover, .nav-link[aria-current='page'] { color: var(--on-dark); }
+  .nav-link[aria-current='page'] { box-shadow: inset 0 -2px 0 var(--champagne); border-radius: 0; }
+  .has-menu .nav-link { padding-right: 0.15rem; }
+  .menu-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 2.4rem;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--on-dark-muted);
+  }
+  .menu-btn :global(svg) { transition: transform 0.25s var(--ease-out); }
+  .has-menu:hover .menu-btn :global(svg),
+  .menu-btn[aria-expanded='true'] :global(svg) { transform: rotate(180deg); }
+
+  .menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: -1rem;
+    width: 23rem;
+    padding: 1.1rem;
+    border: 1px solid var(--ocean-line);
+    border-radius: 18px;
+    background: var(--ocean);
+    box-shadow: 0 30px 60px -20px rgba(3, 10, 22, 0.65);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.22s var(--ease-out), transform 0.22s var(--ease-out), visibility 0s linear 0.22s;
+  }
+  .menu::before { content: ''; position: absolute; inset: -0.75rem 0 auto; height: 0.75rem; }
+  .has-menu:hover .menu,
+  .has-menu:focus-within .menu,
+  .has-menu[data-open] .menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .has-menu[data-closed] .menu { opacity: 0; visibility: hidden; }
+  .menu-title {
+    margin: 0 0 0.5rem 0.6rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--on-dark-muted);
+  }
+  .menu--employer { border-top: 2px solid var(--signal); }
+  .menu--candidate { border-top: 2px solid var(--glacier); }
+  .menu ul { list-style: none; display: grid; gap: 0.15rem; }
+  .menu-link {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.6rem 0.7rem;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .menu-link:hover, .menu-link:focus-visible { background: color-mix(in srgb, var(--on-dark) 7%, transparent); }
+  .menu-label { font-weight: 700; font-size: 0.96rem; }
+  .menu-note { font-size: 0.84rem; color: var(--on-dark-muted); line-height: 1.4; }
+  .menu-link--cta { margin-top: 0.35rem; border: 1px solid var(--ocean-line); }
+  .menu--employer .menu-link--cta .menu-label { color: #a9bcff; }
+  .menu--candidate .menu-link--cta .menu-label { color: var(--glacier); }
+
+  .header-ctas { display: flex; gap: 0.5rem; flex: none; }
+  .menu-toggle { display: none; }
+
+  .mobile-menu {
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--midnight);
+    padding-bottom: 3rem;
+  }
+  .mobile-menu-inner { display: grid; gap: 2rem; padding-top: 1.25rem; }
+  .mobile-ctas { display: grid; gap: 0.75rem; }
+  .mobile-ctas .btn { justify-content: space-between; }
+  .mobile-groups { display: grid; gap: 1.75rem; }
+  .mobile-group-title { margin: 0 0 0.6rem; font-size: 0.85rem; font-weight: 700; color: var(--on-dark-muted); }
+  .mobile-group-title a { text-decoration: none; }
+  .mobile-group ul { list-style: none; display: grid; }
+  .mobile-group li a {
+    display: block;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--ocean-line);
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    text-decoration: none;
+  }
+  .mobile-emails { display: grid; gap: 0.4rem; font-size: 0.95rem; }
+  .mobile-emails p { margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.6rem; }
+  .mobile-emails span { color: var(--on-dark-muted); min-width: 6.5rem; }
+  .mobile-emails a { font-weight: 700; }
+
+  @media (min-width: 720px) {
+    .mobile-groups { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (max-width: 1180px) {
+    .primary-nav { display: none; }
+    .header-ctas { margin-left: auto; }
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: 2.75rem;
+      padding: 0.4rem 0.85rem;
+      border: 1px solid color-mix(in srgb, var(--on-dark) 30%, transparent);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--on-dark);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .menu-toggle-bars { position: relative; width: 18px; height: 12px; }
+    .menu-toggle-bars span {
+      position: absolute; left: 0; width: 100%; height: 1.8px; border-radius: 2px;
+      background: currentColor; transition: transform 0.3s var(--ease-out), top 0.3s var(--ease-out);
+    }
+    .menu-toggle-bars span:first-child { top: 1px; }
+    .menu-toggle-bars span:last-child { top: 9px; }
+    .menu-toggle[aria-expanded='true'] .menu-toggle-bars span:first-child { top: 5px; transform: rotate(45deg); }
+    .menu-toggle[aria-expanded='true'] .menu-toggle-bars span:last-child { top: 5px; transform: rotate(-45deg); }
+  }
+  @media (max-width: 640px) {
+    .header-ctas { display: none; }
+    .menu-toggle { margin-left: auto; }
+    .brand :global(.nb-logo) { height: 2.25rem; }
+  }
+  @media (max-width: 360px) {
+    .menu-toggle-label { display: none; }
+  }
+</style>

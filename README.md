@@ -1,103 +1,110 @@
-# Jayendra Singh Bhati — Python portfolio
+# NorthBridge Consultancy website
 
-An employer-first Flask recruitment website, ready to deploy to Vercel.
-Features a blue-and-white visual identity, employer-led calls to action,
-recruitment services, expandable industry insights, placement examples,
-an engagement process, FAQs and a company hiring-brief form.
-Includes sales, operations and credit recruitment; BFSI, NBFC, FMCG, pharma,
-manufacturing, real estate and construction; 65+ hires during a three-month period;
-industry hiring perspectives, business results and separate company/candidate contact options.
-Education and academic content have been removed for a business-focused presentation.
+The website for NorthBridge Consultancy, a recruitment consultancy, at **https://northbridge.fit**.
 
-## Run locally on macOS
+> Great connections. Greater futures.
 
-Extract the ZIP, open Terminal in this folder, then run:
+It is a fast, static website with no database, no user accounts and no file uploads. Every inquiry
+form prepares an email that the visitor reviews and sends from their own email application:
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python app.py
-```
+| Who | Address | Used for |
+| --- | --- | --- |
+| Employers | `client@northbridge.fit` | Hiring requirements, business inquiries, partnerships |
+| Candidates | `career@northbridge.fit` | Resumes, career inquiries, job applications |
 
-Open http://127.0.0.1:5000. Stop the server with Control+C.
-If port 5000 is occupied, use `flask --app app run --port 5001` instead.
+Both addresses are set in one place: `src/content/data/site.json`.
 
-## Deploy to Vercel using GitHub
+## Quick start
 
-1. Extract the ZIP.
-2. Create a GitHub repository and upload the contents of this folder.
-   Keep app.py, requirements.txt, vercel.json, templates/ and public/ at the
-   repository root. Do not upload only the ZIP.
-3. In Vercel, create a new project and import that GitHub repository.
-4. Set the Root Directory to the directory containing app.py (the repository
-   root if you followed step 2). Use Flask detection/defaults. No custom build
-   command or output directory is needed for this project.
-5. Deploy and open the URL Vercel returns. Verify the page and stylesheet load.
-
-## Deploy from Terminal without GitHub
-
-Install Node.js first if npm is unavailable. From the extracted folder:
+Requirements: [Node.js](https://nodejs.org) 22 or newer (24 recommended, see `.nvmrc`).
 
 ```bash
-npx vercel@latest
+npm install
 ```
-
-Sign in and follow the setup prompts, using this folder as the project root.
-To publish the production deployment:
 
 ```bash
-npx vercel@latest --prod
+npm run dev
 ```
 
-## Edit the website
+Open http://localhost:4321. Pages reload as you edit.
 
-- Content and contact links: templates/index.html
-- Colors, spacing, mobile layout and typography: public/styles.css
-- Employer inquiry draft generation: public/portfolio.js
-- Python routes: app.py
-- Python dependencies: requirements.txt
-- Vercel function settings: vercel.json
+## Commands
 
-Vercel discovers the Flask app named `app` in app.py. It serves public/portfolio.js
-at /portfolio.js and public/styles.css
-at /styles.css from its CDN; the Python route also supports local development.
-No database, API keys or environment variables are required.
-Email and phone links open the visitor's email or phone application. The company inquiry and candidate CV buttons open separate prefilled email drafts.
-Candidates must attach their CV manually in their email application. No upload
-storage or contact-form backend is included. Fonts load from Google Fonts with system-font fallbacks.
-The placement metric is static text; update it only with verified figures.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Local development server |
+| `npm run build` | Type-check, then build the production site into `dist/` |
+| `npm run build:fast` | Build without the type check |
+| `npm run preview` | Serve the built `dist/` folder locally |
+| `npm run check` | Type-check Astro and TypeScript files |
+| `npm run test:email` | Unit tests for the email builder (routing, encoding, header-injection protection) |
+| `npm run test:links` | Checks every internal link and `#anchor` in `dist/` (run a build first) |
+| `npm run brand:assets` | Regenerates favicons, app icons and the social preview image |
 
-This package was tested locally with Flask. It has not been deployed to your
-Vercel account. The prior hosted portfolio is independent of this ZIP.
+## How the inquiry system works
 
-Official deployment reference:
-https://vercel.com/docs/frameworks/backend/flask
+1. The visitor fills in a short, step-by-step form (hiring brief, career inquiry, general message, or the service guide).
+2. The answers are checked in the browser and shown on a review step, with the full email text.
+3. **Prepare … Email** opens the visitor's email application with the recipient, subject and body filled in.
+   The page then shows: *"Your email draft is ready. Please review it in your email application, attach any
+   relevant documents, and send it to our team."* It never claims that anything was sent.
+4. **Copy Email Content** and **Copy** address buttons are always available for people who use webmail or
+   whose device has no email application configured.
+5. Very long inquiries (over about 1,900 characters when encoded) are copied to the clipboard first and the email
+   opens with a short placeholder, because some email applications cut long links off.
 
-## Employer inquiry flow
+Nothing typed into a form is sent to the server, saved in cookies, local storage or any other browser storage.
+Recipients are fixed in configuration, line breaks are removed from single-line fields and subjects, control
+characters are stripped and every value is URL-encoded (`src/scripts/email.ts`).
 
-The primary CTA leads to the hiring-brief form. Required fields are company,
-contact name, work email, industry, location and roles. On completion, the form
-creates a draft on the page. Nothing is sent automatically or stored in a database.
-The visitor can open their email app or copy the text and send it to
-jsbrecruiter@outlook.com. Attachments are added in the visitor's email app.
-The website does not send email through SMTP or an email API and does not claim
-that an inquiry has been delivered. No server-side lead storage is included.
-Candidate CV sharing remains a separate, secondary email link.
+## Project structure
 
-The 65+ placement figure is described as a three-month period rather than a
-rolling current statistic. Update it only when new results are verified.
+```
+src/
+  content/
+    data/            Editable content: site details, services, industries, jobs, FAQs, process, trust
+    insights/        Articles, one Markdown file each
+  components/        Page sections, forms, tools and UI pieces
+    home/            Homepage sections (also reused on inner pages)
+    forms/           Inquiry form frame, steps and fields
+    tools/           Service guide and career readiness checklist
+  layouts/           Page shell (header, footer, SEO tags) and legal page layout
+  pages/             One file per route; [slug] files generate service, industry and article pages
+  scripts/           Browser scripts: navigation, tabs, forms, email builder, FAQ finder
+  styles/global.css  Design tokens and shared styles
+  lib/data.ts        Loads and validates the content files
+public/              Favicons, icons, logo files and the social preview image
+docs/                Content, deployment, brand and testing documentation
+scripts/             Test and asset scripts
+vercel.json          Hosting configuration and security headers
+```
 
-## Upload this update
+## Documentation
 
-Copy the project files into your existing local portfolio repository, preserving
-its .git folder. Run git status and confirm the repository root is your portfolio
-folder with git rev-parse --show-toplevel before staging, committing and pushing.
-Do not initialize or upload your entire home directory.
+- [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md): add jobs, articles, industries and testimonials; publish hidden services; update contact details
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): GitHub, Vercel and the northbridge.fit domain, without disturbing email DNS records
+- [docs/BRAND.md](docs/BRAND.md): logo, colours, typography, illustration and voice
+- [docs/TESTING-REPORT.md](docs/TESTING-REPORT.md): what was tested, how, and what still needs checking
 
-## Verification
+## Decisions and assumptions to confirm
 
-Flask route and asset checks and JavaScript syntax checks were performed.
-Automated browser rendering was unavailable in the build environment. After
-publishing, review desktop/mobile layout and complete a sample hiring brief.
-Draft preparation should never display an inquiry-sent confirmation.
+These were made deliberately and are easy to change. Please review them before launch.
+
+- **Services.** Only services shown on the previous NorthBridge site are published: Permanent Recruitment,
+  Specialized Hiring and Recruitment Process Support. Volume Hiring, Contract Staffing and Executive Search are
+  fully written but switched off (`"published": false` in `services.json`). Publish them only if NorthBridge offers them.
+- **Industries.** Nine industries are published. Healthcare is written but switched off until confirmed.
+- **Candidate fees.** The FAQ "Do you charge candidates a fee?" is written but unpublished. Confirm the policy, then publish it.
+- **No vacancies are listed.** `jobs.json` is empty, so the site shows the "no advertised openings" message and
+  outputs no JobPosting data. Add only genuine, current vacancies.
+- **No testimonials, statistics, client logos, case studies or team profiles.** The trust section stays hidden until
+  approved content is added. Achievements from the previous website appeared to belong to an individual, so they
+  are not attributed to NorthBridge.
+- **No phone number, address, office location or social links** are shown, because none were confirmed for the
+  business. Fields for them exist in `site.json`.
+- **Legal pages are drafts.** The privacy policy and terms describe how the website actually works, but have not been
+  reviewed by a lawyer. A notice says so until `legal.reviewedByCounsel` is set to `true`.
+- **Photography.** The site uses original architectural line illustrations instead of stock photos. See the brand guide
+  for how to add licensed photography later.
+- **Analytics.** None are installed. If you add analytics, choose a cookieless tool, update the privacy policy and the
+  Content Security Policy in `vercel.json`.

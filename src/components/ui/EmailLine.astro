@@ -1,0 +1,20 @@
+---
+/** A clickable email address with a "Copy" button next to it. */
+import Icon from './Icon.astro';
+
+interface Props {
+  email: string;
+  subject?: string;
+  class?: string;
+  copyLabel?: string;
+}
+const { email, subject, class: className, copyLabel = 'Copy' } = Astro.props;
+const href = `mailto:${email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
+---
+<span class:list={['email-line', className]}>
+  <a href={href}>{email}</a>
+  <button class="copy-btn" type="button" data-copy={email} data-copy-done="Copied" aria-label={`${copyLabel} ${email}`}>
+    <Icon name="copy" />
+    <span data-copy-text>{copyLabel}</span>
+  </button>
+</span>

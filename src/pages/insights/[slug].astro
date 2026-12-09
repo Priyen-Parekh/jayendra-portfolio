@@ -1,0 +1,114 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/insights/ArticleCard.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { getInsights, readingMinutes } from '../../lib/insights';
+import { absoluteUrl, site } from '../../lib/data';
+
+export const getStaticPaths = (async () => {
+  const posts = await getInsights();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+}) satisfies GetStaticPaths;
+
+interface Props { post: CollectionEntry<'insights'>; posts: CollectionEntry<'insights'>[] }
+const { post, posts } = Astro.props;
+const { Content } = await render(post);
+const forEmployers = post.data.audience === 'employers';
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const related = posts.filter((p) => p.id !== post.id && p.data.audience === post.data.audience).slice(0, 3);
+const path = `/insights/${post.id}`;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.publishDate.toISOString().slice(0, 10),
+  dateModified: (post.data.updatedDate ?? post.data.publishDate).toISOString().slice(0, 10),
+  author: { '@type': 'Organization', name: site.name, url: site.url },
+  publisher: { '@id': `${site.url}/#organization` },
+  mainEntityOfPage: absoluteUrl(path),
+  image: absoluteUrl('/brand/northbridge-social.png'),
+};
+---
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  path={path}
+  ogType="article"
+  breadcrumbs={[{ name: 'Insights', href: '/insights' }, { name: post.data.title, href: path }]}
+  structuredData={[articleLd]}
+>
+  <article>
+    <header class="band band--dark article-head" data-hero>
+      <div class="wrap article-head-inner">
+        <p class:list={['article-audience', forEmployers ? 'is-employer' : 'is-candidate']}>{forEmployers ? 'For employers' : 'For candidates'}</p>
+        <h1>{post.data.title}</h1>
+        <p class="article-lede">{post.data.description}</p>
+        <p class="article-meta">
+          <time datetime={post.data.publishDate.toISOString().slice(0, 10)}>{fmt(post.data.publishDate)}</time>
+          {post.data.updatedDate && <span>, updated <time datetime={post.data.updatedDate.toISOString().slice(0, 10)}>{fmt(post.data.updatedDate)}</time></span>}
+          <span>, {readingMinutes(post.body ?? '')} min read</span>
+        </p>
+      </div>
+    </header>
+
+    <div class="band band--white">
+      <div class="wrap article-body">
+        <div class="prose">
+          <Content />
+        </div>
+        <aside class="article-cta" aria-label={forEmployers ? 'Hiring help' : 'Career help'}>
+          {forEmployers ? (
+            <>
+              <h2>Hiring for a role like this?</h2>
+              <p>Share the requirement and we'll reply to discuss it.</p>
+              <a class="btn btn--employer" href="/hire-talent">Share Hiring Requirements <Icon name="arrow" class="btn-icon" /></a>
+            </>
+          ) : (
+            <>
+              <h2>Ready for your next move?</h2>
+              <p>Share your resume and we'll consider you for relevant roles.</p>
+              <a class="btn btn--candidate" href="/submit-resume">Submit Your Resume <Icon name="arrow" class="btn-icon" /></a>
+            </>
+          )}
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="band band--light" aria-labelledby="related-title">
+      <div class="wrap">
+        <h2 id="related-title" class="related-title">More {forEmployers ? 'hiring' : 'career'} guidance</h2>
+        <div class="related">{related.map((p) => <ArticleCard post={p} />)}</div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .article-head { padding-block: clamp(3rem, 7vw, 6rem); }
+  .article-head-inner { display: grid; gap: 1rem; max-width: 56rem; }
+  .article-audience { margin: 0; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+  .article-audience::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+  .is-employer { color: #a9bcff; }
+  .is-candidate { color: var(--glacier); }
+  .article-head h1 { font-size: var(--step-5); letter-spacing: -0.045em; line-height: 1.04; color: var(--on-dark); }
+  .article-lede { margin: 0; font-size: var(--step-1); color: var(--on-dark-muted); max-width: 52ch; }
+  .article-meta { margin: 0; color: var(--on-dark-muted); font-size: 0.92rem; }
+  .article-body { display: grid; gap: var(--space-xl); align-items: start; }
+  .article-body .prose { max-width: 68ch; }
+  .article-cta { display: grid; gap: 0.75rem; justify-items: start; padding: 1.5rem; border-radius: var(--radius-l); background: var(--porcelain); border: 1px solid var(--line); }
+  .article-cta h2 { font-size: var(--step-1); }
+  .article-cta p { margin: 0; color: var(--slate); }
+  .related-title { font-size: var(--step-3); margin-bottom: var(--space-l); }
+  .related { display: grid; gap: 1rem; }
+  @media (min-width: 760px) { .related { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) {
+    .article-body { grid-template-columns: minmax(0, 1fr) 20rem; }
+    .article-cta { position: sticky; top: calc(var(--header-h) + 2rem); }
+  }
+</style>

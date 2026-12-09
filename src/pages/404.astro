@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BridgeArt from '../components/ui/BridgeArt.astro';
+import Icon from '../components/ui/Icon.astro';
+
+const links = [
+  { href: '/hire-talent', label: 'Share hiring requirements', tone: 'employer' },
+  { href: '/careers', label: 'Find career opportunities', tone: 'candidate' },
+  { href: '/services', label: 'Recruitment services', tone: 'brand' },
+  { href: '/contact', label: 'Contact us', tone: 'brand' },
+];
+---
+<BaseLayout title="Page Not Found" description="The page you were looking for could not be found." path="/404" noindex>
+  <section class="band band--dark lost" data-hero>
+    <div class="wrap lost-grid">
+      <div class="lost-copy">
+        <p class="lost-code">Error 404</p>
+        <h1>This bridge doesn't reach anywhere.</h1>
+        <p class="lost-lede">The page may have moved, or the link may be incomplete. Here are some routes that do connect.</p>
+        <ul class="lost-links" role="list">
+          {links.map((l) => (
+            <li><a class:list={['lost-link', `lost-link--${l.tone}`]} href={l.href}>{l.label} <Icon name="arrow" size={18} /></a></li>
+          ))}
+        </ul>
+        <a class="btn btn--light" href="/">Back to the homepage</a>
+      </div>
+      <div class="lost-art"><BridgeArt type="broken" /></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lost { min-height: calc(100svh - var(--header-h)); display: grid; align-items: center; }
+  .lost-grid { display: grid; gap: var(--space-xl); align-items: center; }
+  .lost-copy { display: grid; gap: 1.25rem; justify-items: start; }
+  .lost-code { margin: 0; color: var(--champagne); font-weight: 700; }
+  .lost h1 { font-size: var(--step-5); letter-spacing: -0.045em; line-height: 1.02; max-width: 14ch; color: var(--on-dark); }
+  .lost-lede { margin: 0; color: var(--on-dark-muted); font-size: var(--step-1); max-width: 42ch; }
+  .lost-links { list-style: none; display: grid; width: 100%; max-width: 28rem; border-top: 1px solid var(--ocean-line); margin-bottom: 0.5rem; }
+  .lost-link { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 0; border-bottom: 1px solid var(--ocean-line); color: var(--on-dark); text-decoration: none; font-weight: 600; }
+  .lost-link:hover { color: #fff; }
+  .lost-link--employer :global(svg) { color: #a9bcff; }
+  .lost-link--candidate :global(svg) { color: var(--glacier); }
+  .lost-link--brand :global(svg) { color: var(--champagne); }
+  @media (min-width: 1000px) { .lost-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+</style>

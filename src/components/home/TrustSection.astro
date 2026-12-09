@@ -1,0 +1,95 @@
+---
+/**
+ * Trust: approved testimonials, verified achievements, permitted client
+ * logos and approved case studies. The whole section renders nothing until
+ * at least one of those lists in testimonials.json / trust.json has content.
+ */
+import { hasTrustContent, testimonials, trust } from '../../lib/data';
+const { achievements, clients, caseStudies } = trust;
+---
+{hasTrustContent && (
+  <section class="band band--white trust-band" aria-labelledby="trust-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="trust-title">Built on relationships that last.</h2>
+      </div>
+
+      {achievements.length > 0 && (
+        <dl class="achievements">
+          {achievements.map((a) => (
+            <div class="achievement">
+              <dt>{a.label}</dt>
+              <dd class="achievement-value">{a.value}</dd>
+              <dd class="achievement-context">{a.context}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      {testimonials.length > 0 && (
+        <ul class="quotes" role="list">
+          {testimonials.map((t) => (
+            <li>
+              <figure class:list={['quote', `quote--${t.audience}`]}>
+                <blockquote><p>{t.quote}</p></blockquote>
+                <figcaption>
+                  <strong>{t.name}</strong>
+                  {(t.role || t.organization) && <span>{[t.role, t.organization].filter(Boolean).join(', ')}</span>}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {caseStudies.length > 0 && (
+        <div class="cases">
+          {caseStudies.map((c) => (
+            <article class="case">
+              <p class="case-industry">{c.industry}</p>
+              <h3>{c.title}</h3>
+              <dl>
+                <dt>Challenge</dt><dd>{c.challenge}</dd>
+                <dt>Approach</dt><dd>{c.approach}</dd>
+                <dt>Outcome</dt><dd>{c.outcome}</dd>
+              </dl>
+            </article>
+          ))}
+        </div>
+      )}
+
+      {clients.length > 0 && (
+        <ul class="logos" role="list" aria-label="Organizations we have worked with">
+          {clients.map((c) => <li><img src={c.logo} alt={c.name} loading="lazy" decoding="async" height="40" /></li>)}
+        </ul>
+      )}
+    </div>
+  </section>
+)}
+
+<style>
+  .trust-band .wrap { display: grid; gap: var(--space-xl); }
+  .trust-band .section-head { margin-bottom: 0; }
+  .achievements { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; margin: 0; }
+  .achievement { display: grid; gap: 0.25rem; border-top: 2px solid var(--ink); padding-top: 1rem; }
+  .achievement dt { order: 2; font-weight: 700; }
+  .achievement-value { order: 1; margin: 0; font-family: var(--font-display); font-size: var(--step-5); letter-spacing: -0.04em; line-height: 1; }
+  .achievement-context { order: 3; margin: 0; color: var(--slate); font-size: 0.92rem; }
+  .quotes { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; }
+  .quote { margin: 0; height: 100%; padding: 1.75rem; border-radius: var(--radius-l); background: var(--porcelain); border: 1px solid var(--line); display: grid; gap: 1rem; align-content: space-between; }
+  .quote blockquote { margin: 0; font-size: var(--step-1); }
+  .quote blockquote p { margin: 0; }
+  .quote figcaption { display: grid; color: var(--slate); }
+  .quote figcaption strong { color: var(--ink); }
+  .quote--employer { border-left: 4px solid var(--signal); }
+  .quote--candidate { border-left: 4px solid var(--lagoon); }
+  .cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1rem; }
+  .case { padding: 1.75rem; border-radius: var(--radius-l); border: 1px solid var(--line); display: grid; gap: 0.75rem; }
+  .case-industry { margin: 0; color: var(--signal-deep); font-weight: 700; font-size: 0.9rem; }
+  .case h3 { font-size: var(--step-2); }
+  .case dl { margin: 0; display: grid; gap: 0.25rem; }
+  .case dt { font-weight: 700; margin-top: 0.5rem; }
+  .case dd { margin: 0; color: var(--slate); }
+  .logos { list-style: none; display: flex; flex-wrap: wrap; gap: 2rem 3rem; align-items: center; }
+  .logos img { height: 40px; width: auto; filter: grayscale(1); opacity: 0.75; }
+</style>

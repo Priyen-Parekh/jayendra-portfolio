@@ -1,0 +1,720 @@
+[
+  {
+    "slug": "banking-financial-services",
+    "published": true,
+    "name": "Banking, Financial Services & NBFC",
+    "shortName": "BFSI & NBFC",
+    "bridge": "suspension",
+    "tagline": "Relationship, credit and operations hiring for lenders and financial services businesses.",
+    "summary": "Recruitment for banks, NBFCs and financial services businesses, where customer trust, credit judgment and process discipline all matter.",
+    "intro": "Financial services hiring sits where customer relationships, risk and regulation meet. A relationship manager needs to understand products and people. A credit officer needs judgment and documentation discipline. An operations executive needs accuracy under volume. We treat each of these as a separate requirement, with its own evidence to screen for.",
+    "challenges": [
+      {
+        "title": "Product and segment fit",
+        "text": "Retail lending experience does not automatically transfer to business loans or wealth products. Segment exposure needs to be checked, not assumed."
+      },
+      {
+        "title": "Credit judgment is hard to read from a resume",
+        "text": "Titles vary between lenders. The real question is which files a candidate has assessed, at what ticket sizes and with what authority."
+      },
+      {
+        "title": "Several branch openings at once",
+        "text": "Branch expansion and sales targets can create many openings together, each needing local market knowledge."
+      },
+      {
+        "title": "Compliance and documentation",
+        "text": "Process discipline matters as much as sales or analytical ability, and needs to be discussed openly during screening."
+      }
+    ],
+    "categories": [
+      "Relationship management",
+      "Credit and underwriting",
+      "Sales and business development",
+      "Branch operations",
+      "Collections",
+      "Risk and compliance support"
+    ],
+    "roles": [
+      "Relationship Manager",
+      "Credit Manager",
+      "Credit Analyst",
+      "Branch Operations Executive",
+      "Sales Officer, Loans",
+      "Collections Officer",
+      "Business Development Manager",
+      "Operations Associate"
+    ],
+    "services": [
+      "specialized-hiring",
+      "permanent-recruitment",
+      "recruitment-process-support"
+    ],
+    "approach": [
+      {
+        "title": "Separate the role types",
+        "text": "Relationship, credit and operations roles are run as different searches, each with its own screening questions."
+      },
+      {
+        "title": "Check product and segment exposure",
+        "text": "We ask candidates about the products, customer segments and ticket sizes they have actually handled."
+      },
+      {
+        "title": "Discuss process discipline early",
+        "text": "Documentation, compliance and accuracy expectations are part of the first conversation, not an afterthought."
+      }
+    ],
+    "candidateNote": "If you work in banking, lending or financial services, tell us about the products and customer segments you know, your current role and the kind of move you are considering. Specific details help us see where your experience is relevant.",
+    "faqs": [
+      {
+        "q": "Do you recruit for both banks and NBFCs?",
+        "a": "Yes. We discuss requirements from banks, NBFCs and other financial services businesses, and assess each brief on its own requirements."
+      },
+      {
+        "q": "Can you help with openings across several branches?",
+        "a": "Share the locations, number of openings and timelines in your hiring brief. We will discuss what is practical and how we would approach it."
+      }
+    ],
+    "metaTitle": "Banking, Financial Services & NBFC Recruitment",
+    "metaDescription": "BFSI and NBFC recruitment for relationship, credit, sales and operations roles, screened for product, segment and process fit. Share your hiring brief."
+  },
+  {
+    "slug": "information-technology",
+    "published": true,
+    "name": "Information Technology",
+    "shortName": "IT",
+    "bridge": "cable",
+    "tagline": "Technology hiring based on the work, not just the stack.",
+    "summary": "Recruitment for software, data, infrastructure and IT support roles, where a job description has to become specific skills and project experience.",
+    "intro": "Technology job descriptions often list more tools than any one person uses. The useful question is what the team actually builds and maintains, and which skills are essential on day one. We translate the requirement into concrete experience — languages, platforms, project types and scale — and keep screening aligned with the assessment your team already runs.",
+    "challenges": [
+      {
+        "title": "Long lists of required tools",
+        "text": "A job description that asks for everything narrows the market without improving quality. We help separate essential skills from those a good hire can learn."
+      },
+      {
+        "title": "Titles mean different things",
+        "text": "A senior developer at one company owns architecture; at another, delivery. We ask about scope, not titles."
+      },
+      {
+        "title": "Candidates in several processes",
+        "text": "Experienced technology professionals often interview with more than one company. Slow feedback loses them."
+      },
+      {
+        "title": "Fit with how the team works",
+        "text": "Product teams, service delivery and internal IT call for different habits and temperaments."
+      }
+    ],
+    "categories": [
+      "Software development",
+      "Quality assurance and testing",
+      "Cloud and infrastructure",
+      "Data and analytics",
+      "IT support and administration",
+      "Technical project coordination"
+    ],
+    "roles": [
+      "Software Developer",
+      "Full-Stack Developer",
+      "QA Engineer",
+      "Data Analyst",
+      "Cloud or DevOps Engineer",
+      "IT Support Engineer",
+      "System Administrator",
+      "Technical Project Coordinator"
+    ],
+    "services": [
+      "specialized-hiring",
+      "permanent-recruitment",
+      "recruitment-process-support"
+    ],
+    "approach": [
+      {
+        "title": "Turn the stack into evidence",
+        "text": "We ask candidates which tools they used, on what kind of project, and what they personally delivered."
+      },
+      {
+        "title": "Respect your technical assessment",
+        "text": "We screen for relevant experience and leave technical evaluation to your team, helping coordinate tests and rounds."
+      },
+      {
+        "title": "Keep the process moving",
+        "text": "We help schedule rounds promptly and relay feedback quickly, so strong candidates stay engaged."
+      }
+    ],
+    "candidateNote": "Tell us what you have built, the tools you use every day and the kind of team you want to join next. Links to a portfolio or code samples are welcome if you have them.",
+    "faqs": [
+      {
+        "q": "Do you recruit for data and AI roles?",
+        "a": "We discuss data, analytics and emerging technology requirements as part of our IT recruitment. Share the specifics and we will be clear about how we can help."
+      },
+      {
+        "q": "Do you run coding tests?",
+        "a": "No. We screen for relevant experience through conversations. Technical assessments stay with your team."
+      }
+    ],
+    "metaTitle": "IT Recruitment Consultancy for Technology Roles",
+    "metaDescription": "IT recruitment for developer, QA, data, cloud and IT support roles, screened for specific skills and project experience, not just keywords."
+  },
+  {
+    "slug": "fmcg",
+    "published": true,
+    "name": "FMCG",
+    "shortName": "FMCG",
+    "bridge": "arch",
+    "tagline": "Sales and supply roles built around territory, channel and pace.",
+    "summary": "Recruitment for consumer goods businesses, where field sales, distribution and supply roles depend on market knowledge and pace.",
+    "intro": "In FMCG, the same title can describe very different jobs. A sales officer covering general trade in a district is not doing the same work as a key account manager for modern trade. We clarify the channel, territory, distributor structure and targets before searching, because these practical details decide whether a candidate settles in and performs.",
+    "challenges": [
+      {
+        "title": "Territory knowledge",
+        "text": "Field roles need people who know the market, the routes and the distributors, which narrows the relevant pool."
+      },
+      {
+        "title": "Channel experience",
+        "text": "General trade, modern trade and e-commerce rely on different relationships and skills."
+      },
+      {
+        "title": "Travel and target expectations",
+        "text": "Candidates need a clear picture of travel, beat plans and incentives before they commit."
+      }
+    ],
+    "categories": [
+      "Field sales",
+      "Key account management",
+      "Distribution and channel sales",
+      "Trade marketing",
+      "Supply chain and logistics",
+      "Sales operations"
+    ],
+    "roles": [
+      "Sales Officer",
+      "Area Sales Manager",
+      "Territory Sales Executive",
+      "Key Account Manager",
+      "Distributor Sales Representative",
+      "Trade Marketing Executive",
+      "Supply Chain Coordinator",
+      "Sales Operations Analyst"
+    ],
+    "services": [
+      "permanent-recruitment",
+      "specialized-hiring",
+      "recruitment-process-support"
+    ],
+    "approach": [
+      {
+        "title": "Define the territory first",
+        "text": "We confirm the geography, channel and distributor structure before approaching candidates."
+      },
+      {
+        "title": "Look for relationship evidence",
+        "text": "We ask about the distributor and retailer relationships candidates have built, and how they handled their targets."
+      },
+      {
+        "title": "Be explicit about field realities",
+        "text": "Travel, beat plans and incentives are discussed upfront, so offers are accepted with clear expectations."
+      }
+    ],
+    "candidateNote": "Share the territories, channels and product categories you know, along with your current targets and travel preferences. This helps us match you to roles where your market knowledge counts.",
+    "faqs": [
+      {
+        "q": "Do you recruit field sales teams across several territories?",
+        "a": "Share the territories and number of openings in your brief. We will discuss what is practical for the locations and timelines involved."
+      },
+      {
+        "q": "Do you cover supply chain roles?",
+        "a": "Yes. Supply chain, logistics and sales operations roles are part of the FMCG requirements we discuss, alongside sales."
+      }
+    ],
+    "metaTitle": "FMCG Recruitment for Sales and Distribution Roles",
+    "metaDescription": "FMCG recruitment for field sales, key account, distribution and supply chain roles. NorthBridge screens for territory, channel and relationship experience."
+  },
+  {
+    "slug": "kpo-bpo",
+    "published": true,
+    "name": "KPO & BPO",
+    "shortName": "KPO & BPO",
+    "bridge": "beam",
+    "tagline": "Process, communication and shift details, clarified before the search.",
+    "summary": "Recruitment for knowledge and business process outsourcing teams, where communication, process fit and working conditions affect retention.",
+    "intro": "Outsourcing roles are defined by the process: the client, the language, the systems, the shift and the location. A candidate can look right on paper and still leave within weeks if the shift timing or commute was never discussed. We put these practical details at the start of every conversation, alongside communication and process skills.",
+    "challenges": [
+      {
+        "title": "Retention after joining",
+        "text": "Early attrition often traces back to shifts, commutes or targets that were never discussed properly."
+      },
+      {
+        "title": "Communication for the channel",
+        "text": "Voice, chat and email processes need different communication strengths, and should be assessed that way."
+      },
+      {
+        "title": "Domain knowledge in KPO roles",
+        "text": "Finance, research and analytics processes need subject knowledge as well as process discipline."
+      }
+    ],
+    "categories": [
+      "Customer support (voice, chat and email)",
+      "Back-office operations",
+      "Finance and accounting processes",
+      "Research and analytics",
+      "Quality and training",
+      "Team leadership"
+    ],
+    "roles": [
+      "Customer Support Associate",
+      "Process Associate",
+      "Team Leader",
+      "Quality Analyst",
+      "Accounts Payable Executive",
+      "Research Analyst",
+      "Process Trainer",
+      "Operations Manager"
+    ],
+    "services": [
+      "permanent-recruitment",
+      "recruitment-process-support",
+      "specialized-hiring"
+    ],
+    "approach": [
+      {
+        "title": "Clarify the process early",
+        "text": "We confirm the process type, language, systems, shifts and location before sourcing begins."
+      },
+      {
+        "title": "Assess communication for the channel",
+        "text": "Voice, chat and written processes are screened for the communication they actually need."
+      },
+      {
+        "title": "Set honest expectations",
+        "text": "Candidates hear about shifts, targets and transport arrangements upfront, which supports retention."
+      }
+    ],
+    "candidateNote": "Tell us which processes you have worked on, your preferred shifts and locations, and the languages you are comfortable working in. Fresh graduates are welcome to share their profiles too.",
+    "faqs": [
+      {
+        "q": "Do you consider fresh graduates for BPO roles?",
+        "a": "Many process roles are open to fresh graduates. Employers can say so in their brief, and candidates can share their profile with career@northbridge.fit."
+      },
+      {
+        "q": "Can you support recurring hiring for one process?",
+        "a": "Describe the role, the expected number of openings and the timelines in your brief, and we will discuss a practical approach."
+      }
+    ],
+    "metaTitle": "KPO and BPO Recruitment for Process and Support Roles",
+    "metaDescription": "KPO and BPO recruitment for customer support, back-office, finance and research processes, with shifts and communication needs clarified upfront."
+  },
+  {
+    "slug": "pharmaceuticals",
+    "published": true,
+    "name": "Pharmaceuticals",
+    "shortName": "Pharma",
+    "bridge": "truss",
+    "tagline": "Quality, documentation and domain knowledge, screened with care.",
+    "summary": "Recruitment for pharmaceutical businesses, where quality systems, documentation practices and specialist knowledge shape every hire.",
+    "intro": "Pharmaceutical roles are often defined by the systems around them: good manufacturing practice, documentation standards, audits and the specific instruments or processes a team uses. A quality control chemist, a production officer and a medical representative each need different evidence. We clarify the domain knowledge and quality expectations first, then screen for relevant hands-on experience.",
+    "challenges": [
+      {
+        "title": "Specialist knowledge",
+        "text": "A role may need experience with specific instruments, dosage forms or testing methods that few candidates have."
+      },
+      {
+        "title": "Documentation and audit readiness",
+        "text": "Candidates need to be comfortable with rigorous documentation practices and audit expectations."
+      },
+      {
+        "title": "Plant locations",
+        "text": "Manufacturing sites are often away from major cities, which affects candidate interest and relocation."
+      }
+    ],
+    "categories": [
+      "Quality control",
+      "Quality assurance",
+      "Production",
+      "Regulatory and documentation support",
+      "Pharmaceutical sales",
+      "Warehouse and supply"
+    ],
+    "roles": [
+      "Quality Control Chemist",
+      "QA Officer",
+      "Production Officer",
+      "Microbiologist",
+      "Documentation Executive",
+      "Medical Representative",
+      "Area Business Manager",
+      "Warehouse Executive"
+    ],
+    "services": [
+      "specialized-hiring",
+      "permanent-recruitment",
+      "recruitment-process-support"
+    ],
+    "approach": [
+      {
+        "title": "Confirm the technical scope",
+        "text": "We confirm instruments, methods, dosage forms and quality systems before the search begins."
+      },
+      {
+        "title": "Ask about real work",
+        "text": "Screening conversations focus on the tests, batches, audits or documentation candidates have personally handled."
+      },
+      {
+        "title": "Address location early",
+        "text": "Site location and relocation are discussed upfront, so candidate interest is genuine."
+      }
+    ],
+    "candidateNote": "Mention the instruments, methods, quality systems and product types you have worked with, and whether you are open to relocating to a plant location.",
+    "faqs": [
+      {
+        "q": "Do you recruit for both plant and field roles?",
+        "a": "Yes. We discuss quality, production and documentation roles at manufacturing sites as well as pharmaceutical sales roles in the field."
+      },
+      {
+        "q": "Do you verify qualifications?",
+        "a": "We discuss qualifications and experience with candidates. Formal verification of documents remains part of your own hiring checks."
+      }
+    ],
+    "metaTitle": "Pharmaceutical Recruitment for QC, QA and Production Roles",
+    "metaDescription": "Pharmaceutical recruitment for quality control, quality assurance, production and pharma sales roles. NorthBridge screens for hands-on domain experience."
+  },
+  {
+    "slug": "manufacturing",
+    "published": true,
+    "name": "Manufacturing",
+    "shortName": "Manufacturing",
+    "bridge": "truss",
+    "tagline": "Plant, production and shop-floor hiring with the site in mind.",
+    "summary": "Recruitment for manufacturing businesses, matching practical experience to the site, the shifts and the processes involved.",
+    "intro": "Manufacturing roles depend on the plant itself: its products, machinery, shift patterns, safety culture and location. We confirm the working environment and technical expectations upfront, and we look for candidates whose practical experience matches the role's operating requirements rather than only its title.",
+    "challenges": [
+      {
+        "title": "Site and shift realities",
+        "text": "Plant location, shift rotation and transport shape which candidates accept an offer and stay."
+      },
+      {
+        "title": "Process and machinery experience",
+        "text": "Experience with comparable equipment and processes shortens the time a new hire needs to become productive."
+      },
+      {
+        "title": "Safety and quality culture",
+        "text": "Candidates need to be comfortable with the standards and systems your site follows."
+      }
+    ],
+    "categories": [
+      "Production and operations",
+      "Maintenance",
+      "Quality",
+      "Planning and stores",
+      "Health, safety and environment",
+      "Plant administration"
+    ],
+    "roles": [
+      "Production Supervisor",
+      "Shift Engineer",
+      "Maintenance Technician",
+      "Quality Inspector",
+      "Production Planner",
+      "Stores Executive",
+      "Safety Officer",
+      "Plant HR Executive"
+    ],
+    "services": [
+      "permanent-recruitment",
+      "specialized-hiring",
+      "recruitment-process-support"
+    ],
+    "approach": [
+      {
+        "title": "Start with the site",
+        "text": "We confirm location, shifts, transport and working conditions before the search begins."
+      },
+      {
+        "title": "Match practical experience",
+        "text": "We ask candidates about the machines, processes and output they have worked with."
+      },
+      {
+        "title": "Check standards fit",
+        "text": "Safety and quality expectations are part of screening, not something discovered after joining."
+      }
+    ],
+    "candidateNote": "Tell us which processes and machines you know, the shifts you can work and the locations you would consider. Practical details matter more here than a polished summary.",
+    "faqs": [
+      {
+        "q": "Do you hire for shop-floor and supervisory roles?",
+        "a": "We discuss technician, supervisory and plant support roles. Share the requirement and we will tell you how we can help."
+      },
+      {
+        "q": "What about relocation to a plant location?",
+        "a": "Relocation is discussed openly with candidates before their profiles are shared, so you know where each person stands."
+      }
+    ],
+    "metaTitle": "Manufacturing Recruitment for Plant and Production Roles",
+    "metaDescription": "Manufacturing recruitment for production, maintenance, quality and plant roles. NorthBridge matches practical experience to your site, shifts and processes."
+  },
+  {
+    "slug": "engineering-technical",
+    "published": true,
+    "name": "Engineering & Technical",
+    "shortName": "Engineering",
+    "bridge": "cable",
+    "tagline": "Hands-on technical roles, assessed beyond keywords.",
+    "summary": "Recruitment for engineering and technical roles where tools, equipment, methods and practical exposure decide suitability.",
+    "intro": "Technical resumes are full of keywords that look alike. What separates candidates is what they have actually done: the equipment they have operated, the methods they have applied, the problems they have solved on site. We use role-specific conversations to understand that practical exposure and match it to your requirement.",
+    "challenges": [
+      {
+        "title": "Keyword-heavy resumes",
+        "text": "Many profiles list the same tools. Real exposure has to be explored in conversation."
+      },
+      {
+        "title": "Unusual skill combinations",
+        "text": "Some roles need an uncommon mix of disciplines, which takes deliberate sourcing."
+      },
+      {
+        "title": "Site and travel requirements",
+        "text": "Project, service and installation roles often involve travel or site postings that must be clear from the start."
+      }
+    ],
+    "categories": [
+      "Mechanical and electrical engineering",
+      "Civil and site engineering",
+      "Service and installation",
+      "Design and drafting",
+      "Instrumentation",
+      "Technical sales"
+    ],
+    "roles": [
+      "Mechanical Engineer",
+      "Electrical Engineer",
+      "Site Engineer",
+      "Service Engineer",
+      "Design Engineer",
+      "Draughtsperson",
+      "Instrumentation Technician",
+      "Technical Sales Engineer"
+    ],
+    "services": [
+      "specialized-hiring",
+      "permanent-recruitment",
+      "recruitment-process-support"
+    ],
+    "approach": [
+      {
+        "title": "Look beyond keywords",
+        "text": "We ask about the tools, equipment, standards and methods candidates have personally used."
+      },
+      {
+        "title": "Define what the role needs",
+        "text": "We separate essential technical skills from those a capable hire can learn on the job."
+      },
+      {
+        "title": "Be upfront about the work",
+        "text": "Travel, site postings and on-call expectations are part of the first conversation."
+      }
+    ],
+    "candidateNote": "Describe the equipment, software, standards and project types you have worked with. Specific examples carry more weight than a list of skills.",
+    "faqs": [
+      {
+        "q": "Do you hire for both design and site roles?",
+        "a": "Yes. We discuss office-based design and drafting roles as well as site, service and installation roles."
+      },
+      {
+        "q": "Can you find candidates with rare skill combinations?",
+        "a": "We will discuss the requirement honestly, including where the market is narrow and which criteria might flex."
+      }
+    ],
+    "metaTitle": "Engineering and Technical Recruitment",
+    "metaDescription": "Engineering recruitment for mechanical, electrical, civil, service and design roles. NorthBridge explores real hands-on exposure, not just keywords."
+  },
+  {
+    "slug": "real-estate-construction",
+    "published": true,
+    "name": "Real Estate & Construction",
+    "shortName": "Real estate",
+    "bridge": "arch",
+    "tagline": "Sales, office and site roles, each with its own brief.",
+    "summary": "Recruitment for property developers, brokers and construction teams, separating sales, office and site requirements.",
+    "intro": "Real estate and construction businesses hire for three very different kinds of work: selling property, running the office and delivering projects on site. Each needs its own brief. We assess client handling for sales roles, coordination for office roles and practical project exposure for site roles, always in the context of the location and responsibilities involved.",
+    "challenges": [
+      {
+        "title": "Different worlds under one roof",
+        "text": "Sales, office and site roles need different people and different screening."
+      },
+      {
+        "title": "Project-linked timelines",
+        "text": "Hiring often follows project launches and milestones, which sets firm deadlines."
+      },
+      {
+        "title": "Location-specific knowledge",
+        "text": "Sales roles benefit from knowing the local market; site roles depend on where the project is."
+      }
+    ],
+    "categories": [
+      "Property sales",
+      "Customer relationship management",
+      "Site engineering and supervision",
+      "Project coordination",
+      "Procurement and billing",
+      "Office administration"
+    ],
+    "roles": [
+      "Sales Manager, Real Estate",
+      "Pre-Sales Executive",
+      "CRM Executive",
+      "Site Engineer",
+      "Site Supervisor",
+      "Project Coordinator",
+      "Quantity Surveyor",
+      "Billing Engineer"
+    ],
+    "services": [
+      "permanent-recruitment",
+      "specialized-hiring",
+      "recruitment-process-support"
+    ],
+    "approach": [
+      {
+        "title": "Separate the briefs",
+        "text": "Sales, office and site roles are run as distinct searches with their own criteria."
+      },
+      {
+        "title": "Assess client handling",
+        "text": "For sales roles, we explore how candidates have handled buyers, site visits and closures."
+      },
+      {
+        "title": "Match project exposure",
+        "text": "For site roles, we ask about the project types, scale and responsibilities candidates have held."
+      }
+    ],
+    "candidateNote": "Tell us whether you work in property sales, project delivery or office functions, the projects or locations you know, and the role you want next.",
+    "faqs": [
+      {
+        "q": "Do you recruit for project sites outside major cities?",
+        "a": "Share the site location and timeline in your brief. Location affects candidate availability, and we will discuss it openly."
+      },
+      {
+        "q": "Can you help staff a sales team for a project launch?",
+        "a": "Include the launch timeline and the number of openings in your brief, and we will discuss a realistic plan."
+      }
+    ],
+    "metaTitle": "Real Estate and Construction Recruitment",
+    "metaDescription": "Real estate and construction recruitment for property sales, CRM, site engineering and project coordination roles. Share your hiring brief with NorthBridge."
+  },
+  {
+    "slug": "business-operations",
+    "published": true,
+    "name": "Business Operations & Corporate Functions",
+    "shortName": "Corporate functions",
+    "bridge": "beam",
+    "tagline": "The responsibilities behind the title, defined before the search.",
+    "summary": "Recruitment for operations, administration, HR, finance and other corporate functions across industries.",
+    "intro": "Corporate roles carry familiar titles that hide very different jobs. An operations executive might manage vendors, run reports or coordinate a team. We start by defining the responsibilities behind the title, then screen for relevant functional experience, stakeholder communication and ownership of day-to-day work.",
+    "challenges": [
+      {
+        "title": "Generic titles",
+        "text": "Titles such as executive, coordinator or associate need defining before screening means anything."
+      },
+      {
+        "title": "Ownership and follow-through",
+        "text": "Corporate roles often depend on people who follow through without close supervision, which is hard to see on paper."
+      },
+      {
+        "title": "Work across teams",
+        "text": "Many roles sit between departments, so communication and coordination carry real weight."
+      }
+    ],
+    "categories": [
+      "Operations and administration",
+      "Human resources",
+      "Finance and accounts",
+      "Procurement and vendor management",
+      "Customer success",
+      "Executive and office support"
+    ],
+    "roles": [
+      "Operations Executive",
+      "Administration Manager",
+      "HR Executive",
+      "Accounts Executive",
+      "Procurement Officer",
+      "Customer Success Associate",
+      "Executive Assistant",
+      "MIS Executive"
+    ],
+    "services": [
+      "permanent-recruitment",
+      "recruitment-process-support",
+      "specialized-hiring"
+    ],
+    "approach": [
+      {
+        "title": "Define the responsibilities",
+        "text": "We write down what the person will own each week before we start looking."
+      },
+      {
+        "title": "Screen for ownership",
+        "text": "We ask candidates for examples of work they handled from start to finish."
+      },
+      {
+        "title": "Hear how they communicate",
+        "text": "Stakeholder communication is assessed in conversation, as it will be in the role."
+      }
+    ],
+    "candidateNote": "Explain what you own in your current role, the tools you use and the kind of team you work best in. Concrete examples help us find the right fit.",
+    "faqs": [
+      {
+        "q": "Do you recruit for non-IT roles across industries?",
+        "a": "Yes. Operations, administration, HR, finance and other corporate roles are recruited across the industries we serve."
+      },
+      {
+        "q": "What should a brief for a corporate role include?",
+        "a": "List the main responsibilities, reporting line, tools used, location and compensation range. Our hiring brief form prompts you for each of these."
+      }
+    ],
+    "metaTitle": "Business Operations and Corporate Function Recruitment",
+    "metaDescription": "Recruitment for operations, administration, HR, finance and corporate roles. NorthBridge defines the responsibilities behind the title, then screens for fit."
+  },
+  {
+    "slug": "healthcare",
+    "published": false,
+    "_note": "Hidden until NorthBridge confirms it recruits for healthcare. Set published to true and review the text before showing it.",
+    "name": "Healthcare",
+    "shortName": "Healthcare",
+    "bridge": "arch",
+    "tagline": "Clinical and non-clinical roles, screened for the setting they work in.",
+    "summary": "Recruitment for hospitals, clinics and healthcare businesses across clinical support and administrative roles.",
+    "intro": "Healthcare roles depend on the setting, the patients served and the standards of care involved. Requirements are clarified with the employer before any search begins.",
+    "challenges": [
+      {
+        "title": "Registration and qualifications",
+        "text": "Clinical roles depend on qualifications and registrations that must be confirmed by the employer."
+      },
+      {
+        "title": "Shift patterns",
+        "text": "Round-the-clock care means shift expectations must be clear upfront."
+      }
+    ],
+    "categories": [
+      "Hospital administration",
+      "Front office and patient services",
+      "Clinical support"
+    ],
+    "roles": [
+      "Front Office Executive",
+      "Patient Care Coordinator",
+      "Hospital Administrator"
+    ],
+    "services": [
+      "permanent-recruitment"
+    ],
+    "approach": [
+      {
+        "title": "Clarify the setting",
+        "text": "We confirm the care setting, shifts and qualifications required."
+      }
+    ],
+    "candidateNote": "Tell us about the care settings you have worked in and the shifts you are open to.",
+    "faqs": [],
+    "metaTitle": "Healthcare Recruitment",
+    "metaDescription": "Healthcare recruitment for clinical support and administrative roles."
+  }
+]

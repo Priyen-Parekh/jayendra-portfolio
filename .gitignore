@@ -1,7 +1,16 @@
-.venv/
-__pycache__/
-*.py[cod]
+# build output
+dist/
+.astro/
+.vercel/
+
+# dependencies
+node_modules/
+
+# logs and environment
+npm-debug.log*
 .env
 .env.*
-.vercel/
+!.env.example
+
+# OS files
 .DS_Store

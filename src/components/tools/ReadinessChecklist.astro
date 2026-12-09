@@ -1,0 +1,137 @@
+---
+/**
+ * Career readiness checklist. Ticks live only in the page: nothing is saved,
+ * so the list resets when the page is reloaded.
+ */
+const groups = [
+  {
+    title: 'Your resume',
+    items: [
+      'Updated with your current or most recent role and dates',
+      'Contact details are correct: phone number, email and city',
+      'Each role lists results, not only duties (numbers where you have them)',
+      'Two pages or fewer, saved as a PDF with your name in the file name',
+    ],
+  },
+  {
+    title: 'The practical details',
+    items: [
+      'You know your notice period and whether it can be shortened',
+      'You have a realistic expected compensation range in mind',
+      'You know which cities or work arrangements you would accept',
+      'Your LinkedIn profile matches the dates and titles on your resume',
+    ],
+  },
+  {
+    title: 'Interview readiness',
+    items: [
+      'You can explain why you want to move, in one or two sentences',
+      'You have three examples of problems you solved, with the outcome',
+      'You have questions ready about the team, the role and how success is measured',
+    ],
+  },
+];
+const total = groups.reduce((n, g) => n + g.items.length, 0);
+---
+<section class="band band--white check-band" id="readiness" aria-labelledby="check-title">
+  <div class="wrap check-grid">
+    <div class="check-intro">
+      <h2 id="check-title">Are you ready for your next move?</h2>
+      <p class="lede muted">A quick checklist before you share your resume. It isn't saved anywhere, so tick freely.</p>
+      <div class="meter" data-check-meter>
+        <div class="meter-track" aria-hidden="true"><span class="meter-fill" data-check-fill></span></div>
+        <p class="meter-text" data-check-text aria-live="polite">{total} items to review</p>
+      </div>
+      <div class="check-done" data-check-done hidden>
+        <p>You're well prepared. Share your resume with our recruitment team.</p>
+        <a class="btn btn--candidate" href="/submit-resume">Prepare your career inquiry</a>
+      </div>
+    </div>
+    <form class="check-list form--candidate" data-checklist data-total={total} aria-labelledby="check-title">
+      {groups.map((g, gi) => (
+        <fieldset class="check-group">
+          <legend>{g.title}</legend>
+          {g.items.map((item, ii) => (
+            <label class="check-item">
+              <input type="checkbox" name={`check-${gi}-${ii}`} />
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-label">{item}</span>
+            </label>
+          ))}
+        </fieldset>
+      ))}
+      <button type="reset" class="link check-reset">Clear all ticks</button>
+    </form>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-checklist]').forEach((form) => {
+    const total = Number(form.dataset.total);
+    const root = form.closest('section')!;
+    const fill = root.querySelector<HTMLElement>('[data-check-fill]')!;
+    const text = root.querySelector<HTMLElement>('[data-check-text]')!;
+    const done = root.querySelector<HTMLElement>('[data-check-done]')!;
+    const update = () => {
+      const n = form.querySelectorAll('input:checked').length;
+      fill.style.width = `${(n / total) * 100}%`;
+      text.textContent = n === 0 ? `${total} items to review` : `${n} of ${total} ready`;
+      done.hidden = n !== total;
+    };
+    form.addEventListener('change', update);
+    form.addEventListener('reset', () => requestAnimationFrame(update));
+    update();
+  });
+</script>
+
+<style>
+  .check-grid { display: grid; gap: var(--space-xl); }
+  .check-intro { display: grid; gap: 1.25rem; align-content: start; }
+  .meter { display: grid; gap: 0.5rem; max-width: 24rem; }
+  .meter-track { height: 8px; border-radius: 8px; background: var(--mist); overflow: hidden; }
+  .meter-fill { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--lagoon), var(--champagne)); border-radius: inherit; transition: width 0.4s var(--ease-out); }
+  .meter-text { margin: 0; font-weight: 700; color: var(--lagoon); }
+  .check-done { display: grid; gap: 0.75rem; justify-items: start; padding: 1.25rem; border-radius: var(--radius-m); background: var(--lagoon-tint); }
+  .check-done p { margin: 0; font-weight: 600; }
+  .check-list { display: grid; gap: 1.75rem; }
+  .check-group { border: 0; padding: 0; margin: 0; display: grid; gap: 0.25rem; }
+  .check-group legend { font-family: var(--font-display); font-weight: 600; font-size: var(--step-1); margin-bottom: 0.5rem; padding: 0; }
+  .check-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: 0.85rem;
+    align-items: start;
+    padding: 0.75rem 0.25rem;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .check-item input { position: absolute; opacity: 0; width: 1.5rem; height: 1.5rem; margin: 0; cursor: pointer; }
+  .check-box {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 6px;
+    border: 2px solid color-mix(in srgb, var(--ink) 40%, transparent);
+    display: grid;
+    place-items: center;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .check-box::after {
+    content: '';
+    width: 0.45rem;
+    height: 0.8rem;
+    border: solid #fff;
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg) translate(-1px, -1px) scale(0);
+    transition: transform 0.2s var(--ease-out);
+  }
+  .check-item input:checked + .check-box { background: var(--lagoon); border-color: var(--lagoon); }
+  .check-item input:checked + .check-box::after { transform: rotate(45deg) translate(-1px, -1px) scale(1); }
+  .check-item input:focus-visible + .check-box { outline: 3px solid var(--lagoon); outline-offset: 2px; }
+  .check-item input:checked ~ .check-label { color: var(--slate); }
+  .check-reset { justify-self: start; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+  @media (min-width: 1040px) {
+    .check-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+    .check-intro { position: sticky; top: calc(var(--header-h) + 2rem); }
+  }
+</style>

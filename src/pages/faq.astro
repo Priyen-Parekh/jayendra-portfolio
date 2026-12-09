@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/ui/Icon.astro';
+import FaqList from '../components/faq/FaqList.astro';
+import EmailLine from '../components/ui/EmailLine.astro';
+import { faqs, site } from '../lib/data';
+
+const groups = [
+  { key: 'employers', label: 'For employers', items: faqs.employers, tone: 'employer' },
+  { key: 'candidates', label: 'For candidates', items: faqs.candidates, tone: 'candidate' },
+  { key: 'general', label: 'General', items: faqs.general, tone: 'brand' },
+] as const;
+const all = [...faqs.employers, ...faqs.candidates, ...faqs.general];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: all.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const suggestions = ['resume', 'fees', 'confidential', 'industries', 'email did not open', 'fresh graduates'];
+---
+<BaseLayout
+  title="Frequently Asked Questions"
+  description="Answers to common questions from employers and candidates about working with NorthBridge Consultancy, sharing requirements and sending resumes."
+  path="/faq"
+  breadcrumbs={[{ name: 'FAQ', href: '/faq' }]}
+  structuredData={[faqLd]}
+>
+  <PageHero
+    title="Questions, answered plainly."
+    lede="Find an answer quickly by searching, or browse the questions for employers and candidates."
+    audience="brand"
+    kicker="FAQ"
+    bridge="beam"
+    compact
+  />
+
+  <section class="band band--light" aria-label="Frequently asked questions">
+    <div class="wrap faq-page" data-faq-root>
+      <div class="finder" role="search">
+        <label for="faq-search" class="finder-label">Search the questions</label>
+        <div class="finder-box">
+          <Icon name="search" />
+          <input id="faq-search" type="search" autocomplete="off" placeholder="Try 'resume' or 'confidential'" data-faq-search maxlength="80" />
+        </div>
+        <p class="finder-hint">
+          <span>Popular:</span>
+          {suggestions.map((s) => <button type="button" class="finder-chip" data-faq-suggest={s}>{s}</button>)}
+        </p>
+        <p class="finder-status" data-faq-status role="status" aria-live="polite"></p>
+        <div class="finder-empty" data-faq-empty hidden>
+          <p>No answer matches that yet. Ask us directly and we'll reply by email:</p>
+          <p class="finder-emails">Employers: <EmailLine email={site.emails.client} /></p>
+          <p class="finder-emails">Candidates: <EmailLine email={site.emails.career} /></p>
+        </div>
+      </div>
+
+      <div data-tabs class="faq-groups">
+        <div class="faq-switch" role="tablist" aria-label="Questions for">
+          {groups.map((g, i) => (
+            <button type="button" role="tab" id={`faq-tab-${g.key}`} aria-controls={`faq-panel-${g.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-value={g.key} data-hash={g.key} class={`tab--${g.tone}`}>
+              {g.label}
+            </button>
+          ))}
+        </div>
+        {groups.map((g, i) => (
+          <div role="tabpanel" id={`faq-panel-${g.key}`} aria-labelledby={`faq-tab-${g.key}`} hidden={i !== 0} data-panel data-faq-group>
+            <h2 class="group-title">{g.label}</h2>
+            <FaqList items={g.items} tone={g.tone} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--white" aria-labelledby="faq-still">
+    <div class="wrap still">
+      <h2 id="faq-still">Still have a question?</h2>
+      <div class="still-cols">
+        <div class="still-col">
+          <h3>Employers and partnerships</h3>
+          <EmailLine email={site.emails.client} subject="Business Inquiry" />
+          <a class="link link--employer" href="/hire-talent">Or prepare a hiring brief</a>
+        </div>
+        <div class="still-col">
+          <h3>Candidates and resumes</h3>
+          <EmailLine email={site.emails.career} subject="Career Question" />
+          <a class="link link--candidate" href="/submit-resume">Or prepare a career inquiry</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../scripts/tabs';
+  import '../scripts/faq-search';
+</script>
+
+<style>
+  .faq-page { display: grid; gap: var(--space-xl); }
+  .finder { display: grid; gap: 0.75rem; align-content: start; }
+  .finder-label { font-family: var(--font-display); font-weight: 600; font-size: var(--step-2); letter-spacing: -0.02em; }
+  .finder-box { position: relative; }
+  .finder-box :global(svg) { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--slate); pointer-events: none; }
+  .finder-box input {
+    width: 100%;
+    font: inherit;
+    font-size: var(--step-1);
+    padding: 0.95rem 1rem 0.95rem 3rem;
+    border-radius: var(--radius-m);
+    border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
+    background: #fff;
+    color: var(--ink);
+  }
+  .finder-box input:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; border-color: var(--signal); }
+  .finder-hint { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; color: var(--slate); font-size: 0.92rem; }
+  .finder-chip { font: inherit; font-size: 0.88rem; padding: 0.3rem 0.75rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+  .finder-chip:hover { border-color: var(--slate); }
+  .finder-status { margin: 0; font-weight: 600; }
+  .finder-status:empty { display: none; }
+  .finder-empty { padding: 1.25rem; border-radius: var(--radius-m); background: #fff; border: 1px solid var(--line); display: grid; gap: 0.5rem; }
+  .finder-empty p { margin: 0; }
+  .finder-emails { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; }
+  .faq-groups { display: grid; gap: 1.25rem; }
+  .faq-switch { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .faq-switch button { font: inherit; font-weight: 700; padding: 0.55rem 1.1rem; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--slate); cursor: pointer; }
+  .faq-switch button:hover { color: var(--ink); border-color: var(--slate); }
+  .faq-switch .tab--employer[aria-selected='true'] { color: var(--signal-deep); border-color: var(--signal); background: var(--signal-tint); }
+  .faq-switch .tab--candidate[aria-selected='true'] { color: var(--lagoon); border-color: var(--lagoon); background: var(--lagoon-tint); }
+  .faq-switch .tab--brand[aria-selected='true'] { color: var(--ink); border-color: var(--ink); background: var(--mist); }
+  .group-title { font-size: var(--step-2); margin-bottom: 0.75rem; }
+  :global(.js) [data-faq-root]:not([data-searching]) .group-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  [data-searching] .faq-switch { display: none; }
+  [data-searching] [data-faq-group] { display: block !important; margin-bottom: 1.5rem; }
+  [data-searching] [data-faq-group][data-empty] { display: none !important; }
+  .still { display: grid; gap: var(--space-l); }
+  .still-cols { display: grid; gap: 1.5rem; }
+  .still-col { display: grid; gap: 0.6rem; justify-items: start; padding: 1.5rem; border-radius: var(--radius-m); border: 1px solid var(--line); }
+  .still-col h3 { font-size: var(--step-1); }
+  @media (min-width: 760px) { .still-cols { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1040px) {
+    .faq-page { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+    .finder { position: sticky; top: calc(var(--header-h) + 2rem); }
+    .still { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+  }
+</style>

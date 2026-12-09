@@ -1,0 +1,180 @@
+---
+/**
+ * Industry explorer: a vertical index of sectors on the left, details on the
+ * right. Built on the shared tabs script; without JavaScript every sector
+ * shows in sequence.
+ */
+import Icon from '../ui/Icon.astro';
+import BridgeArt from '../ui/BridgeArt.astro';
+import { industries, servicesFor } from '../../lib/data';
+---
+<section class="band band--dark industries-band" aria-labelledby="industries-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="industries-title">Industry understanding. Recruitment with purpose.</h2>
+      <p class="lede">Every sector hires differently. Choose one to see the roles we recruit for, what makes hiring there difficult, and how we approach it.</p>
+    </div>
+
+    <div class="explorer" data-tabs>
+      <div class="explorer-index" role="tablist" aria-label="Industries">
+        {industries.map((ind, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`ind-tab-${ind.slug}`}
+            aria-controls={`ind-panel-${ind.slug}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            data-value={ind.slug}
+          >
+            <span>{ind.name}</span>
+          </button>
+        ))}
+      </div>
+
+      {industries.map((ind, i) => {
+        const svc = servicesFor(ind);
+        return (
+          <div
+            class="explorer-panel"
+            role="tabpanel"
+            id={`ind-panel-${ind.slug}`}
+            aria-labelledby={`ind-tab-${ind.slug}`}
+            tabindex="0"
+            hidden={i !== 0}
+            data-panel
+          >
+            <BridgeArt type={ind.bridge} animate={false} class="explorer-bridge" />
+            <h3>{ind.name}</h3>
+            <p class="explorer-tagline">{ind.tagline}</p>
+            <div class="explorer-cols">
+              <div>
+                <h4>Roles we recruit for</h4>
+                <ul class="chip-list" role="list">
+                  {ind.roles.slice(0, 8).map((r) => <li class="chip">{r}</li>)}
+                </ul>
+              </div>
+              <div>
+                <h4>What makes hiring difficult</h4>
+                <ul class="explorer-list" role="list">
+                  {ind.challenges.slice(0, 3).map((c) => <li>{c.title}</li>)}
+                </ul>
+              </div>
+              <div>
+                <h4>Relevant services</h4>
+                <ul class="explorer-list" role="list">
+                  {svc.map((s) => <li><a href={`/services/${s.slug}`}>{s.name}</a></li>)}
+                </ul>
+              </div>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn--light" href={`/industries/${ind.slug}`}>Recruitment for {ind.shortName} <Icon name="arrow" class="btn-icon" /></a>
+              <a class="btn btn--ghost" href={`/hire-talent?industry=${encodeURIComponent(ind.name)}`}>Share a requirement</a>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/tabs';
+</script>
+
+<style>
+  .explorer { display: grid; gap: 1.5rem; }
+  .explorer-index {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    scrollbar-width: thin;
+  }
+  .explorer-index button {
+    flex: none;
+    font: inherit;
+    font-weight: 600;
+    color: var(--on-dark-muted);
+    background: transparent;
+    border: 1px solid var(--ocean-line);
+    border-radius: 999px;
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    text-align: left;
+    transition: color 0.2s, background 0.2s, border-color 0.2s;
+  }
+  .explorer-index button:hover { color: var(--on-dark); border-color: var(--on-dark-muted); }
+  .explorer-index button[aria-selected='true'] { color: var(--midnight); background: var(--on-dark); border-color: var(--on-dark); }
+
+  .explorer-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(1.5rem, 3vw, 2.75rem);
+    border-radius: var(--radius-l);
+    background: var(--ocean);
+    border: 1px solid var(--ocean-line);
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+    min-height: 30rem;
+  }
+  .explorer-panel:focus-visible { outline-offset: 4px; }
+  .explorer-panel :global(.explorer-bridge) {
+    position: absolute;
+    right: -4%;
+    top: -2%;
+    width: 60%;
+    z-index: -1;
+    opacity: 0.22;
+    pointer-events: none;
+  }
+  .explorer-panel h3 { font-size: var(--step-4); letter-spacing: -0.035em; max-width: 16ch; }
+  .explorer-tagline { margin: 0; font-size: var(--step-1); color: var(--on-dark-muted); max-width: 40ch; }
+  .explorer-cols { display: grid; gap: 1.5rem; margin-top: 0.5rem; }
+  .explorer-cols h4 { font-size: 1rem; color: var(--glacier); margin-bottom: 0.75rem; font-family: var(--font-body); font-weight: 700; }
+  .explorer-list { list-style: none; display: grid; gap: 0.45rem; color: var(--on-dark); }
+  .explorer-list li { padding-left: 1rem; position: relative; }
+  .explorer-list li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 6px; height: 1.5px; background: var(--champagne); }
+  .explorer-list a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
+  .explorer-list a:hover { text-decoration-color: currentColor; }
+
+  @media (min-width: 720px) {
+    .explorer-cols { grid-template-columns: 1.3fr 1fr 1fr; }
+  }
+  @media (min-width: 1000px) {
+    .explorer { grid-template-columns: minmax(15rem, 1fr) minmax(0, 3fr); align-items: start; }
+    .explorer-index {
+      flex-direction: column;
+      overflow: visible;
+      gap: 0;
+      border-top: 1px solid var(--ocean-line);
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+    }
+    .explorer-index button {
+      border: 0;
+      border-bottom: 1px solid var(--ocean-line);
+      border-radius: 0;
+      padding: 0.85rem 0.25rem 0.85rem 1.4rem;
+      position: relative;
+    }
+    .explorer-index button::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      margin-top: -4px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ocean-line);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .explorer-index button:hover { border-color: var(--ocean-line); background: transparent; }
+    .explorer-index button[aria-selected='true'] { background: transparent; color: var(--on-dark); }
+    .explorer-index button[aria-selected='true']::before { background: var(--champagne); border-color: var(--champagne); }
+    .explorer-panel :global(.explorer-bridge) { width: 52%; }
+  }
+</style>

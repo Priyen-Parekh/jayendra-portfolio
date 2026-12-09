@@ -1,0 +1,163 @@
+---
+/**
+ * The recruitment process as a bridge deck: six piers, one per step.
+ * A switch flips between the employer and the candidate journey.
+ * These are real sequences, so the steps are numbered.
+ */
+import { recruitmentProcess } from '../../lib/data';
+
+interface Props { title?: string; lede?: string; id?: string; initial?: 'employers' | 'candidates' }
+const {
+  title = 'A structured process. A human approach.',
+  lede = 'Six clear stages on each side, so everyone knows what has happened, what happens next and who is responsible for it.',
+  id = 'process',
+  initial = 'employers',
+} = Astro.props;
+
+const journeys = [
+  { key: 'employers', label: 'For employers', steps: recruitmentProcess.employers, cta: { href: '/hire-talent', text: 'Start with a hiring brief', cls: 'btn--employer' } },
+  { key: 'candidates', label: 'For candidates', steps: recruitmentProcess.candidates, cta: { href: '/submit-resume', text: 'Start with a career inquiry', cls: 'btn--candidate' } },
+] as const;
+---
+<section class="band band--white process-band" aria-labelledby={`${id}-title`} id={id}>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id={`${id}-title`}>{title}</h2>
+      <p class="lede">{lede}</p>
+    </div>
+
+    <div class="switcher" data-tabs data-active={initial}>
+      <div class="switch" role="tablist" aria-label="Choose a journey">
+        {journeys.map((j) => (
+          <button
+            type="button"
+            role="tab"
+            id={`${id}-tab-${j.key}`}
+            aria-controls={`${id}-panel-${j.key}`}
+            aria-selected={j.key === initial ? 'true' : 'false'}
+            tabindex={j.key === initial ? 0 : -1}
+            data-value={j.key}
+            data-hash={j.key}
+            class={`switch-${j.key}`}
+          >{j.label}</button>
+        ))}
+      </div>
+
+      {journeys.map((j) => (
+        <div
+          role="tabpanel"
+          id={`${id}-panel-${j.key}`}
+          aria-labelledby={`${id}-tab-${j.key}`}
+          class:list={['journey', `journey--${j.key}`]}
+          hidden={j.key !== initial}
+          data-panel
+        >
+          <h3 class="visually-hidden">{j.label}: recruitment process</h3>
+          <ol class="steps">
+            {j.steps.map((s, i) => (
+              <li class="step-item" style={`--i:${i}`}>
+                <span class="step-pier" aria-hidden="true"></span>
+                <span class="step-num">Step {i + 1}</span>
+                <h4>{s.title}</h4>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+          <a class:list={['btn', j.cta.cls]} href={j.cta.href}>{j.cta.text}</a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/tabs';
+</script>
+
+<style>
+  .process-band { scroll-margin-top: var(--header-h); }
+  .switcher { display: grid; gap: var(--space-l); }
+  .switch {
+    justify-self: start;
+    display: inline-flex;
+    padding: 0.3rem;
+    border-radius: 999px;
+    background: var(--mist);
+    border: 1px solid var(--line);
+  }
+  .switch button {
+    font: inherit;
+    font-weight: 700;
+    border: 0;
+    background: transparent;
+    color: var(--slate);
+    padding: 0.7rem 1.25rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s;
+  }
+  .switch button:hover { color: var(--ink); }
+  .switch .switch-employers[aria-selected='true'] { background: var(--signal); color: #fff; }
+  .switch .switch-candidates[aria-selected='true'] { background: var(--lagoon); color: #fff; }
+
+  .journey { display: grid; gap: var(--space-l); justify-items: start; }
+  .steps { list-style: none; display: grid; gap: 0; width: 100%; counter-reset: none; }
+  .step-item {
+    position: relative;
+    display: grid;
+    gap: 0.4rem;
+    padding: 0 0 1.75rem 2.75rem;
+  }
+  /* Vertical deck on small screens */
+  .step-item::before {
+    content: '';
+    position: absolute;
+    left: 0.6rem;
+    top: 0.4rem;
+    bottom: -0.4rem;
+    width: 2px;
+    background: var(--line);
+  }
+  .step-item:last-child::before { display: none; }
+  .step-pier {
+    position: absolute;
+    left: 0.15rem;
+    top: 0.2rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--signal);
+  }
+  .journey--candidates .step-pier { border-color: var(--lagoon); }
+  .step-item:last-child .step-pier { border-color: var(--champagne-deep); background: var(--champagne); }
+  .step-num { font-weight: 700; font-size: 0.9rem; color: var(--signal-deep); }
+  .journey--candidates .step-num { color: var(--lagoon); }
+  .step-item h4 { font-size: var(--step-1); letter-spacing: -0.015em; }
+  .step-item p { margin: 0; color: var(--slate); font-size: 0.98rem; max-width: 46ch; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .journey:not([hidden]) .step-item { animation: step-in 0.55s var(--ease-out) both; animation-delay: calc(var(--i) * 70ms); }
+  }
+  @keyframes step-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* Horizontal deck from tablet landscape up */
+  @media (min-width: 1000px) {
+    .steps { grid-template-columns: repeat(6, minmax(0, 1fr)); padding-top: 2.5rem; position: relative; }
+    .steps::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0.55rem;
+      height: 3px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--signal), var(--signal) 85%, var(--champagne));
+    }
+    .journey--candidates .steps::before { background: linear-gradient(90deg, var(--lagoon), var(--lagoon) 85%, var(--champagne)); }
+    .step-item { padding: 0 1.25rem 0 0; }
+    .step-item::before { left: 0.5rem; top: -1.9rem; bottom: auto; height: 1.9rem; width: 2px; }
+    .step-item:last-child::before { display: block; }
+    .step-pier { left: 0; top: -2.55rem; }
+  }
+</style>

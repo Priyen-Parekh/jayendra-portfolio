@@ -1,0 +1,105 @@
+---
+/**
+ * Service recommendation tool. Four questions produce a suggested starting
+ * point from the published services only. Answers stay in the page; the
+ * visitor can email them to the client address or carry them to the full brief.
+ */
+import Choices from '../forms/Choices.astro';
+import Field from '../forms/Field.astro';
+import Icon from '../ui/Icon.astro';
+import { services } from '../../lib/data';
+
+const catalog = JSON.stringify(services.map((s) => ({ slug: s.slug, name: s.name, summary: s.summary })));
+---
+<section class="band band--white rec-band" id="recommender" aria-labelledby="rec-title">
+  <div class="wrap rec-grid">
+    <div class="rec-intro">
+      <h2 id="rec-title">Find the right recruitment approach.</h2>
+      <p class="lede muted">Four questions about your requirement. You'll see which of our services is the natural starting point and how we would approach the search.</p>
+      <p class="notice notice--info"><Icon name="info" /> <span>This is general guidance to start a conversation. It is not an assessment of your requirement or a quotation.</span></p>
+    </div>
+
+    <div class="rec-body">
+      <form class="rec-form form--employer" data-recommender data-services={catalog} novalidate aria-labelledby="rec-title">
+        <Choices name="rec-count" legend="How many people do you need to hire?" required options={[
+          { value: '1', label: 'One position' },
+          { value: '2-5', label: '2 to 5 positions' },
+          { value: '6+', label: '6 or more' },
+        ]} />
+        <Choices name="rec-role" legend="What kind of role is it?" required options={[
+          { value: 'core', label: 'A core role in the business' },
+          { value: 'specialist', label: 'A specialist or technical role' },
+          { value: 'senior', label: 'A senior or leadership role' },
+        ]} />
+        <Choices name="rec-help" legend="What help do you need?" required options={[
+          { value: 'full', label: 'Run the search for us' },
+          { value: 'support', label: 'Support parts of our own process' },
+        ]} />
+        <Choices name="rec-urgency" legend="How soon do you need someone?" required options={[
+          { value: 'Immediate', label: 'Immediately' },
+          { value: 'Within 1-3 months', label: 'Within 1 to 3 months' },
+          { value: 'Flexible', label: 'Flexible' },
+        ]} />
+        <div class="form-grid form-grid--2">
+          <Field id="rec-company" name="rec-company" label="Company name" hint="Used only if you email these answers." maxlength={120} autocomplete="organization" />
+          <Field id="rec-role-title" name="rec-role-title" label="Role title" hint="For example, Credit Manager." maxlength={120} />
+        </div>
+        <p class="rec-error" data-rec-error role="alert" hidden></p>
+        <div class="btn-row">
+          <button class="btn btn--employer" type="submit">Show suggested approach <Icon name="arrow" class="btn-icon" /></button>
+        </div>
+      </form>
+
+      <div class="rec-result" data-rec-result hidden tabindex="-1" aria-labelledby="rec-result-title">
+        <p class="rec-result-kicker">Suggested starting point</p>
+        <h3 id="rec-result-title" data-rec-name></h3>
+        <p class="rec-summary" data-rec-summary></p>
+        <a class="link link--employer" data-rec-link href="/services">About this service</a>
+        <h4>How we would approach it</h4>
+        <ul class="rec-steps" data-rec-steps></ul>
+        <p class="rec-disclaimer">General guidance based on your four answers. Our team will confirm the right approach once we understand the role in detail.</p>
+        <div class="btn-row">
+          <button class="btn btn--employer" type="button" data-rec-email><Icon name="mail" class="btn-icon" /> Email These Requirements</button>
+          <button class="btn btn--ghost" type="button" data-rec-copy><Icon name="copy" class="btn-icon" /> Copy Email Content</button>
+          <a class="btn btn--ghost" data-rec-brief href="/hire-talent">Prepare a Full Hiring Brief</a>
+        </div>
+        <p class="rec-status" data-rec-status role="status"></p>
+        <button class="link rec-reset" type="button" data-rec-reset>Change my answers</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/recommender';
+</script>
+
+<style>
+  .rec-grid { display: grid; gap: var(--space-xl); }
+  .rec-intro { display: grid; gap: 1.25rem; align-content: start; }
+  .rec-form { display: grid; gap: 1.5rem; }
+  .rec-error { margin: 0; color: var(--danger); font-weight: 600; }
+  .rec-result {
+    display: grid;
+    gap: 0.9rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-radius: var(--radius-l);
+    background: var(--signal-tint);
+    border: 1px solid color-mix(in srgb, var(--signal) 25%, transparent);
+    justify-items: start;
+  }
+  .rec-result:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+  .rec-result-kicker { margin: 0; font-weight: 700; color: var(--signal-deep); }
+  .rec-result h3 { font-size: var(--step-4); letter-spacing: -0.035em; }
+  .rec-summary { margin: 0; font-size: var(--step-1); max-width: 52ch; }
+  .rec-result h4 { margin-top: 0.75rem; font-size: var(--step-1); }
+  .rec-steps { display: grid; gap: 0.5rem; padding-left: 1.2rem; max-width: 62ch; }
+  .rec-disclaimer { margin: 0; color: var(--slate); font-size: 0.92rem; }
+  .rec-status { margin: 0; font-weight: 600; }
+  .rec-status:empty { display: none; }
+  .rec-reset { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+  @media (min-width: 1040px) {
+    .rec-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+    .rec-intro { position: sticky; top: calc(var(--header-h) + 2rem); }
+  }
+</style>

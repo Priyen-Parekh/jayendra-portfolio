@@ -1,0 +1,85 @@
+---
+/**
+ * Why NorthBridge: a suspension cable carries six commitments. Each hanger
+ * drops to one card. These are working commitments, not performance claims.
+ */
+const reasons = [
+  { title: 'Both sides of the hire', text: 'We work with employers and candidates, so we understand what each side needs before we connect them.' },
+  { title: 'Briefs before searches', text: 'We agree the role, the must-haves and the deal-breakers before anyone is approached.' },
+  { title: 'Fewer, better profiles', text: 'You receive candidates who match the brief, each with a short note on why.' },
+  { title: 'Industry awareness', text: 'We recruit across BFSI, technology, FMCG, pharma, manufacturing and more, and we learn how each one hires.' },
+  { title: 'Discretion as standard', text: 'Candidate details are shared only for roles they agree to. Confidential searches stay confidential.' },
+  { title: 'Clear communication', text: 'Updates at every stage, and honest feedback when a match is not right.' },
+];
+const W = 1200;
+const xs = reasons.map((_, i) => 100 + i * 200);
+// Catenary-like cable between two towers at x=0 and x=1200
+const sag = (x: number) => 40 + 110 * (1 - ((x - 600) / 600) ** 2);
+let cable = `M0 40`;
+for (let x = 20; x <= W; x += 20) cable += `L${x} ${Math.round(sag(x) * 10) / 10}`;
+---
+<section class="band band--ocean why-band" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="why-title">Meaningful connections. Lasting possibilities.</h2>
+      <p class="lede">What you can expect when you work with NorthBridge, whichever side of the hire you are on.</p>
+    </div>
+
+    <div class="span">
+      <svg class="span-cable" viewBox={`0 0 ${W} 200`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d={cable} class="cable" pathLength="1" />
+        {xs.map((x) => <path d={`M${x} ${sag(x)}V200`} class="hanger" />)}
+        {xs.map((x) => <circle cx={x} cy={sag(x)} r="5" class="clamp" />)}
+      </svg>
+      <ul class="reasons" role="list">
+        {reasons.map((r) => (
+          <li class="reason">
+            <h3>{r.title}</h3>
+            <p>{r.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .span { position: relative; }
+  .span-cable { display: none; }
+  .reasons { list-style: none; display: grid; gap: 1rem; }
+  .reason {
+    padding: 1.5rem;
+    border-radius: var(--radius-m);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--ocean-line);
+    border-top: 3px solid var(--glacier);
+  }
+  .reason h3 { font-size: var(--step-1); color: var(--on-dark); letter-spacing: -0.015em; margin-bottom: 0.5rem; }
+  .reason p { margin: 0; color: var(--on-dark-muted); font-size: 0.98rem; }
+
+  @media (min-width: 640px) {
+    .reasons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1100px) {
+    .span-cable {
+      display: block;
+      width: 100%;
+      height: 9rem;
+      overflow: visible;
+    }
+    .cable { fill: none; stroke: var(--glacier); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+    .hanger { stroke: var(--on-dark-muted); stroke-width: 1.2; opacity: 0.55; vector-effect: non-scaling-stroke; }
+    .clamp { fill: var(--champagne); }
+    .reasons { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.9rem; }
+    .reason { border-top-color: var(--on-dark-muted); padding: 1.25rem; }
+    .reason h3 { font-size: 1.12rem; }
+    .reason p { font-size: 0.93rem; }
+
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .cable { stroke-dasharray: 1; animation: cable-draw linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+      }
+    }
+  }
+  @keyframes cable-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+</style>

@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/ui/Icon.astro';
+import GeneralInquiryForm from '../components/forms/GeneralInquiryForm.astro';
+import { site } from '../lib/data';
+
+const hiringMail = `mailto:${site.emails.client}?subject=${encodeURIComponent('Hiring Inquiry')}`;
+const resumeMail = `mailto:${site.emails.career}?subject=${encodeURIComponent('Career Inquiry')}`;
+---
+<BaseLayout
+  title="Contact NorthBridge Consultancy"
+  description="Contact NorthBridge Consultancy. Employers: client@northbridge.fit. Candidates: career@northbridge.fit. Prepare a structured email in a few steps."
+  path="/contact"
+  breadcrumbs={[{ name: 'Contact', href: '/contact' }]}
+>
+  <PageHero
+    title="Let's start the right conversation."
+    lede="We work by email, so your message reaches the team that handles it. Choose the address that matches why you are getting in touch."
+    audience="brand"
+    kicker="Contact"
+    bridge="beam"
+    compact
+  />
+
+  <section class="band band--light" aria-label="Contact options">
+    <div class="wrap doors">
+      <article class="door door--employer" aria-labelledby="door-employer">
+        <p class="door-who">Employers and partnerships</p>
+        <h2 id="door-employer">Hiring, requirements and business inquiries</h2>
+        <a class="door-email" href={hiringMail}>{site.emails.client}</a>
+        <div class="door-actions">
+          <a class="btn btn--employer" href={hiringMail}><Icon name="mail" class="btn-icon" /> Send Hiring Inquiry</a>
+          <button class="btn btn--ghost" type="button" data-copy={site.emails.client} data-copy-done="Copied" aria-label={`Copy Email Address ${site.emails.client}`}><Icon name="copy" class="btn-icon" /> <span data-copy-text>Copy Email Address</span></button>
+          <a class="btn btn--ghost" href="/hire-talent">Prepare Detailed Hiring Brief</a>
+        </div>
+      </article>
+
+      <article class="door door--candidate" aria-labelledby="door-candidate">
+        <p class="door-who">Candidates and professionals</p>
+        <h2 id="door-candidate">Resumes, career inquiries and applications</h2>
+        <a class="door-email" href={resumeMail}>{site.emails.career}</a>
+        <div class="door-actions">
+          <a class="btn btn--candidate" href={resumeMail}><Icon name="mail" class="btn-icon" /> Email Your Resume</a>
+          <button class="btn btn--ghost" type="button" data-copy={site.emails.career} data-copy-done="Copied" aria-label={`Copy Email Address ${site.emails.career}`}><Icon name="copy" class="btn-icon" /> <span data-copy-text>Copy Email Address</span></button>
+          <a class="btn btn--ghost" href="/submit-resume">Prepare Career Inquiry</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band band--white" aria-labelledby="general-title" id="write">
+    <div class="wrap general">
+      <div class="general-intro">
+        <h2 id="general-title">Or write a short message.</h2>
+        <p class="muted">Tell us who you are and what you need. We route the email to the right address and open it in your email application, ready to review and send.</p>
+        <p class="notice notice--info"><Icon name="info" /> <span>Nothing you type here is stored or sent by this website. The email is sent only when you send it yourself.</span></p>
+      </div>
+      <GeneralInquiryForm />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .doors { display: grid; gap: 1rem; }
+  .door {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    padding: clamp(1.5rem, 3.5vw, 3rem);
+    border-radius: var(--radius-l);
+    background: #fff;
+    border: 1px solid var(--line);
+  }
+  .door--employer { border-top: 5px solid var(--signal); }
+  .door--candidate { border-top: 5px solid var(--lagoon); }
+  .door-who { margin: 0; font-weight: 700; }
+  .door--employer .door-who { color: var(--signal-deep); }
+  .door--candidate .door-who { color: var(--lagoon); }
+  .door h2 { font-size: var(--step-3); letter-spacing: -0.03em; max-width: 18ch; }
+  .door-email {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.35rem, 1rem + 1.6vw, 2.1rem);
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .door-email:hover { text-decoration: underline; text-underline-offset: 6px; }
+  .door-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.5rem; }
+  .general { display: grid; gap: var(--space-xl); align-items: start; }
+  .general-intro { display: grid; gap: 1rem; }
+  .general-intro p { margin: 0; }
+  @media (min-width: 1000px) {
+    .doors { grid-template-columns: 1fr 1fr; }
+    .general { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+  }
+</style>

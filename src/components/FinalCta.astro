@@ -1,0 +1,85 @@
+---
+/**
+ * Closing call to action used across the site: two ends of one deck, with
+ * the NorthBridge node in the middle. Both email addresses are shown with
+ * copy buttons.
+ */
+import Icon from './ui/Icon.astro';
+import EmailLine from './ui/EmailLine.astro';
+import { site } from '../lib/data';
+
+interface Props { focus?: 'both' | 'employer' | 'candidate' }
+const { focus = 'both' } = Astro.props;
+---
+<section class="band band--dark final-cta" aria-labelledby="final-cta-title">
+  <div class="wrap">
+    <h2 id="final-cta-title" class="final-title">The next great connection starts here.</h2>
+    <div class:list={['ends', `ends--${focus}`]}>
+      {focus !== 'candidate' && (
+        <div class="end end--employer">
+          <p class="end-who">Hiring</p>
+          <p class="end-text">Share your requirement and we'll reply to discuss the role, the profile and the next steps.</p>
+          <a class="btn btn--employer btn--large" href="/hire-talent">Let's Build Your Team <Icon name="arrow" class="btn-icon" /></a>
+          <p class="end-email">Or email <EmailLine email={site.emails.client} /></p>
+        </div>
+      )}
+      {focus === 'both' && (
+        <div class="deck" aria-hidden="true">
+          <span class="deck-line"></span>
+          <span class="deck-node"></span>
+          <span class="deck-line"></span>
+        </div>
+      )}
+      {focus !== 'employer' && (
+        <div class="end end--candidate">
+          <p class="end-who">Looking for a role</p>
+          <p class="end-text">Send your resume and tell us what you are looking for. We'll consider you for relevant openings.</p>
+          <a class="btn btn--candidate btn--large" href="/submit-resume">Let's Build Your Future <Icon name="arrow" class="btn-icon" /></a>
+          <p class="end-email">Or email <EmailLine email={site.emails.career} /></p>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .final-cta { overflow: hidden; }
+  .final-title {
+    font-size: var(--step-6);
+    letter-spacing: -0.05em;
+    line-height: 0.98;
+    max-width: 14ch;
+    margin-bottom: var(--space-xl);
+    color: var(--on-dark);
+  }
+  .ends { display: grid; gap: var(--space-l); }
+  .end { display: grid; gap: 1rem; justify-items: start; align-content: start; }
+  .end-who { margin: 0; font-weight: 700; display: flex; align-items: center; gap: 0.6rem; }
+  .end-who::before { content: ''; width: 10px; height: 10px; border-radius: 50%; }
+  .end--employer .end-who { color: #a9bcff; }
+  .end--employer .end-who::before { background: var(--signal); box-shadow: 0 0 0 4px rgba(49, 94, 251, 0.25); }
+  .end--candidate .end-who { color: var(--glacier); }
+  .end--candidate .end-who::before { background: var(--glacier); box-shadow: 0 0 0 4px rgba(85, 214, 232, 0.2); }
+  .end-text { margin: 0; color: var(--on-dark-muted); font-size: var(--step-1); max-width: 34ch; }
+  .end-email { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; color: var(--on-dark-muted); }
+  .deck { display: none; }
+
+  @media (min-width: 1000px) {
+    .ends--both { grid-template-columns: minmax(0, 1fr) minmax(6rem, 0.5fr) minmax(0, 1fr); align-items: center; }
+    .ends--both .end--candidate { justify-items: end; text-align: right; }
+    .ends--both .end--candidate .end-who { flex-direction: row-reverse; }
+    .ends--both .end--candidate .end-email { justify-content: flex-end; }
+    .ends--employer, .ends--candidate { grid-template-columns: minmax(0, 1fr); }
+    .deck { display: flex; align-items: center; gap: 0; height: 100%; }
+    .deck-line { flex: 1; height: 2px; }
+    .deck-line:first-child { background: linear-gradient(90deg, var(--signal), var(--champagne)); }
+    .deck-line:last-child { background: linear-gradient(90deg, var(--champagne), var(--glacier)); }
+    .deck-node {
+      width: 18px;
+      height: 18px;
+      transform: rotate(45deg);
+      background: var(--champagne);
+      box-shadow: 0 0 0 6px rgba(200, 169, 107, 0.18), 0 0 30px rgba(200, 169, 107, 0.45);
+    }
+  }
+</style>

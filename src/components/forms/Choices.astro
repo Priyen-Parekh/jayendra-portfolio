@@ -1,0 +1,39 @@
+---
+/** A group of radio buttons styled as selectable chips. */
+interface Option { value: string; label: string; raw?: boolean }
+interface Props {
+  name: string;
+  legend: string;
+  options: (Option | string)[];
+  required?: boolean;
+  hint?: string;
+  span?: boolean;
+  raw?: boolean;
+}
+const { name, legend, required, hint, span, raw } = Astro.props;
+const options = Astro.props.options.map((o) => (typeof o === 'string' ? { value: o, label: o } : o));
+const describedBy = [hint ? `${name}-hint` : null, `${name}-error`].filter(Boolean).join(' ');
+---
+<fieldset class:list={['field', 'choice-group', { 'span-2': span }]} aria-describedby={describedBy}>
+  <legend>
+    <span class="label-text">{legend}</span>{!required && <span class="optional"> (optional)</span>}
+  </legend>
+  {hint && <p class="hint" id={`${name}-hint`}>{hint}</p>}
+  <div class="choices">
+    {options.map((o, i) => (
+      <label class="choice">
+        <input
+          type="radio"
+          name={name}
+          value={o.value}
+          required={required && i === 0 ? true : undefined}
+          data-label={legend}
+          data-display={o.label}
+          data-raw={raw ? '' : undefined}
+        />
+        <span>{o.label}</span>
+      </label>
+    ))}
+  </div>
+  <p class="error" id={`${name}-error`} aria-live="polite"></p>
+</fieldset>

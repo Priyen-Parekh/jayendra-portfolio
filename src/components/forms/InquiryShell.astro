@@ -1,0 +1,244 @@
+---
+/**
+ * Frame for every inquiry form: progress steps, error alert, the review step
+ * and the email actions. The form never submits anywhere: it prepares an
+ * email draft that the visitor reviews and sends from their own email app.
+ */
+import Icon from '../ui/Icon.astro';
+import EmailLine from '../ui/EmailLine.astro';
+
+interface Props {
+  kind: 'hiring' | 'career' | 'general';
+  id: string;
+  label: string;
+  steps: string[];
+  audience: 'employer' | 'candidate';
+  email: string;
+  openLabel: string;
+  reviewHeading?: string;
+  attachNote?: string;
+  /** Addresses shown under "send it directly" (defaults to `email`). */
+  directEmails?: string[];
+  /** Text used in "addressed to ..." (defaults to `email`). */
+  addressedTo?: string;
+}
+const { kind, id, label, steps, audience, email, openLabel, reviewHeading = 'Review your email', attachNote, directEmails, addressedTo } = Astro.props;
+const direct = directEmails ?? [email];
+const all = [...steps, 'Review'];
+---
+<form
+  class:list={['inquiry', `form--${audience}`]}
+  id={id}
+  data-inquiry={kind}
+  aria-label={label}
+  novalidate
+  autocomplete="off"
+>
+  <ol class="stepper" aria-label="Progress">
+    {all.map((s, i) => (
+      <li data-stepper-item aria-current={i === 0 ? 'step' : undefined}>
+        <span class="stepper-index" aria-hidden="true">{i + 1}</span>
+        <span class="stepper-label">{s}</span>
+      </li>
+    ))}
+  </ol>
+
+  <noscript>
+    <div class="notice notice--warning">
+      <strong>This form needs JavaScript to prepare your email.</strong>
+      <span>You can still reach us: email <a href={`mailto:${email}`}>{email}</a> with the details listed below.</span>
+    </div>
+  </noscript>
+
+  <div class="form-alert" role="alert" data-form-alert hidden></div>
+
+  <slot />
+
+  <section class="step review" data-step={steps.length} data-review data-title="Review" hidden aria-labelledby={`${id}-review-h`}>
+    <div class="step-head">
+      <p class="step-count">Step {all.length} of {all.length}</p>
+      <h3 id={`${id}-review-h`} data-step-heading tabindex="-1">{reviewHeading}</h3>
+      <p class="step-intro">Check your answers. Nothing has been sent yet: the button below opens a draft in your own email application, addressed to <strong>{addressedTo ?? email}</strong>, for you to review and send.</p>
+    </div>
+
+    <div class="summary" data-summary></div>
+
+    <details class="preview" data-preview-wrap>
+      <summary>See the full email text</summary>
+      <pre class="preview-text" data-preview tabindex="0"></pre>
+    </details>
+
+    {attachNote && (
+      <div class:list={['notice', audience === 'candidate' ? 'notice--candidate' : 'notice--info']}>
+        <Icon name="attach" />
+        <div><strong>Attachments</strong>{attachNote}</div>
+      </div>
+    )}
+
+    <div class="notice notice--warning" data-long-notice hidden>
+      <Icon name="info" />
+      <div>
+        <strong>This email is longer than some email apps accept from a website link.</strong>
+        When you select <em>Copy and open email</em>, we copy the full text to your clipboard and open a new email to {addressedTo ?? email}. Paste the text into the message before sending.
+      </div>
+    </div>
+
+    <div class="review-actions">
+      <button type="button" class:list={['btn', 'btn--large', audience === 'candidate' ? 'btn--candidate' : 'btn--employer']} data-open>
+        <Icon name="mail" class="btn-icon" />
+        <span data-open-label>{openLabel}</span>
+      </button>
+      <button type="button" class="btn btn--ghost btn--large" data-copy-draft>
+        <Icon name="copy" class="btn-icon" />
+        Copy Email Content
+      </button>
+    </div>
+
+    <div role="status" aria-live="polite" class="result-region">
+      <p class="result notice notice--success" data-result hidden></p>
+    </div>
+
+    <div class="direct">
+      <p>Prefer to write your own email? Send it directly to</p>
+      {direct.map((e) => <EmailLine email={e} copyLabel="Copy address" />)}
+    </div>
+
+    <div class="step-nav">
+      <button type="button" class="btn btn--ghost" data-back>Back</button>
+    </div>
+  </section>
+</form>
+
+<script>
+  import '../../scripts/inquiry-form';
+</script>
+
+<style>
+  .inquiry {
+    display: grid;
+    gap: 1.5rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    background: #fff;
+    box-shadow: 0 1px 0 rgba(20, 32, 51, 0.04), 0 30px 60px -40px rgba(8, 20, 38, 0.35);
+    color: var(--ink);
+  }
+  .stepper {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 0.4rem;
+    list-style: none;
+    counter-reset: step;
+  }
+  .stepper li {
+    display: grid;
+    gap: 0.45rem;
+    padding-top: 0.7rem;
+    border-top: 3px solid var(--line);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--slate);
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .stepper-index { display: none; }
+  .stepper li[aria-current='step'] { color: var(--ink); border-top-color: var(--signal); }
+  .stepper li[data-done] { border-top-color: color-mix(in srgb, var(--signal) 45%, white); color: var(--ink); }
+  .form--candidate .stepper li[aria-current='step'] { border-top-color: var(--lagoon); }
+  .form--candidate .stepper li[data-done] { border-top-color: color-mix(in srgb, var(--lagoon) 45%, white); }
+  @media (max-width: 560px) {
+    .stepper-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .stepper li[aria-current='step'] .stepper-label { position: static; width: auto; height: auto; clip: auto; }
+    .stepper li { grid-auto-flow: row; }
+  }
+
+  .form-alert {
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    background: var(--danger-tint);
+    color: var(--danger);
+    font-weight: 700;
+  }
+
+  .inquiry :global(.step) { display: grid; gap: 1.5rem; }
+  .inquiry :global(.step-head) { display: grid; gap: 0.4rem; }
+  .inquiry :global(.step-count) { margin: 0; font-size: 0.85rem; font-weight: 700; color: var(--slate); }
+  .inquiry :global(.step-head h3) { font-size: var(--step-3); letter-spacing: -0.03em; }
+  .inquiry :global(.step-head h3:focus) { outline: none; }
+  .inquiry :global(.step-intro) { margin: 0; color: var(--slate); max-width: 60ch; }
+  .inquiry :global(.step-nav) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.25rem;
+  }
+  .inquiry :global(.btn--dark-step) { --btn-bg: var(--ink); --btn-fg: #fff; --btn-fill: var(--midnight); min-width: 9rem; }
+
+  .summary { display: grid; gap: 1rem; }
+  .summary :global(.summary-section) {
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    background: var(--porcelain);
+  }
+  .summary :global(.summary-head) { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.6rem; }
+  .summary :global(h4) { font-size: 1rem; letter-spacing: -0.01em; }
+  .summary :global(.summary-edit) {
+    min-height: 2.25rem;
+    padding: 0.25rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .summary :global(.summary-edit:hover) { border-color: var(--ink); }
+  .summary :global(dl) {
+    display: grid;
+    grid-template-columns: minmax(8rem, 13rem) 1fr;
+    gap: 0.35rem 1rem;
+    margin: 0;
+    font-size: 0.93rem;
+  }
+  .summary :global(dt) { color: var(--slate); font-weight: 600; }
+  .summary :global(dd) { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+  .summary :global(dd.is-empty) { color: #8a94a6; }
+  @media (max-width: 560px) {
+    .summary :global(dl) { grid-template-columns: 1fr; }
+    .summary :global(dd) { margin-bottom: 0.4rem; }
+  }
+
+  .preview { border: 1px solid var(--line); border-radius: var(--radius-m); }
+  .preview summary {
+    padding: 0.85rem 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .preview-text {
+    margin: 0;
+    max-height: 22rem;
+    overflow: auto;
+    padding: 1rem 1.1rem;
+    border-top: 1px solid var(--line);
+    background: var(--porcelain);
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .review-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .result { margin: 0; font-weight: 600; }
+  .direct { display: grid; gap: 0.35rem; font-size: 0.95rem; color: var(--slate); }
+  .direct p { margin: 0; }
+  .direct :global(.email-line a) { color: var(--ink); font-size: 1.1rem; }
+  .direct :global(.copy-btn) { color: var(--ink); }
+  @media (max-width: 560px) {
+    .review-actions .btn { width: 100%; }
+    .inquiry :global(.step-nav .btn) { flex: 1; }
+  }
+</style>

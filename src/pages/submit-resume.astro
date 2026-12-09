@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/ui/Icon.astro';
+import CareerInquiryForm from '../components/forms/CareerInquiryForm.astro';
+import FormAside from '../components/forms/FormAside.astro';
+import { site } from '../lib/data';
+
+const direct = `mailto:${site.emails.career}?subject=${encodeURIComponent('Career Inquiry')}&body=${encodeURIComponent(
+  ['Dear NorthBridge Consultancy Recruitment Team,', '', 'Please find my resume attached for your consideration.', '', 'Full name:', 'Phone number:', 'Current location:', 'Desired role:', 'Total experience:', 'Notice period:', '', 'Regards,'].join('\r\n'),
+)}`;
+---
+<BaseLayout
+  title="Submit Your Resume"
+  description="Prepare a career inquiry for NorthBridge Consultancy. It opens as an email to career@northbridge.fit; attach your resume and send it yourself."
+  path="/submit-resume"
+  breadcrumbs={[{ name: 'For candidates', href: '/candidates' }, { name: 'Submit your resume', href: '/submit-resume' }]}
+  hideActionBar
+>
+  <PageHero
+    title="Share your resume with our recruitment team."
+    lede={`Tell us about your experience and the role you want next. We prepare a clear email to ${site.emails.career}; you attach your resume and send it.`}
+    audience="candidate"
+    kicker="Career inquiry"
+    bridge="arch"
+  />
+
+  <section class="band band--mist form-band" id="career-form" aria-label="Career inquiry">
+    <div class="wrap">
+      <div class="quick">
+        <p class="quick-text"><strong>Prefer to send your resume straight away?</strong> Email it directly, or copy our address into your usual email service.</p>
+        <div class="btn-row">
+          <a class="btn btn--candidate btn--small" href={direct}><Icon name="mail" class="btn-icon" /> Email Your Resume Directly</a>
+          <button class="btn btn--ghost btn--small" type="button" data-copy={site.emails.career} data-copy-done="Copied" aria-label={`Copy Career Email Address ${site.emails.career}`}>
+            <Icon name="copy" class="btn-icon" /> <span data-copy-text>Copy Career Email Address</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-layout">
+        <FormAside
+          audience="candidate"
+          email={site.emails.career}
+          steps={[
+            { title: 'Build your profile', text: 'About you, your experience and your next role, in four short steps.' },
+            { title: 'Review it', text: 'Check the summary and the full email text before anything leaves this page.' },
+            { title: 'Attach your resume', text: 'Your email application opens with the draft. Attach your latest resume, then send.' },
+            { title: 'We consider your profile', text: 'If a relevant opportunity comes up, our team contacts you to discuss it.' },
+          ]}
+          prepare={['Your latest resume as a PDF', 'Total experience and notice period', 'Expected compensation range', 'Preferred job locations', 'LinkedIn profile link']}
+        />
+        <div class="form-col">
+          <CareerInquiryForm />
+          <p class="notice notice--candidate guarantee"><Icon name="info" /> <span>Sharing your profile does not guarantee an interview or employment. We contact candidates when a requirement matches their profile.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .form-band { padding-top: var(--space-xl); }
+  .quick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: var(--space-xl);
+    border-radius: var(--radius-m);
+    background: #fff;
+    border: 1px solid var(--line);
+  }
+  .quick-text { margin: 0; max-width: 60ch; }
+  .form-layout { display: grid; gap: var(--space-xl); align-items: start; }
+  .form-col { display: grid; gap: 1.25rem; }
+  .guarantee { margin: 0; }
+  @media (min-width: 1040px) {
+    .form-layout { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+  }
+</style>

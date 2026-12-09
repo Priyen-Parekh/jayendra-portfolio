@@ -1,0 +1,175 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/ui/Icon.astro';
+import FaqList from '../../components/faq/FaqList.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import EmailLine from '../../components/ui/EmailLine.astro';
+import { industries, services, site, absoluteUrl, type Service } from '../../lib/data';
+
+export const getStaticPaths = (() => services.map((service) => ({ params: { slug: service.slug }, props: { service } }))) satisfies GetStaticPaths;
+
+interface Props { service: Service }
+const { service } = Astro.props;
+const others = services.filter((s) => s.slug !== service.slug);
+const relevantIndustries = industries.filter((i) => i.services.includes(service.slug)).slice(0, 9);
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.name,
+  serviceType: 'Recruitment',
+  description: service.description,
+  provider: { '@id': `${site.url}/#organization` },
+  url: absoluteUrl(`/services/${service.slug}`),
+};
+const faqLd = service.faqs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: service.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    }
+  : null;
+---
+<BaseLayout
+  title={service.metaTitle}
+  description={service.metaDescription}
+  path={`/services/${service.slug}`}
+  breadcrumbs={[{ name: 'Services', href: '/services' }, { name: service.name, href: `/services/${service.slug}` }]}
+  structuredData={[serviceLd, ...(faqLd ? [faqLd] : [])]}
+>
+  <PageHero title={service.name} lede={service.summary} audience="employer" kicker="Recruitment service" bridge={service.bridge}>
+    <a class="btn btn--employer btn--large" href="/hire-talent">Share Hiring Requirements <Icon name="arrow" class="btn-icon" /></a>
+  </PageHero>
+
+  <section class="band band--light" aria-labelledby="svc-overview">
+    <div class="wrap overview">
+      <h2 id="svc-overview">When this service fits.</h2>
+      <div class="overview-copy">
+        <p class="lede">{service.description}</p>
+        <ul class="uses" role="list">
+          {service.useCases.map((u) => <li><Icon name="check" size={20} /> <span>{u}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--white" aria-labelledby="svc-benefits">
+    <div class="wrap">
+      <div class="section-head"><h2 id="svc-benefits">What you get.</h2></div>
+      <ul class="benefits" role="list">
+        {service.benefits.map((b) => (
+          <li class="benefit">
+            <h3>{b.title}</h3>
+            <p>{b.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--ocean" aria-labelledby="svc-process">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="svc-process">How it works.</h2>
+        <p class="lede">The stages of a {service.name.toLowerCase()} engagement, in order.</p>
+      </div>
+      <ol class="svc-steps">
+        {service.process.map((p, i) => (
+          <li><span class="svc-step-n">Step {i + 1}</span><p>{p}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band--mist" aria-labelledby="svc-share">
+    <div class="wrap share">
+      <div>
+        <h2 id="svc-share">What to share with us.</h2>
+        <p class="muted">Include as much of this as you can in your hiring brief or email.</p>
+      </div>
+      <div class="share-box">
+        <ul>{service.whatToShare.map((w) => <li>{w}</li>)}</ul>
+        <div class="btn-row">
+          <a class="btn btn--employer" href="/hire-talent">Prepare a hiring brief</a>
+          <EmailLine email={site.emails.client} subject={`Hiring Inquiry | ${service.name}`} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {relevantIndustries.length > 0 && (
+    <section class="band band--white" aria-labelledby="svc-industries">
+      <div class="wrap">
+        <div class="section-head"><h2 id="svc-industries">Industries where we use it.</h2></div>
+        <ul class="chip-list ind-chips" role="list">
+          {relevantIndustries.map((i) => <li><a class="chip chip--link" href={`/industries/${i.slug}`}>{i.name}</a></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {service.faqs.length > 0 && (
+    <section class="band band--light" aria-labelledby="svc-faq">
+      <div class="wrap faq-two">
+        <h2 id="svc-faq">Questions about {service.name.toLowerCase()}.</h2>
+        <FaqList items={service.faqs} tone="employer" />
+      </div>
+    </section>
+  )}
+
+  {others.length > 0 && (
+    <section class="band band--white" aria-labelledby="svc-others">
+      <div class="wrap">
+        <h2 id="svc-others" class="others-title">Other services</h2>
+        <ul class="others" role="list">
+          {others.map((o) => (
+            <li><a href={`/services/${o.slug}`}><span class="o-name">{o.name}</span><span class="o-note">{o.navNote}</span><Icon name="arrow" size={20} /></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <FinalCta focus="employer" />
+</BaseLayout>
+
+<style>
+  .overview, .share, .faq-two { display: grid; gap: var(--space-l); }
+  .overview-copy { display: grid; gap: 1.5rem; }
+  .overview-copy .lede { margin: 0; }
+  .uses { list-style: none; display: grid; gap: 0.75rem; }
+  .uses li { display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.6rem; align-items: start; font-weight: 600; }
+  .uses :global(svg) { color: var(--signal); margin-top: 0.15rem; }
+  .benefits { list-style: none; display: grid; gap: 1rem; }
+  .benefit { padding: 1.5rem; border-radius: var(--radius-m); border: 1px solid var(--line); border-top: 3px solid var(--signal); background: var(--porcelain); }
+  .benefit h3 { font-size: var(--step-1); margin-bottom: 0.4rem; }
+  .benefit p { margin: 0; color: var(--slate); }
+  .svc-steps { list-style: none; display: grid; gap: 1rem; }
+  .svc-steps li { padding: 1.25rem; border-radius: var(--radius-m); border: 1px solid var(--ocean-line); background: rgba(255, 255, 255, 0.03); display: grid; gap: 0.4rem; }
+  .svc-step-n { font-weight: 700; color: var(--glacier); font-size: 0.9rem; }
+  .svc-steps p { margin: 0; color: var(--on-dark); }
+  .share-box { display: grid; gap: 1.5rem; padding: 1.75rem; border-radius: var(--radius-l); background: #fff; border: 1px solid var(--line); }
+  .share-box ul { padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+  .share-box ul li::marker { color: var(--signal); }
+  .ind-chips { gap: 0.6rem; }
+  .chip--link { text-decoration: none; color: inherit; }
+  .chip--link:hover { border-color: var(--signal); color: var(--signal-deep); }
+  .others-title { font-size: var(--step-2); margin-bottom: 1rem; }
+  .others { list-style: none; border-top: 1px solid var(--line); }
+  .others a { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1rem; align-items: center; padding: 1.1rem 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+  .others a:hover .o-name { color: var(--signal-deep); }
+  .o-name { font-family: var(--font-display); font-weight: 600; font-size: var(--step-2); letter-spacing: -0.02em; }
+  .o-note { grid-row: 2; color: var(--slate); }
+  .others :global(svg) { grid-row: 1 / span 2; grid-column: 2; color: var(--signal); }
+  @media (min-width: 760px) {
+    .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .svc-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1040px) {
+    .overview, .share, .faq-two { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+    .benefits { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+    .svc-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

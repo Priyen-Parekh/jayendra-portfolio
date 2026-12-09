@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ProcessSwitcher from '../components/home/ProcessSwitcher.astro';
+import FinalCta from '../components/FinalCta.astro';
+
+const sides = [
+  {
+    key: 'employer',
+    title: 'Working with us as an employer',
+    give: ['A clear brief, or time for a short call to build one', 'Prompt feedback on shared profiles', 'Interview slots agreed in advance', 'Honest information about the role, the team and the terms'],
+    get: ['A written understanding of the requirement before the search starts', 'Screened profiles with a note on why each one fits', 'Interview coordination and candidate communication', 'Regular updates, including when the market makes a requirement hard to fill'],
+  },
+  {
+    key: 'candidate',
+    title: 'Working with us as a candidate',
+    give: ['An up-to-date resume', 'Honest information about your experience, notice period and expectations', 'A quick reply when we contact you about a role', 'Interview attendance once you have agreed to proceed'],
+    get: ['A clear explanation of each role before your profile is shared', 'Your profile shared only with your agreement', 'Interview preparation and timely feedback where the employer provides it', 'Honest feedback when a role is not the right fit'],
+  },
+] as const;
+---
+<BaseLayout
+  title="Our Recruitment Process"
+  description="How NorthBridge Consultancy runs recruitment, step by step, for employers and for candidates: from understanding the requirement to offer and joining."
+  path="/process"
+  breadcrumbs={[{ name: 'Recruitment process', href: '/process' }]}
+>
+  <PageHero
+    title="A structured process. A human approach."
+    lede="Recruitment has a lot of moving parts. A clear sequence keeps everyone informed, and leaves room for the conversations that make a good match."
+    audience="brand"
+    kicker="Recruitment process"
+    bridge="beam"
+  />
+
+  <ProcessSwitcher id="process-steps" title="Six stages on each side." lede="Choose your side to see what happens at each stage." />
+
+  <section class="band band--mist" aria-labelledby="commit-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="commit-title">What we ask, and what we commit to.</h2>
+        <p class="lede">Good recruitment works both ways. Here is what makes the process run well.</p>
+      </div>
+      <div class="sides">
+        {sides.map((s) => (
+          <article class:list={['side', `side--${s.key}`]}>
+            <h3>{s.title}</h3>
+            <div class="side-cols">
+              <div>
+                <h4>What helps</h4>
+                <ul>{s.give.map((g) => <li>{g}</li>)}</ul>
+              </div>
+              <div>
+                <h4>What you can expect</h4>
+                <ul>{s.get.map((g) => <li>{g}</li>)}</ul>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FinalCta />
+</BaseLayout>
+
+<style>
+  .sides { display: grid; gap: 1rem; }
+  .side { padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: var(--radius-l); background: #fff; border: 1px solid var(--line); display: grid; gap: 1.25rem; }
+  .side--employer { border-top: 4px solid var(--signal); }
+  .side--candidate { border-top: 4px solid var(--lagoon); }
+  .side h3 { font-size: var(--step-2); }
+  .side-cols { display: grid; gap: 1.25rem; }
+  .side h4 { font-family: var(--font-body); font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; }
+  .side ul { padding-left: 1.2rem; display: grid; gap: 0.4rem; color: var(--slate); }
+  @media (min-width: 640px) { .side-cols { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .sides { grid-template-columns: 1fr 1fr; } }
+</style>

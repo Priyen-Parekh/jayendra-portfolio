@@ -1,0 +1,29 @@
+{
+  "name": "northbridge-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NorthBridge Consultancy website: static, email-first recruitment consultancy site.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "build:fast": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test:email": "node scripts/test-email.mjs",
+    "test:links": "node scripts/check-links.mjs",
+    "brand:assets": "node scripts/make-brand-assets.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/sora": "^5.3.1",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}

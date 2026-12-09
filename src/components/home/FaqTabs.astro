@@ -1,0 +1,62 @@
+---
+/** Homepage FAQ: the questions flagged "home": true in faqs.json, split by audience. */
+import FaqList from '../faq/FaqList.astro';
+import { faqs } from '../../lib/data';
+
+const groups = [
+  { key: 'employers', label: 'Employers', items: faqs.employers.filter((f) => f.home), tone: 'employer' },
+  { key: 'candidates', label: 'Candidates', items: faqs.candidates.filter((f) => f.home), tone: 'candidate' },
+] as const;
+---
+<section class="band band--white faq-band" aria-labelledby="home-faq-title">
+  <div class="wrap faq-grid">
+    <div class="faq-intro">
+      <h2 id="home-faq-title">Questions, answered plainly.</h2>
+      <p class="lede muted">The questions we hear most often. For everything else, see the full FAQ or email us.</p>
+      <a class="link" href="/faq">All questions</a>
+    </div>
+    <div data-tabs class="faq-tabs">
+      <div class="faq-switch" role="tablist" aria-label="Questions for">
+        {groups.map((g, i) => (
+          <button type="button" role="tab" id={`hfaq-tab-${g.key}`} aria-controls={`hfaq-panel-${g.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-value={g.key} class={`faq-tab--${g.tone}`}>
+            For {g.label.toLowerCase()}
+          </button>
+        ))}
+      </div>
+      {groups.map((g, i) => (
+        <div role="tabpanel" id={`hfaq-panel-${g.key}`} aria-labelledby={`hfaq-tab-${g.key}`} hidden={i !== 0} data-panel>
+          <h3 class="visually-hidden">Questions for {g.label.toLowerCase()}</h3>
+          <FaqList items={g.items} tone={g.tone} />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/tabs';
+</script>
+
+<style>
+  .faq-grid { display: grid; gap: var(--space-l); }
+  .faq-intro { display: grid; gap: 1rem; align-content: start; justify-items: start; }
+  .faq-intro h2 { max-width: 12ch; }
+  .faq-tabs { display: grid; gap: 1.25rem; }
+  .faq-switch { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .faq-switch button {
+    font: inherit;
+    font-weight: 700;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: transparent;
+    color: var(--slate);
+    cursor: pointer;
+  }
+  .faq-switch button:hover { color: var(--ink); border-color: var(--slate); }
+  .faq-switch .faq-tab--employer[aria-selected='true'] { color: var(--signal-deep); border-color: var(--signal); background: var(--signal-tint); }
+  .faq-switch .faq-tab--candidate[aria-selected='true'] { color: var(--lagoon); border-color: var(--lagoon); background: var(--lagoon-tint); }
+  @media (min-width: 1000px) {
+    .faq-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+  }
+</style>

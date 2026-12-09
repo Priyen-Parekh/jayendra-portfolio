@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ConnectionHero from '../components/home/ConnectionHero.astro';
+import JourneyPanels from '../components/home/JourneyPanels.astro';
+import Philosophy from '../components/home/Philosophy.astro';
+import Challenges from '../components/home/Challenges.astro';
+import ServiceBento from '../components/home/ServiceBento.astro';
+import IndustryExplorer from '../components/home/IndustryExplorer.astro';
+import ProcessSwitcher from '../components/home/ProcessSwitcher.astro';
+import CareersPreview from '../components/home/CareersPreview.astro';
+import WhyNorthBridge from '../components/home/WhyNorthBridge.astro';
+import TrustSection from '../components/home/TrustSection.astro';
+import InsightsPreview from '../components/home/InsightsPreview.astro';
+import FaqTabs from '../components/home/FaqTabs.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { site } from '../lib/data';
+---
+<BaseLayout
+  title={`${site.name} | Recruitment Consultancy for Employers and Professionals`}
+  bareTitle
+  description="NorthBridge Consultancy connects organizations with qualified professionals, and professionals with relevant roles, across BFSI, IT, FMCG, pharma and more."
+  path="/"
+>
+  <ConnectionHero />
+  <JourneyPanels />
+  <Philosophy />
+  <Challenges />
+  <ServiceBento />
+  <IndustryExplorer />
+  <ProcessSwitcher />
+  <CareersPreview />
+  <WhyNorthBridge />
+  <TrustSection />
+  <InsightsPreview />
+  <FaqTabs />
+  <FinalCta />
+</BaseLayout>

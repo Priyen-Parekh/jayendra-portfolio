@@ -1,0 +1,30 @@
+---
+/** Shared frame for the privacy policy and terms of use. */
+import BaseLayout from './BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../lib/data';
+
+interface Props { title: string; description: string; path: string; heading: string }
+const { title, description, path, heading } = Astro.props;
+const updated = new Date(site.legal.lastUpdated + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<BaseLayout {title} {description} {path} breadcrumbs={[{ name: heading, href: path }]}>
+  <PageHero title={heading} lede={`Last updated ${updated}.`} audience="brand" kicker="Legal" compact />
+  <section class="band band--white">
+    <div class="wrap legal">
+      {!site.legal.reviewedByCounsel && (
+        <p class="notice notice--warning legal-draft">
+          <span>This document describes how this website works today. It has not yet been reviewed by a legal professional, and NorthBridge Consultancy may update it.</span>
+        </p>
+      )}
+      <div class="prose">
+        <slot />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal { display: grid; gap: var(--space-l); max-width: 50rem; }
+  .legal-draft { margin: 0; }
+</style>

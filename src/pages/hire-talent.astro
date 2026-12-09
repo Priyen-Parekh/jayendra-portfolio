@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import HiringBriefForm from '../components/forms/HiringBriefForm.astro';
+import FormAside from '../components/forms/FormAside.astro';
+import { site } from '../lib/data';
+---
+<BaseLayout
+  title="Hire Talent: Share Your Hiring Requirements"
+  description="Prepare a structured hiring brief in minutes. It opens as an email to client@northbridge.fit for you to review, attach a job description and send."
+  path="/hire-talent"
+  breadcrumbs={[{ name: 'For employers', href: '/employers' }, { name: 'Hire talent', href: '/hire-talent' }]}
+  hideActionBar
+>
+  <PageHero
+    title="Your next exceptional hire starts with a clear brief."
+    lede={`Answer a few questions about the role. We turn them into a well-organized email to ${site.emails.client}, which you review and send from your own email application.`}
+    audience="employer"
+    kicker="Hiring inquiry"
+    bridge="cable"
+  />
+
+  <section class="band band--mist form-band" id="brief">
+    <div class="wrap form-layout">
+      <FormAside
+        audience="employer"
+        email={site.emails.client}
+        steps={[
+          { title: 'Build your brief', text: 'Company, contact and role details, in three short steps.' },
+          { title: 'Review it', text: 'Check a summary and the full email text before anything leaves this page.' },
+          { title: 'Send from your email', text: 'Your email application opens with the draft. Attach a job description if you have one, then send.' },
+          { title: 'We reply by email', text: 'Our team reads your requirement and responds to discuss the next steps.' },
+        ]}
+        prepare={['Job title and number of openings', 'Work location and arrangement', 'Experience range and essential skills', 'Salary or budget range', 'Your hiring timeline']}
+      />
+      <div class="form-col">
+        <HiringBriefForm />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .form-band { padding-top: var(--space-xl); }
+  .form-layout { display: grid; gap: var(--space-xl); align-items: start; }
+  @media (min-width: 1040px) {
+    .form-layout { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+  }
+</style>

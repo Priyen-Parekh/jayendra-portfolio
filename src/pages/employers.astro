@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/ui/Icon.astro';
+import Challenges from '../components/home/Challenges.astro';
+import ServiceBento from '../components/home/ServiceBento.astro';
+import ServiceRecommender from '../components/tools/ServiceRecommender.astro';
+import ProcessSwitcher from '../components/home/ProcessSwitcher.astro';
+import HiringBriefForm from '../components/forms/HiringBriefForm.astro';
+import FormAside from '../components/forms/FormAside.astro';
+import FaqList from '../components/faq/FaqList.astro';
+import InsightsPreview from '../components/home/InsightsPreview.astro';
+import FinalCta from '../components/FinalCta.astro';
+import EmailLine from '../components/ui/EmailLine.astro';
+import { faqs, industries, site } from '../lib/data';
+
+const share = [
+  { title: 'The role', text: 'Title, responsibilities, reporting line and what success looks like in the first months.' },
+  { title: 'The person', text: 'Essential experience and skills, the nice-to-haves, and anything that rules a candidate out.' },
+  { title: 'The terms', text: 'Location, work arrangement, salary range, notice period you can accept and your timeline.' },
+  { title: 'The context', text: 'Why the role is open, how the team works and how your interview process runs.' },
+];
+---
+<BaseLayout
+  title="Recruitment Services for Employers"
+  description="Recruitment support for employers: permanent hiring, specialized roles and hiring process support. Share your requirements at client@northbridge.fit."
+  path="/employers"
+  breadcrumbs={[{ name: 'For employers', href: '/employers' }]}
+>
+  <PageHero
+    title="Your next exceptional hire starts here."
+    lede="Tell us about the role and the team. We find, screen and introduce professionals who fit both, and keep you informed at every stage."
+    audience="employer"
+    kicker="For employers"
+    bridge="cable"
+  >
+    <a class="btn btn--employer btn--large" href="#brief">Share Hiring Requirements <Icon name="arrow" class="btn-icon" /></a>
+    <a class="btn btn--ghost btn--large" href="#recommender">Find the right service</a>
+  </PageHero>
+
+  <section class="band band--light" aria-labelledby="partner-title">
+    <div class="wrap partner">
+      <div>
+        <h2 id="partner-title">A recruitment partner that starts with your business.</h2>
+      </div>
+      <div class="partner-copy">
+        <p class="lede">
+          Most hiring problems start before the search: a vague brief, an unrealistic profile or a slow interview loop.
+          We spend time on the requirement first, then search, screen and coordinate until the position is filled.
+        </p>
+        <p class="muted">
+          We recruit for {industries.length} industries, including banking and financial services, IT, FMCG, pharmaceuticals and manufacturing,
+          and across functions from sales and operations to engineering and management.
+        </p>
+        <a class="link link--employer" href="/industries">See the industries we serve</a>
+      </div>
+    </div>
+  </section>
+
+  <Challenges only="employers" />
+  <ServiceBento title="Recruitment support, matched to the role." lede="Choose a service, or use the guide below if you are not sure which fits." showTool={false} />
+  <ServiceRecommender />
+
+  <section class="band band--mist" aria-labelledby="share-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="share-title">What to share with us.</h2>
+        <p class="lede">A clear brief is the fastest route to the right candidate. You don't need all of this to get started, but the more you share, the sharper the search.</p>
+      </div>
+      <ul class="share-grid" role="list">
+        {share.map((s) => (
+          <li class="share-item">
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ProcessSwitcher id="employer-process" initial="employers" title="How a search runs." lede="Six stages from first conversation to joining. You'll always know which stage your requirement is at." />
+
+  <section class="band band--mist form-band" id="brief" aria-labelledby="brief-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="brief-title">Share your hiring requirements.</h2>
+        <p class="lede">Build a structured hiring brief in three short steps. It opens as an email to {site.emails.client} for you to review, attach a job description and send.</p>
+      </div>
+      <div class="form-layout">
+        <FormAside
+          audience="employer"
+          email={site.emails.client}
+          steps={[
+            { title: 'Build your brief', text: 'Company, contact and role details.' },
+            { title: 'Review it', text: 'Check the summary and the full email text.' },
+            { title: 'Send from your email', text: 'Attach a job description if you have one, then send.' },
+            { title: 'We reply by email', text: 'Our team responds to discuss the next steps.' },
+          ]}
+          prepare={['Job title and number of openings', 'Location and work arrangement', 'Experience and essential skills', 'Salary or budget range']}
+        />
+        <div class="form-col"><HiringBriefForm id="employer-brief" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--white" aria-labelledby="emp-faq-title">
+    <div class="wrap faq-two">
+      <div class="faq-side">
+        <h2 id="emp-faq-title">Questions employers ask.</h2>
+        <p class="muted">Anything else? Email <EmailLine email={site.emails.client} /></p>
+      </div>
+      <FaqList items={faqs.employers} tone="employer" />
+    </div>
+  </section>
+
+  <InsightsPreview audience="employers" title="Hiring guidance." />
+  <FinalCta focus="employer" />
+</BaseLayout>
+
+<style>
+  .partner { display: grid; gap: var(--space-l); }
+  .partner-copy { display: grid; gap: 1rem; justify-items: start; }
+  .partner-copy p { margin: 0; max-width: 60ch; }
+  .share-grid { list-style: none; display: grid; gap: 1rem; }
+  .share-item { padding: 1.5rem; border-radius: var(--radius-m); background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--signal); }
+  .share-item h3 { font-size: var(--step-1); margin-bottom: 0.4rem; }
+  .share-item p { margin: 0; color: var(--slate); }
+  .form-layout { display: grid; gap: var(--space-xl); align-items: start; }
+  .faq-two { display: grid; gap: var(--space-l); }
+  .faq-side { display: grid; gap: 1rem; align-content: start; }
+  .faq-side p { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; }
+  @media (min-width: 720px) { .share-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1040px) {
+    .partner { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+    .share-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .form-layout { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+    .faq-two { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+  }
+</style>

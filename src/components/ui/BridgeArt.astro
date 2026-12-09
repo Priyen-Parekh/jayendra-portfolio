@@ -1,0 +1,166 @@
+---
+/**
+ * Architectural bridge elevations: the recurring NorthBridge illustration.
+ * Each page family uses a different structure (arch, cable-stayed, truss,
+ * suspension, beam) so the brand motif stays consistent but never repeats.
+ * Lines draw in once on load; reduced-motion users see the finished drawing.
+ */
+interface Props {
+  type: 'arch' | 'cable' | 'truss' | 'suspension' | 'beam' | 'broken';
+  class?: string;
+  animate?: boolean;
+}
+const { type, class: className, animate = true } = Astro.props;
+
+const W = 1200;
+const DECK = 300;
+const GROUND = 384;
+const f = (n: number) => Math.round(n * 10) / 10;
+
+type Line = { d: string; kind: 'structure' | 'cable' | 'guide' | 'deck' };
+const lines: Line[] = [];
+const nodes: { x: number; y: number; kind: 'gold' | 'cyan' }[] = [];
+
+const deckFrom = 40;
+// Deck (two edges), unless broken: then two halves with a gap.
+if (type === 'broken') {
+  lines.push({ d: `M40 ${DECK}H520M40 ${DECK + 12}H508`, kind: 'deck' });
+  lines.push({ d: `M700 ${DECK + 34}H1160M692 ${DECK + 46}H1160`, kind: 'deck' });
+  lines.push({ d: `M520 ${DECK}L508 ${DECK + 12}M700 ${DECK + 34}L692 ${DECK + 46}`, kind: 'structure' });
+} else {
+  lines.push({ d: `M${deckFrom} ${DECK}H1160M${deckFrom} ${DECK + 12}H1160`, kind: 'deck' });
+}
+
+if (type === 'arch') {
+  const a = 140, b = 1060, peak = 64;
+  const mid = (a + b) / 2, half = (b - a) / 2;
+  const y = (x: number) => DECK - (DECK - peak) * (1 - ((x - mid) / half) ** 2);
+  let d = `M${a} ${DECK}`;
+  for (let x = a + 10; x <= b; x += 10) d += `L${x} ${f(y(x))}`;
+  lines.push({ d, kind: 'structure' });
+  let d2 = `M${a + 18} ${DECK}`;
+  for (let x = a + 28; x <= b - 18; x += 10) d2 += `L${x} ${f(y(x) + 16)}`;
+  d2 += `L${b - 18} ${DECK}`;
+  lines.push({ d: d2, kind: 'structure' });
+  let hang = '';
+  for (let x = a + 60; x < b; x += 60) hang += `M${x} ${f(y(x) + 8)}V${DECK}`;
+  lines.push({ d: hang, kind: 'cable' });
+  lines.push({ d: `M${a} ${DECK + 12}V${GROUND}M${b} ${DECK + 12}V${GROUND}M${a - 24} ${GROUND}H${a + 24}M${b - 24} ${GROUND}H${b + 24}`, kind: 'structure' });
+  nodes.push({ x: mid, y: peak, kind: 'gold' }, { x: a, y: DECK, kind: 'cyan' }, { x: b, y: DECK, kind: 'cyan' });
+}
+
+if (type === 'cable') {
+  const px = 760, top = 40;
+  lines.push({ d: `M${px - 10} ${GROUND}V${top}M${px + 10} ${GROUND}V${top}M${px - 10} ${top}H${px + 10}`, kind: 'structure' });
+  let fan = '';
+  const left = [180, 260, 340, 420, 500, 580, 660];
+  const right = [860, 940, 1020, 1100];
+  left.forEach((x, i) => { fan += `M${px - 10} ${top + 14 + i * 13}L${x} ${DECK}`; });
+  right.forEach((x, i) => { fan += `M${px + 10} ${top + 14 + i * 20}L${x} ${DECK}`; });
+  lines.push({ d: fan, kind: 'cable' });
+  lines.push({ d: `M160 ${DECK + 12}V${GROUND}M1140 ${DECK + 12}V${GROUND}`, kind: 'structure' });
+  nodes.push({ x: px, y: top, kind: 'gold' }, { x: 180, y: DECK, kind: 'cyan' }, { x: 1100, y: DECK, kind: 'cyan' });
+}
+
+if (type === 'truss') {
+  const a = 120, b = 1080, topY = 196, panel = 80;
+  lines.push({ d: `M${a + panel / 2} ${topY}H${b - panel / 2}`, kind: 'structure' });
+  let z = `M${a} ${DECK}`;
+  for (let x = a; x < b; x += panel) z += `L${x + panel / 2} ${topY}L${x + panel} ${DECK}`;
+  lines.push({ d: z, kind: 'cable' });
+  let v = '';
+  for (let x = a + panel / 2; x < b; x += panel) v += `M${x} ${topY}V${DECK}`;
+  lines.push({ d: v, kind: 'guide' });
+  lines.push({ d: `M${a} ${DECK + 12}V${GROUND}M600 ${DECK + 12}V${GROUND}M${b} ${DECK + 12}V${GROUND}`, kind: 'structure' });
+  nodes.push({ x: 600, y: topY, kind: 'gold' }, { x: a, y: DECK, kind: 'cyan' }, { x: b, y: DECK, kind: 'cyan' });
+}
+
+if (type === 'suspension') {
+  const t1 = 300, t2 = 900, top = 56, sag = 262;
+  lines.push({ d: `M${t1 - 9} ${GROUND}V${top}M${t1 + 9} ${GROUND}V${top}M${t2 - 9} ${GROUND}V${top}M${t2 + 9} ${GROUND}V${top}M${t1 - 9} ${top + 30}H${t1 + 9}M${t2 - 9} ${top + 30}H${t2 + 9}`, kind: 'structure' });
+  const mid = (t1 + t2) / 2, half = (t2 - t1) / 2;
+  const y = (x: number) => sag - (sag - top) * ((x - mid) / half) ** 2;
+  let main = `M40 ${DECK - 8}Q170 ${top + 120} ${t1} ${top}`;
+  for (let x = t1 + 10; x <= t2; x += 10) main += `L${x} ${f(y(x))}`;
+  main += `Q1030 ${top + 120} 1160 ${DECK - 8}`;
+  lines.push({ d: main, kind: 'structure' });
+  let hang = '';
+  for (let x = t1 + 30; x < t2; x += 30) hang += `M${x} ${f(y(x))}V${DECK}`;
+  lines.push({ d: hang, kind: 'cable' });
+  nodes.push({ x: mid, y: sag, kind: 'gold' }, { x: t1, y: top, kind: 'cyan' }, { x: t2, y: top, kind: 'cyan' });
+}
+
+if (type === 'beam') {
+  const piers = [160, 400, 640, 880, 1120];
+  let p = '';
+  piers.forEach((x) => { p += `M${x - 14} ${DECK + 12}L${x - 20} ${GROUND}M${x + 14} ${DECK + 12}L${x + 20} ${GROUND}`; });
+  lines.push({ d: p, kind: 'structure' });
+  lines.push({ d: `M40 ${DECK + 24}H1160`, kind: 'structure' });
+  let h = '';
+  for (let i = 0; i < piers.length - 1; i++) {
+    const a = piers[i] + 14, b = piers[i + 1] - 14, m = (a + b) / 2;
+    h += `M${a} ${DECK + 24}Q${m} ${DECK + 70} ${b} ${DECK + 24}`;
+  }
+  lines.push({ d: h, kind: 'cable' });
+  nodes.push({ x: 640, y: DECK, kind: 'gold' }, { x: 160, y: DECK, kind: 'cyan' }, { x: 1120, y: DECK, kind: 'cyan' });
+}
+
+if (type === 'broken') {
+  lines.push({ d: `M280 ${DECK + 12}V${GROUND}M920 ${DECK + 46}V${GROUND}`, kind: 'structure' });
+  lines.push({ d: `M280 ${DECK}L120 120M280 ${DECK}L440 140M920 ${DECK + 34}L760 170M920 ${DECK + 34}L1080 150`, kind: 'cable' });
+  nodes.push({ x: 520, y: DECK, kind: 'cyan' }, { x: 700, y: DECK + 34, kind: 'gold' });
+}
+
+// Construction grid and dimension line: quiet context for the drawing.
+let grid = '';
+for (let x = 100; x < W; x += 100) grid += `M${x} 24V${GROUND}`;
+const dims = `M40 ${GROUND + 24}H1160M40 ${GROUND + 16}V${GROUND + 32}M1160 ${GROUND + 16}V${GROUND + 32}M600 ${GROUND + 19}V${GROUND + 29}`;
+---
+<svg
+  class:list={['bridge-art', `bridge-art--${type}`, { 'bridge-art--animate': animate }, className]}
+  viewBox={`0 0 ${W} 420`}
+  preserveAspectRatio="xMidYMid meet"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path class="ba-grid" d={grid} />
+  <path class="ba-water" d={`M0 ${GROUND}H${W}`} />
+  {lines.map((l, i) => <path class={`ba-line ba-${l.kind}`} d={l.d} pathLength="1" style={`--i:${i}`} />)}
+  <path class="ba-dims" d={dims} />
+  {nodes.map((n) => (
+    <g class={`ba-node ba-node--${n.kind}`}>
+      <circle cx={n.x} cy={n.y} r="20" class="ba-halo" />
+      <circle cx={n.x} cy={n.y} r="8" />
+    </g>
+  ))}
+</svg>
+
+<style>
+  .bridge-art { width: 100%; height: auto; overflow: visible; color: var(--on-dark); }
+  .ba-grid { stroke: currentColor; stroke-width: 1.5; opacity: 0.07; fill: none; }
+  .ba-water { stroke: currentColor; stroke-width: 2; opacity: 0.3; stroke-dasharray: 3 9; }
+  .ba-dims { stroke: currentColor; stroke-width: 1.5; opacity: 0.25; fill: none; }
+  .ba-line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .ba-deck { stroke: currentColor; stroke-width: 3.4; opacity: 0.9; }
+  .ba-structure { stroke: currentColor; stroke-width: 3; opacity: 0.8; }
+  .ba-cable { stroke: var(--glacier); stroke-width: 2.2; opacity: 0.85; }
+  .ba-guide { stroke: currentColor; stroke-width: 2; opacity: 0.25; }
+  .ba-node { fill: var(--glacier); }
+  .ba-node--gold { fill: var(--champagne); }
+  .ba-halo { fill: currentColor; opacity: 0; }
+  .ba-node--gold .ba-halo { fill: var(--champagne); opacity: 0.18; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bridge-art--animate .ba-line {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: ba-draw 1.5s var(--ease-in-out) forwards;
+      animation-delay: calc(min(var(--i), 10) * 0.08s + 0.1s);
+    }
+    .bridge-art--animate .ba-node { opacity: 0; animation: ba-fade 0.6s ease forwards 1.2s; }
+    .bridge-art--animate .ba-node--gold .ba-halo { animation: ba-pulse 3.6s ease-in-out 3 1.8s; transform-box: fill-box; transform-origin: center; }
+  }
+  @keyframes ba-draw { to { stroke-dashoffset: 0; } }
+  @keyframes ba-fade { to { opacity: 1; } }
+  @keyframes ba-pulse { 0%, 100% { transform: scale(1); opacity: 0.18; } 50% { transform: scale(1.7); opacity: 0; } }
+</style>

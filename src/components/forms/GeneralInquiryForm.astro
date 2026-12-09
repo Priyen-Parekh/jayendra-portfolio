@@ -1,0 +1,66 @@
+---
+/** Contact page form: routes to the client or career address based on who is writing. */
+import InquiryShell from './InquiryShell.astro';
+import Step from './Step.astro';
+import Field from './Field.astro';
+import Choices from './Choices.astro';
+import { site } from '../../lib/data';
+
+const id = 'general-inquiry';
+const p = (s: string) => `${id}-${s}`;
+---
+<InquiryShell
+  kind="general"
+  id={id}
+  label="General inquiry"
+  steps={['Your message']}
+  audience="employer"
+  email={site.emails.client}
+  directEmails={[site.emails.client, site.emails.career]}
+  addressedTo="the team you chose" 
+  openLabel="Prepare Email"
+  reviewHeading="Review your email"
+>
+  <Step index={0} total={2} title="Your message" heading="Write to the right team">
+    <Choices
+      name="audience"
+      legend="I am writing as"
+      required
+      raw
+      span
+      options={[
+        { value: 'employer', label: 'An employer or business' },
+        { value: 'candidate', label: 'A candidate or job seeker' },
+      ]}
+    />
+    <p class="routing span-2" data-text-if="audience=employer" data-text-on={`Your email will be addressed to ${site.emails.client}, our employer and business team.`} data-text-off={`Your email will be addressed to ${site.emails.career}, our career team.`} aria-live="polite">
+      Choose an option above and we will address your email to the right team.
+    </p>
+    <Field id={p('name')} name="fullName" label="Full name" required autocomplete="name" />
+    <Field id={p('email')} name="email" label="Email address" type="email" inputmode="email" required autocomplete="email" />
+    <Field id={p('org')} name="organization" label="Organization" autocomplete="organization" showIf="audience=employer" />
+    <Field
+      id={p('phone')}
+      name="phone"
+      label="Phone number"
+      type="tel"
+      inputmode="tel"
+      autocomplete="tel"
+      pattern="[+()0-9\\s\\-]{7,20}"
+      msgPattern="Enter a phone number using digits, spaces and + only."
+    />
+    <Field id={p('topic')} name="topic" label="Subject" span />
+    <Field id={p('message')} name="message" label="Message" type="textarea" rows={6} required span />
+  </Step>
+</InquiryShell>
+
+<style>
+  .routing {
+    margin: -0.25rem 0 0;
+    padding: 0.7rem 0.9rem;
+    border-radius: 10px;
+    background: var(--mist);
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+</style>

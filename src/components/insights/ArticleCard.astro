@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { readingMinutes } from '../../lib/insights';
+
+interface Props { post: CollectionEntry<'insights'>; headingLevel?: 'h2' | 'h3'; featured?: boolean }
+const { post, headingLevel: H = 'h3', featured = false } = Astro.props;
+const date = post.data.publishDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const audience = post.data.audience === 'employers' ? 'For employers' : 'For candidates';
+---
+<article class:list={['card', `card--${post.data.audience}`, { 'card--featured': featured }]}>
+  <p class="card-audience">{audience}</p>
+  <H class="card-title"><a href={`/insights/${post.id}`}>{post.data.title}</a></H>
+  <p class="card-desc">{post.data.description}</p>
+  <p class="card-meta"><time datetime={post.data.publishDate.toISOString().slice(0, 10)}>{date}</time>, {readingMinutes(post.body ?? '')} min read</p>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-l);
+    background: #fff;
+    border: 1px solid var(--line);
+    transition: border-color 0.25s, transform 0.35s var(--ease-out);
+  }
+  .card:hover { border-color: color-mix(in srgb, var(--ink) 35%, transparent); }
+  .card:has(a:focus-visible) { outline: 3px solid var(--signal); outline-offset: 3px; }
+  .card-audience { margin: 0; font-weight: 700; font-size: 0.88rem; color: var(--signal-deep); display: flex; align-items: center; gap: 0.5rem; }
+  .card-audience::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .card--candidates .card-audience { color: var(--lagoon); }
+  .card-title { font-size: var(--step-2); letter-spacing: -0.025em; line-height: 1.15; }
+  .card--featured .card-title { font-size: var(--step-3); }
+  .card-title a { color: inherit; text-decoration: none; }
+  .card-title a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .card-title a:focus-visible { outline: none; }
+  .card-desc { margin: 0; color: var(--slate); }
+  .card-meta { margin: auto 0 0; padding-top: 0.5rem; font-size: 0.88rem; color: var(--slate); }
+</style>

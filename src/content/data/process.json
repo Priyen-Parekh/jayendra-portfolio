@@ -1,0 +1,18 @@
+{
+  "employers": [
+    { "title": "Understand hiring requirements", "text": "We discuss the role, the team, the location, the compensation range and the timeline, along with what the person should achieve in their first months." },
+    { "title": "Define the candidate profile", "text": "Together we agree the essential experience and skills, the preferred extras and any deal-breakers, so screening has a clear standard." },
+    { "title": "Identify relevant talent", "text": "We search professional networks and other sourcing channels, and approach people whose background fits the agreed profile." },
+    { "title": "Screen suitable candidates", "text": "We speak with candidates about their experience, motivation, availability and expectations, then share suitable profiles with notes." },
+    { "title": "Coordinate interviews", "text": "We schedule interviews, relay feedback promptly and keep every candidate informed about what happens next." },
+    { "title": "Support selection and onboarding communication", "text": "We help communicate offers and stay in touch with the selected candidate through to their joining date." }
+  ],
+  "candidates": [
+    { "title": "Share your professional information", "text": "Email your resume and a short introduction to career@northbridge.fit. Our career inquiry form can help you prepare it." },
+    { "title": "Understand your career preferences", "text": "If your profile is relevant to roles we recruit for, we talk through your goals, preferred locations, notice period and expectations." },
+    { "title": "Identify relevant opportunities when available", "text": "We consider your profile for requirements that match your experience and preferences, as and when they arise." },
+    { "title": "Communicate suitable role requirements", "text": "Before your profile goes to an employer, we explain the role, its responsibilities and its practical details." },
+    { "title": "Facilitate interviews where appropriate", "text": "We help schedule interviews and pass on feedback where it is available." },
+    { "title": "Support recruitment-related communication", "text": "We keep you informed through offer and joining, and you can contact us with questions along the way." }
+  ]
+}

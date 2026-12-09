@@ -1,0 +1,309 @@
+[
+  {
+    "slug": "permanent-recruitment",
+    "published": true,
+    "name": "Permanent Recruitment",
+    "navNote": "Full-time hires, screened against your brief",
+    "icon": "arch",
+    "bridge": "arch",
+    "summary": "Full-time hires for roles that matter to how your business runs, sourced and screened against a brief we build with you.",
+    "description": "Permanent recruitment is where most hiring conversations begin. We start by understanding the role in its context: the team it sits in, the work it will own, the location, the compensation range and the timeline. From there we identify and approach relevant professionals, screen them against the agreed brief, and present candidates whose experience and expectations fit what you described.",
+    "useCases": [
+      "Replacing a team member who is moving on",
+      "Adding headcount to a growing sales, operations or credit team",
+      "Hiring for a new location, branch or business line",
+      "Roles where job postings have not produced suitable applicants"
+    ],
+    "benefits": [
+      {
+        "title": "A shared brief before the search",
+        "text": "We agree the essentials, the preferred extras and the deal-breakers before approaching anyone, so screening is measured against something concrete."
+      },
+      {
+        "title": "Fewer, more relevant profiles",
+        "text": "You see candidates we have spoken to and screened, with notes on their experience, expectations and availability."
+      },
+      {
+        "title": "Practical details discussed early",
+        "text": "Notice periods, location preferences and compensation expectations are covered upfront, which reduces late-stage surprises."
+      },
+      {
+        "title": "Coordination through to joining",
+        "text": "We help schedule interviews, relay feedback and keep candidates informed until their joining date."
+      }
+    ],
+    "process": [
+      "Discuss the role, team, location, compensation and timeline",
+      "Agree the candidate profile and screening criteria",
+      "Identify and approach relevant professionals",
+      "Screen candidates and share suitable profiles with notes",
+      "Coordinate interviews and feedback",
+      "Support offer and joining communication"
+    ],
+    "whatToShare": [
+      "Job title and a job description, if you have one",
+      "Number of openings and work location",
+      "Experience range and essential skills",
+      "Compensation or budget range",
+      "Interview stages and hiring timeline"
+    ],
+    "faqs": [
+      {
+        "q": "Which permanent roles do you recruit for?",
+        "a": "We regularly discuss sales, operations, credit, technical, quality and corporate roles across the industries listed on this site. If your role sits outside these, send the brief and we will tell you honestly whether we can help."
+      },
+      {
+        "q": "How are fees agreed?",
+        "a": "Fees and terms are discussed and agreed with each client before a search begins. Email client@northbridge.fit with your requirement to start that conversation."
+      }
+    ],
+    "metaTitle": "Permanent Recruitment Services",
+    "metaDescription": "Permanent recruitment for growing organizations: role briefing, sourcing, screening and interview coordination. Share your hiring requirement with NorthBridge."
+  },
+  {
+    "slug": "specialized-hiring",
+    "published": true,
+    "name": "Specialized Hiring",
+    "navNote": "Credit, quality, technical and niche roles",
+    "icon": "precision",
+    "bridge": "cable",
+    "summary": "Focused searches for roles where domain knowledge, technical skills or specific exposure decide whether a candidate can do the job.",
+    "description": "Some roles cannot be filled by matching a job title. A credit analyst needs judgment and lending exposure. A quality control chemist needs the right instruments, methods and documentation discipline. A field sales role in FMCG needs channel and territory experience. For roles like these we translate the job description into specific evidence to look for, and we use role-specific conversations to understand what a candidate has actually done.",
+    "useCases": [
+      "Credit, risk and lending roles in banks and NBFCs",
+      "Quality control, quality assurance and laboratory roles",
+      "Technical and engineering roles that depend on specific tools, equipment or processes",
+      "Sales roles that need a particular channel, segment or territory"
+    ],
+    "benefits": [
+      {
+        "title": "Requirements turned into evidence",
+        "text": "We turn the job description into the experience, tools and responsibilities a suitable candidate should be able to talk through in detail."
+      },
+      {
+        "title": "Conversations, not keyword matches",
+        "text": "Screening calls explore what candidates have handled themselves, not just the terms that appear on their resume."
+      },
+      {
+        "title": "Straight talk about the market",
+        "text": "If a requirement is narrow, we say so and discuss which criteria could flex without compromising the role."
+      }
+    ],
+    "process": [
+      "Break the role into essential skills, exposure and responsibilities",
+      "Work out where relevant professionals are likely to be found",
+      "Hold role-specific screening conversations",
+      "Share profiles with notes on how each candidate meets the brief",
+      "Coordinate technical or functional interview rounds",
+      "Support offer and joining communication"
+    ],
+    "whatToShare": [
+      "The essential skills, tools, methods or certifications",
+      "Products, segments or channels the candidate must know",
+      "Any technical assessment your team uses",
+      "Location, compensation range and timeline"
+    ],
+    "faqs": [
+      {
+        "q": "What counts as a specialized role?",
+        "a": "Any role where a general profile will not do: the candidate needs a particular domain, method, tool, certification, channel or regulatory exposure. Credit, quality, technical and niche sales roles are common examples."
+      },
+      {
+        "q": "Do you assess technical skills?",
+        "a": "We screen for relevant experience and exposure through structured conversations. Technical assessment stays with your team, and we can help coordinate any tests or technical rounds you use."
+      }
+    ],
+    "metaTitle": "Specialized Hiring and Niche Recruitment",
+    "metaDescription": "Specialized recruitment for credit, quality, technical and niche sales roles, screened through role-specific conversations by NorthBridge Consultancy."
+  },
+  {
+    "slug": "recruitment-process-support",
+    "published": true,
+    "name": "Recruitment Process Support",
+    "navNote": "Sourcing, screening and scheduling help",
+    "icon": "truss",
+    "bridge": "truss",
+    "summary": "Hands-on help with the stages of hiring that take the most time: sourcing, screening, interview scheduling and candidate communication.",
+    "description": "Some organizations have a hiring process but not the time to run every step of it. We can support specific stages: building a sourcing pipeline, first-round screening, scheduling interviews, collecting feedback and keeping candidates informed. The scope is agreed with you, so the work fits around the way your team already hires.",
+    "useCases": [
+      "Your HR team is stretched across several open roles",
+      "You need a steady pipeline for a role you hire for regularly",
+      "Interview scheduling and follow-ups are slowing decisions down",
+      "Candidates drop out because communication goes quiet"
+    ],
+    "benefits": [
+      {
+        "title": "Scope that fits your process",
+        "text": "Choose the stages you want support with. We work within your existing interview steps and with your decision-makers."
+      },
+      {
+        "title": "Momentum between rounds",
+        "text": "Interviews are scheduled, feedback is followed up and candidates know what happens next."
+      },
+      {
+        "title": "A considered candidate experience",
+        "text": "Clear, timely communication reflects well on your organization, whether or not a candidate is selected."
+      }
+    ],
+    "process": [
+      "Map your current hiring steps and where time is lost",
+      "Agree which stages we support",
+      "Run sourcing and first-round screening",
+      "Schedule interviews and relay feedback",
+      "Keep candidates informed at each stage",
+      "Support offer and joining communication"
+    ],
+    "whatToShare": [
+      "The roles you are hiring for and how many openings",
+      "Your current interview stages and who is involved",
+      "Where the process slows down today",
+      "The stages you would like support with"
+    ],
+    "faqs": [
+      {
+        "q": "Do you replace our HR team?",
+        "a": "No. We support the stages you choose and work alongside the people who make hiring decisions in your organization."
+      },
+      {
+        "q": "Do you provide recruitment software?",
+        "a": "No. We work with your existing process and share updates through the channels we agree, usually email."
+      }
+    ],
+    "metaTitle": "Recruitment Process Support",
+    "metaDescription": "Recruitment process support for busy HR teams: sourcing, first-round screening, interview scheduling and candidate communication, scoped to your process."
+  },
+  {
+    "slug": "volume-hiring",
+    "published": false,
+    "_note": "Hidden until NorthBridge confirms it offers volume hiring. Set published to true to show it.",
+    "name": "Volume Hiring",
+    "navNote": "Several openings in similar roles",
+    "icon": "stack",
+    "bridge": "beam",
+    "summary": "Structured hiring for several openings in similar roles, such as sales teams, customer support processes or branch expansion.",
+    "description": "When a business needs several people in similar roles at once, consistency matters as much as speed. We agree one clear profile and screening approach, plan sourcing around the locations and timelines involved, and keep candidates informed so that offers turn into joinings.",
+    "useCases": [
+      "Building or expanding a field sales team",
+      "Staffing a new customer support process",
+      "Opening several branches or locations",
+      "Seasonal or project-linked hiring peaks"
+    ],
+    "benefits": [
+      {
+        "title": "One consistent screening standard",
+        "text": "Every candidate is screened against the same agreed profile."
+      },
+      {
+        "title": "Planning around locations",
+        "text": "Sourcing is planned for each location and timeline in the brief."
+      },
+      {
+        "title": "Attention to joining",
+        "text": "Candidates hear about shifts, targets and joining dates upfront."
+      }
+    ],
+    "process": [
+      "Agree the profile, locations and number of openings",
+      "Plan sourcing and screening capacity",
+      "Screen candidates against one standard",
+      "Coordinate interview drives or rounds",
+      "Track offers and joining dates with you",
+      "Review what worked for the next round"
+    ],
+    "whatToShare": [
+      "Number of openings by location",
+      "The role profile and essential criteria",
+      "Interview format and timeline",
+      "Compensation and incentive structure"
+    ],
+    "faqs": [],
+    "metaTitle": "Volume Hiring Services",
+    "metaDescription": "Volume hiring for several openings in similar roles, with one consistent screening standard and planning by location."
+  },
+  {
+    "slug": "contract-staffing",
+    "published": false,
+    "_note": "Hidden until NorthBridge confirms it offers contract staffing and the engagement model (for example, who carries payroll). Set published to true to show it.",
+    "name": "Contract Staffing",
+    "navNote": "Professionals for defined periods",
+    "icon": "calendar",
+    "bridge": "beam",
+    "summary": "Professionals for defined periods, projects or capacity gaps, with terms agreed before the search begins.",
+    "description": "Contract roles suit work with a clear scope or a defined period: a project, a peak in demand or cover for a planned absence. We discuss the duration, responsibilities and engagement terms with you, then look for professionals who are genuinely open to contract work.",
+    "useCases": [
+      "Project-based requirements with a fixed duration",
+      "Cover for planned leave or temporary absence",
+      "Short-term capacity for peaks in demand"
+    ],
+    "benefits": [
+      {
+        "title": "Clear terms upfront",
+        "text": "Duration, scope and engagement terms are agreed before the search."
+      },
+      {
+        "title": "Candidates open to contract work",
+        "text": "We confirm interest in a contract arrangement before sharing profiles."
+      }
+    ],
+    "process": [
+      "Agree the scope, duration and engagement terms",
+      "Define the candidate profile",
+      "Identify professionals open to contract roles",
+      "Screen and share suitable profiles",
+      "Coordinate interviews",
+      "Support start-date communication"
+    ],
+    "whatToShare": [
+      "Project scope and expected duration",
+      "Skills and experience required",
+      "Location and working arrangement",
+      "Budget range"
+    ],
+    "faqs": [],
+    "metaTitle": "Contract Staffing Services",
+    "metaDescription": "Contract staffing for projects, capacity gaps and defined periods, with scope and terms agreed before the search."
+  },
+  {
+    "slug": "executive-search",
+    "published": false,
+    "_note": "Hidden until NorthBridge confirms it offers executive search. Set published to true to show it.",
+    "name": "Executive Search",
+    "navNote": "Discreet leadership searches",
+    "icon": "pylon",
+    "bridge": "suspension",
+    "summary": "A discreet, research-led search for senior leaders whose decisions shape the business.",
+    "description": "Leadership hires carry long-term consequences. An executive search starts with a detailed understanding of the role, the business context and the leadership qualities it needs, followed by discreet research and approach of suitable professionals.",
+    "useCases": [
+      "Business head and functional leadership roles",
+      "Confidential replacements",
+      "New leadership roles for expansion"
+    ],
+    "benefits": [
+      {
+        "title": "Discretion",
+        "text": "Approaches are made carefully, with confidentiality agreed upfront."
+      },
+      {
+        "title": "Depth over volume",
+        "text": "A short list of candidates assessed in depth."
+      }
+    ],
+    "process": [
+      "Understand the business context and leadership need",
+      "Agree the role specification",
+      "Research and approach suitable leaders",
+      "Hold in-depth conversations",
+      "Present a short list with detailed notes",
+      "Support final discussions and offer"
+    ],
+    "whatToShare": [
+      "The role, reporting line and scope",
+      "Business context and priorities",
+      "Confidentiality requirements",
+      "Compensation range"
+    ],
+    "faqs": [],
+    "metaTitle": "Executive Search",
+    "metaDescription": "Discreet executive search for leadership roles."
+  }
+]

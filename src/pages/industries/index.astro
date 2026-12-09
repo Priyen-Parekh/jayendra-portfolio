@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/ui/Icon.astro';
+import BridgeArt from '../../components/ui/BridgeArt.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { industries } from '../../lib/data';
+---
+<BaseLayout
+  title="Industries We Recruit For"
+  description="NorthBridge Consultancy recruits for BFSI, IT, FMCG, KPO and BPO, pharma, manufacturing, engineering, real estate and corporate functions."
+  path="/industries"
+  breadcrumbs={[{ name: 'Industries', href: '/industries' }]}
+>
+  <PageHero
+    title="Recruitment that understands your industry."
+    lede="Hiring a credit analyst is not like hiring a production supervisor. We learn how each sector works, what its roles demand and where its candidates come from."
+    audience="brand"
+    kicker="Industries"
+    bridge="truss"
+  />
+
+  <section class="band band--light" aria-label="Industries">
+    <div class="wrap">
+      <ul class="ind-grid" role="list">
+        {industries.map((ind) => (
+          <li class="ind">
+            <div class="ind-art"><BridgeArt type={ind.bridge} animate={false} /></div>
+            <h2><a href={`/industries/${ind.slug}`}>{ind.name}</a></h2>
+            <p class="ind-tag">{ind.tagline}</p>
+            <p class="ind-roles"><span class="visually-hidden">Example roles: </span>{ind.roles.slice(0, 4).join(', ')}</p>
+            <span class="ind-more" aria-hidden="true">Recruitment for {ind.shortName} <Icon name="arrow" size={18} /></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--white" aria-labelledby="ind-missing">
+    <div class="wrap missing">
+      <h2 id="ind-missing">Don't see your industry?</h2>
+      <p class="lede muted">Many roles, from sales and operations to finance and HR, exist in every sector. Tell us about the requirement and we'll tell you honestly whether we can help.</p>
+      <a class="btn btn--employer" href="/hire-talent">Share a requirement</a>
+    </div>
+  </section>
+
+  <FinalCta />
+</BaseLayout>
+
+<style>
+  .ind-grid { list-style: none; display: grid; gap: 1rem; }
+  .ind {
+    position: relative;
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    padding: 1.25rem 1.25rem 1.5rem;
+    border-radius: var(--radius-l);
+    background: #fff;
+    border: 1px solid var(--line);
+    transition: border-color 0.25s;
+  }
+  .ind:hover { border-color: color-mix(in srgb, var(--ink) 35%, transparent); }
+  .ind:has(a:focus-visible) { outline: 3px solid var(--signal); outline-offset: 3px; }
+  .ind-art { border-radius: var(--radius-m); background: var(--ocean); padding: 1rem 0.75rem 0.25rem; margin-bottom: 0.5rem; }
+  .ind h2 { font-size: var(--step-2); letter-spacing: -0.025em; }
+  .ind h2 a { color: inherit; text-decoration: none; }
+  .ind h2 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .ind h2 a:focus-visible { outline: none; }
+  .ind-tag { margin: 0; color: var(--ink); }
+  .ind-roles { margin: 0; color: var(--slate); font-size: 0.92rem; }
+  .ind-more { margin-top: 0.4rem; display: inline-flex; gap: 0.4rem; align-items: center; font-weight: 700; color: var(--signal-deep); }
+  .missing { display: grid; gap: 1rem; justify-items: start; max-width: 48rem; }
+  .missing .lede { margin: 0; }
+  @media (min-width: 640px) { .ind-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1040px) { .ind-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

@@ -1,0 +1,79 @@
+---
+/**
+ * One accessible form field: label, hint, control and error message, all
+ * connected with aria-describedby so screen readers announce them together.
+ */
+interface Option { value: string; label: string }
+interface Props {
+  id: string;
+  name?: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'url' | 'number' | 'date' | 'select' | 'textarea';
+  required?: boolean;
+  hint?: string;
+  options?: (Option | string)[];
+  placeholder?: string;
+  autocomplete?: string;
+  maxlength?: number;
+  min?: number | string;
+  max?: number | string;
+  pattern?: string;
+  msgPattern?: string;
+  msgRequired?: string;
+  inputmode?: 'text' | 'numeric' | 'tel' | 'email' | 'url' | 'decimal';
+  rows?: number;
+  span?: boolean;
+  minToday?: boolean;
+  showIf?: string;
+}
+const p = Astro.props;
+const name = p.name ?? p.id;
+const type = p.type ?? 'text';
+const describedBy = [p.hint ? `${p.id}-hint` : null, `${p.id}-error`].filter(Boolean).join(' ');
+const options = (p.options ?? []).map((o) => (typeof o === 'string' ? { value: o, label: o } : o));
+const maxlength = p.maxlength ?? (type === 'textarea' ? 1500 : 160);
+---
+<div class:list={['field', { 'span-2': p.span }]} data-show-if={p.showIf} hidden={p.showIf ? true : undefined}>
+  <label for={p.id}>
+    <span class="label-text">{p.label}</span>{!p.required && <span class="optional"> (optional)</span>}
+  </label>
+  {p.hint && <p class="hint" id={`${p.id}-hint`}>{p.hint}</p>}
+  {type === 'select' ? (
+    <select id={p.id} name={name} required={p.required} aria-describedby={describedBy} autocomplete={p.autocomplete ?? 'off'} data-msg-required={p.msgRequired}>
+      <option value="">Select</option>
+      {options.map((o) => <option value={o.value}>{o.label}</option>)}
+    </select>
+  ) : type === 'textarea' ? (
+    <textarea
+      id={p.id}
+      name={name}
+      rows={p.rows ?? 4}
+      required={p.required}
+      maxlength={maxlength}
+      placeholder={p.placeholder}
+      aria-describedby={describedBy}
+      data-msg-required={p.msgRequired}
+    />
+  ) : (
+    <input
+      id={p.id}
+      name={name}
+      type={type}
+      required={p.required}
+      maxlength={type === 'number' || type === 'date' ? undefined : maxlength}
+      min={p.min}
+      max={p.max}
+      pattern={p.pattern}
+      placeholder={p.placeholder}
+      autocomplete={p.autocomplete ?? 'off'}
+      inputmode={p.inputmode}
+      spellcheck={type === 'email' || type === 'url' ? 'false' : undefined}
+      autocapitalize={type === 'email' || type === 'url' ? 'off' : undefined}
+      aria-describedby={describedBy}
+      data-msg-pattern={p.msgPattern}
+      data-msg-required={p.msgRequired}
+      data-min-today={p.minToday ? '' : undefined}
+    />
+  )}
+  <p class="error" id={`${p.id}-error`} aria-live="polite"></p>
+</div>

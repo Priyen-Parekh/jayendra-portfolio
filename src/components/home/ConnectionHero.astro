@@ -1,0 +1,374 @@
+---
+/**
+ * The NorthBridge Connection: the signature hero.
+ * A cable-stayed bridge spans the page. The employer pylon stands on the
+ * left, the candidate pylon on the right, and both cable fans converge on a
+ * gold NorthBridge node at mid-span. Hovering or focusing either side lights
+ * that half of the structure. Light travels along the deck toward the centre;
+ * a pause control stops it, and reduced-motion users see a still drawing.
+ */
+import Icon from '../ui/Icon.astro';
+import { site } from '../../lib/data';
+
+const headline = ['Great connections.', 'Greater futures.'];
+
+// Geometry (viewBox 1440 x 560).
+const DECK = 380;
+const GROUND = 520;
+const L = 215; // employer pylon
+const R = 1225; // candidate pylon
+const TOP = 86;
+const C = 720; // NorthBridge node
+
+const employer = [
+  { x: 100, label: 'Organizations' },
+  { x: 320, label: 'Hiring requirements' },
+  { x: 470, label: 'Business growth' },
+  { x: 625, label: 'Workforce development' },
+];
+const candidate = [
+  { x: 815, label: 'Skills' },
+  { x: 970, label: 'Experience' },
+  { x: 1120, label: 'Ambition' },
+  { x: 1340, label: 'Career opportunities' },
+];
+
+const fan = (px: number, anchors: { x: number }[]) =>
+  anchors.map((a, i) => `M${px} ${TOP + 16 + i * 22}L${a.x} ${DECK}`).join('');
+const pylon = (px: number) =>
+  `M${px - 9} ${GROUND}V${TOP}M${px + 9} ${GROUND}V${TOP}M${px - 9} ${TOP}H${px + 9}M${px - 9} ${DECK + 14}H${px + 9}M${px - 9} ${TOP + 120}H${px + 9}`;
+
+const empCables = fan(L, employer);
+const canCables = fan(R, candidate);
+const empLink = `M${L} ${TOP + 4}L${C - 14} ${DECK}`;
+const canLink = `M${R} ${TOP + 4}L${C + 14} ${DECK}`;
+const deckPathLeft = `M40 ${DECK + 7}H${C}`;
+const deckPathRight = `M1400 ${DECK + 7}H${C}`;
+
+let grid = '';
+for (let x = 80; x < 1440; x += 80) grid += `M${x} 20V${GROUND}`;
+---
+<section class="connection band--dark" data-hero data-connection aria-labelledby="hero-title">
+  <div class="wrap hero-top">
+    <h1 id="hero-title" class="hero-title">
+      {headline.map((line, li) => (
+        <span class="hero-line">
+          {line.split(' ').map((word, wi, arr) => (
+            <>
+              <span class="w"><span style={`--d:${li * 3 + wi}`}>{word}</span></span>{wi < arr.length - 1 ? ' ' : ''}
+            </>
+          ))}
+        </span>
+      ))}
+    </h1>
+    <div class="hero-intro">
+      <p>
+        {site.name} connects ambitious professionals with forward-thinking organizations through focused
+        recruitment, meaningful relationships and a people-first approach to talent acquisition.
+      </p>
+    </div>
+  </div>
+
+  <div class="bridge-stage">
+    <svg class="bridge" viewBox="0 24 1440 520" role="img" aria-labelledby="bridge-title bridge-desc">
+      <title id="bridge-title">The NorthBridge Connection</title>
+      <desc id="bridge-desc">
+        A bridge with employers on one side, candidates on the other and NorthBridge at the centre.
+        On the employer side: organizations, hiring requirements, business growth and workforce development.
+        On the candidate side: skills, experience, ambition and career opportunities.
+      </desc>
+      <defs>
+        <radialGradient id="nb-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#C8A96B" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#C8A96B" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="deck-fade" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#F7F9FC" stop-opacity="0" />
+          <stop offset="0.08" stop-color="#F7F9FC" stop-opacity="1" />
+          <stop offset="0.92" stop-color="#F7F9FC" stop-opacity="1" />
+          <stop offset="1" stop-color="#F7F9FC" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+
+      <path class="c-grid" d={grid} />
+      <path class="c-water" d={`M0 ${GROUND}H1440`} />
+      <path class="c-water c-water--2" d={`M60 ${GROUND + 16}H1380`} />
+
+      <g class="c-side c-employer">
+        <path class="c-pylon draw" d={pylon(L)} pathLength="1" style="--o:0" />
+        <path class="c-cable draw" d={empCables} pathLength="1" style="--o:2" />
+        <path class="c-link draw" d={empLink} pathLength="1" style="--o:4" />
+        {employer.map((a, i) => (
+          <g class="c-anchor" style={`--o:${5 + i * 0.4}`}>
+            <circle cx={a.x} cy={DECK} r="5" />
+            <path d={`M${a.x} ${DECK + 18}V${DECK + 34}`} />
+            <text x={a.x} y={DECK + 56} text-anchor="middle">{a.label}</text>
+          </g>
+        ))}
+        <text class="c-side-label" x={L} y={TOP - 30} text-anchor="middle">Employers</text>
+      </g>
+
+      <g class="c-side c-candidate">
+        <path class="c-pylon draw" d={pylon(R)} pathLength="1" style="--o:0.5" />
+        <path class="c-cable draw" d={canCables} pathLength="1" style="--o:2.5" />
+        <path class="c-link draw" d={canLink} pathLength="1" style="--o:4.5" />
+        {candidate.map((a, i) => (
+          <g class="c-anchor" style={`--o:${5.2 + i * 0.4}`}>
+            <circle cx={a.x} cy={DECK} r="5" />
+            <path d={`M${a.x} ${DECK + 18}V${DECK + 34}`} />
+            <text x={a.x} y={DECK + 56} text-anchor="middle">{a.label}</text>
+          </g>
+        ))}
+        <text class="c-side-label" x={R} y={TOP - 30} text-anchor="middle">Candidates</text>
+      </g>
+
+      <path class="c-deck draw" d={`M40 ${DECK}H1400M40 ${DECK + 14}H1400`} pathLength="1" style="--o:1" stroke="url(#deck-fade)" />
+
+      <g class="c-pulses" aria-hidden="true">
+        <circle r="4" class="c-pulse c-pulse--emp">
+          <animateMotion dur="5.5s" repeatCount="indefinite" path={deckPathLeft} begin="2.6s" />
+        </circle>
+        <circle r="4" class="c-pulse c-pulse--emp">
+          <animateMotion dur="5.5s" repeatCount="indefinite" path={empLink} begin="5.2s" />
+        </circle>
+        <circle r="4" class="c-pulse c-pulse--can">
+          <animateMotion dur="5.5s" repeatCount="indefinite" path={deckPathRight} begin="3.4s" />
+        </circle>
+        <circle r="4" class="c-pulse c-pulse--can">
+          <animateMotion dur="5.5s" repeatCount="indefinite" path={canLink} begin="6s" />
+        </circle>
+      </g>
+
+      <g class="c-node">
+        <circle cx={C} cy={DECK + 7} r="70" fill="url(#nb-glow)" class="c-node-glow" />
+        <rect x={C - 13} y={DECK + 7 - 13} width="26" height="26" transform={`rotate(45 ${C} ${DECK + 7})`} class="c-node-core" />
+        <text x={C} y={DECK - 46} text-anchor="middle" class="c-node-label">NorthBridge</text>
+      </g>
+    </svg>
+
+    <div class="wrap hero-sides">
+      <a class="side side--employer" href="/hire-talent" data-side="employer">
+        <span class="side-who">Employers</span>
+        <span class="side-line">Find Your Next Hire</span>
+        <span class="side-note">Share your hiring requirement in a structured brief.</span>
+        <span class="side-arrow" aria-hidden="true"><Icon name="arrow" /></span>
+      </a>
+      <div class="side-center">
+        <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>
+          <Icon name="pause" size={16} class="when-playing" />
+          <Icon name="play" size={16} class="when-paused" />
+          <span data-motion-label>Pause animation</span>
+        </button>
+      </div>
+      <a class="side side--candidate" href="/careers" data-side="candidate">
+        <span class="side-who">Candidates</span>
+        <span class="side-line">Find Your Next Opportunity</span>
+        <span class="side-note">See the areas we recruit for and share your profile.</span>
+        <span class="side-arrow" aria-hidden="true"><Icon name="arrow" /></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-connection]');
+  const btn = root?.querySelector<HTMLButtonElement>('[data-motion-toggle]');
+  const svg = root?.querySelector<SVGSVGElement>('svg.bridge');
+  const label = btn?.querySelector<HTMLElement>('[data-motion-label]');
+  btn?.addEventListener('click', () => {
+    const paused = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(paused));
+    root?.classList.toggle('is-paused', paused);
+    if (label) label.textContent = paused ? 'Play animation' : 'Pause animation';
+    if (paused) svg?.pauseAnimations();
+    else svg?.unpauseAnimations();
+  });
+  // Pause when the hero is off screen to save battery.
+  if (root && svg && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      if (root.classList.contains('is-paused')) return;
+      if (e.isIntersecting) svg.unpauseAnimations();
+      else svg.pauseAnimations();
+    }).observe(root);
+  }
+</script>
+
+<style>
+  .connection {
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(2.5rem, 6vw, 5rem);
+    padding-bottom: clamp(2rem, 4vw, 3.5rem);
+    background:
+      radial-gradient(50% 60% at 18% 72%, color-mix(in srgb, var(--signal) 18%, transparent), transparent 70%),
+      radial-gradient(50% 60% at 82% 72%, color-mix(in srgb, var(--glacier) 12%, transparent), transparent 70%),
+      radial-gradient(30% 30% at 50% 70%, color-mix(in srgb, var(--champagne) 10%, transparent), transparent 70%),
+      var(--midnight);
+  }
+  .hero-top {
+    display: grid;
+    gap: 1.75rem;
+    align-items: end;
+  }
+  .hero-title { font-size: clamp(2.6rem, 1.3rem + 4.4vw, 4.85rem); letter-spacing: -0.045em; }
+  .hero-line { display: block; }
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+  .w > span { display: inline-block; }
+  .hero-intro p { max-width: 46ch; font-size: var(--step-1); color: var(--on-dark-muted); margin: 0; }
+
+  .bridge-stage { position: relative; margin-top: clamp(1rem, 3vw, 2rem); }
+  .bridge { width: 100%; height: auto; display: block; overflow: visible; }
+
+  .c-grid { stroke: var(--on-dark); stroke-width: 1; opacity: 0.05; fill: none; }
+  .c-water { stroke: var(--on-dark); stroke-width: 1.5; opacity: 0.25; stroke-dasharray: 3 10; }
+  .c-water--2 { opacity: 0.12; }
+  .c-pylon { fill: none; stroke: var(--on-dark); stroke-width: 2.6; opacity: 0.85; }
+  .c-deck { fill: none; stroke-width: 2.6; }
+  .c-cable { fill: none; stroke-width: 1.5; transition: stroke 0.4s, opacity 0.4s, stroke-width 0.4s; }
+  .c-link { fill: none; stroke-width: 1.8; transition: opacity 0.4s; }
+  .c-employer .c-cable, .c-employer .c-link { stroke: #7f9cff; opacity: 0.7; }
+  .c-candidate .c-cable, .c-candidate .c-link { stroke: var(--glacier); opacity: 0.7; }
+  .c-anchor circle { fill: var(--midnight); stroke-width: 2; }
+  .c-employer .c-anchor circle { stroke: #7f9cff; }
+  .c-candidate .c-anchor circle { stroke: var(--glacier); }
+  .c-anchor path { stroke: var(--on-dark); stroke-width: 1; opacity: 0.35; }
+  .c-anchor text {
+    fill: var(--on-dark-muted);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    transition: fill 0.4s;
+  }
+  .c-side-label {
+    fill: var(--on-dark);
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .c-side { transition: opacity 0.45s var(--ease-out); }
+  .c-node-core { fill: var(--champagne); }
+  .c-node-label { fill: var(--champagne); font-family: var(--font-display); font-weight: 600; font-size: 18px; letter-spacing: -0.01em; }
+  .c-pulse { fill: #fff; }
+  .c-pulse--emp { fill: #b9c8ff; }
+  .c-pulse--can { fill: #b8f1f8; }
+
+  /* Highlight a side when its control (or its half of the bridge) is hovered or focused. */
+  .connection:has(.side--employer:is(:hover, :focus-visible)) .c-candidate,
+  .connection:has(.c-employer:hover) .c-candidate { opacity: 0.25; }
+  .connection:has(.side--candidate:is(:hover, :focus-visible)) .c-employer,
+  .connection:has(.c-candidate:hover) .c-employer { opacity: 0.25; }
+  .connection:has(.side--employer:is(:hover, :focus-visible)) .c-employer .c-cable,
+  .connection:has(.c-employer:hover) .c-employer .c-cable { stroke: #a9bcff; opacity: 1; stroke-width: 2.2; }
+  .connection:has(.side--candidate:is(:hover, :focus-visible)) .c-candidate .c-cable,
+  .connection:has(.c-candidate:hover) .c-candidate .c-cable { stroke: #9cecf6; opacity: 1; stroke-width: 2.2; }
+  .connection:has(.side--employer:is(:hover, :focus-visible)) .c-employer .c-anchor text,
+  .connection:has(.c-employer:hover) .c-employer .c-anchor text,
+  .connection:has(.side--candidate:is(:hover, :focus-visible)) .c-candidate .c-anchor text,
+  .connection:has(.c-candidate:hover) .c-candidate .c-anchor text { fill: var(--on-dark); }
+  .connection:has(.side--employer:is(:hover, :focus-visible)) .side--candidate,
+  .connection:has(.c-employer:hover) .side--candidate,
+  .connection:has(.side--candidate:is(:hover, :focus-visible)) .side--employer,
+  .connection:has(.c-candidate:hover) .side--employer { opacity: 0.55; }
+  .connection:has(.c-employer:hover) .side--employer,
+  .connection:has(.c-candidate:hover) .side--candidate { border-color: currentColor; }
+
+  /* Side controls */
+  .hero-sides {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 1rem;
+    align-items: end;
+    margin-top: clamp(-4rem, -4vw, -1rem);
+    position: relative;
+  }
+  .side {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+    max-width: 26rem;
+    padding: 1.1rem 3.5rem 1.15rem 1.25rem;
+    border: 1px solid var(--ocean-line);
+    border-radius: var(--radius-m);
+    background: color-mix(in srgb, var(--ocean) 75%, transparent);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    text-decoration: none;
+    transition: border-color 0.3s, opacity 0.4s, transform 0.3s var(--ease-out), background 0.3s;
+  }
+  .side--employer { color: #a9bcff; border-left: 3px solid var(--signal); }
+  .side--candidate { color: var(--glacier); justify-self: end; border-left: 3px solid var(--glacier); }
+  .side:hover { transform: translateY(-3px); background: var(--ocean); }
+  .side-who { font-size: 0.85rem; font-weight: 700; }
+  .side-line { font-family: var(--font-display); font-size: var(--step-2); font-weight: 600; letter-spacing: -0.02em; color: var(--on-dark); line-height: 1.2; }
+  .side-note { font-size: 0.92rem; color: var(--on-dark-muted); }
+  .side-arrow {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: currentColor;
+    transform: translateY(-50%);
+  }
+  .side-arrow :global(svg) { color: var(--midnight); width: 1.1rem; height: 1.1rem; transition: transform 0.3s var(--ease-out); }
+  .side--employer .side-arrow { background: var(--signal); }
+  .side--employer .side-arrow :global(svg) { color: #fff; }
+  .side:hover .side-arrow :global(svg) { transform: translateX(2px); }
+
+  .side-center { display: flex; justify-content: center; padding-bottom: 0.5rem; }
+  .motion-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.25rem;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--ocean-line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--on-dark-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .motion-toggle:hover { color: var(--on-dark); border-color: var(--on-dark-muted); }
+  .motion-toggle .when-paused { display: none; }
+  .is-paused .motion-toggle .when-paused { display: inline; }
+  .is-paused .motion-toggle .when-playing { display: none; }
+
+  /* Motion: one orchestrated load sequence, then light along the deck. */
+  @media (prefers-reduced-motion: no-preference) {
+    .w > span { animation: rise 0.9s var(--ease-out) both; animation-delay: calc(var(--d) * 70ms + 80ms); }
+    .hero-intro { animation: fade 1s var(--ease-out) both 0.6s; }
+    .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.8s var(--ease-in-out) forwards; animation-delay: calc(var(--o) * 0.22s + 0.4s); }
+    .c-anchor { opacity: 0; animation: fade 0.7s ease forwards; animation-delay: calc(var(--o) * 0.22s + 0.4s); }
+    .c-node { opacity: 0; animation: fade 0.9s ease forwards 1.9s; }
+    .c-node-glow { animation: glow 4s ease-in-out infinite 2.8s; transform-box: fill-box; transform-origin: center; }
+    .is-paused .c-node-glow { animation-play-state: paused; }
+    .hero-sides .side { animation: fade 0.9s var(--ease-out) both 1.3s; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .c-pulses, .motion-toggle { display: none; }
+  }
+
+  @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes glow { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(1.18); } }
+
+  @media (min-width: 1000px) {
+    .hero-top { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+    .hero-intro { padding-bottom: 0.5rem; }
+    .hero-line { white-space: nowrap; }
+  }
+  @media (max-width: 899px) {
+    .c-anchor text, .c-side-label { display: none; }
+    .c-node-label { font-size: 26px; }
+    .bridge { margin-inline: -6%; width: 112%; }
+    .hero-sides { grid-template-columns: 1fr; margin-top: 0.5rem; }
+    .side, .side--candidate { max-width: none; justify-self: stretch; }
+    .side-center { order: 3; justify-content: flex-start; }
+  }
+</style>

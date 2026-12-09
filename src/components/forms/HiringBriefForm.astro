@@ -1,0 +1,106 @@
+---
+/** Employer hiring brief builder: prepares an email to the client address. */
+import InquiryShell from './InquiryShell.astro';
+import Step from './Step.astro';
+import Field from './Field.astro';
+import Choices from './Choices.astro';
+import { industries, site } from '../../lib/data';
+
+interface Props { id?: string }
+const { id = 'hiring-brief' } = Astro.props;
+const steps = ['Company', 'Contact', 'Requirements'];
+const total = steps.length + 1;
+const industryOptions = [...industries.map((i) => i.name), 'Other'];
+const p = (s: string) => `${id}-${s}`;
+---
+<InquiryShell
+  kind="hiring"
+  id={id}
+  label="Hiring brief"
+  steps={steps}
+  audience="employer"
+  email={site.emails.client}
+  openLabel="Prepare Hiring Inquiry Email"
+  reviewHeading="Review your hiring inquiry"
+  attachNote=" If you have a job description, attach it to the email in your email application before sending. This website does not upload or store documents."
+>
+  <Step index={0} total={total} title="Company details" heading="Tell us about your organization">
+    <Field id={p('company')} name="company" label="Company name" required autocomplete="organization" />
+    <Field id={p('website')} name="website" label="Company website" type="url" inputmode="url" placeholder="www.example.com" autocomplete="url" />
+    <Field id={p('industry')} name="industry" label="Industry" type="select" options={industryOptions} required msgRequired="Choose the industry closest to yours, or Other." />
+    <Field
+      id={p('size')}
+      name="companySize"
+      label="Company size"
+      type="select"
+      options={['1–10 employees', '11–50 employees', '51–200 employees', '201–500 employees', '501–1,000 employees', 'More than 1,000 employees']}
+    />
+    <Field id={p('location')} name="location" label="Hiring location" required span hint="City or cities where the role is based. Add 'remote' if location is flexible." />
+  </Step>
+
+  <Step index={1} total={total} title="Contact details" heading="Who should we reply to?">
+    <Field id={p('name')} name="fullName" label="Full name" required autocomplete="name" />
+    <Field id={p('designation')} name="designation" label="Designation" autocomplete="organization-title" />
+    <Field id={p('email')} name="email" label="Work email address" type="email" inputmode="email" required autocomplete="email" hint="We will reply to this address." />
+    <Field
+      id={p('phone')}
+      name="phone"
+      label="Phone number"
+      type="tel"
+      inputmode="tel"
+      autocomplete="tel"
+      pattern="[+()0-9\\s\\-]{7,20}"
+      msgPattern="Enter a phone number using digits, spaces and + only."
+    />
+  </Step>
+
+  <Step index={2} total={total} title="Hiring requirements" heading="What are you hiring for?" intro="Answer what you can. If something is not decided yet, leave it blank and we can discuss it.">
+    <Field id={p('title')} name="jobTitle" label="Job title" required placeholder="e.g. Credit Manager" />
+    <Field id={p('vacancies')} name="vacancies" label="Number of vacancies" type="number" inputmode="numeric" min={1} max={999} required />
+    <Field
+      id={p('experience')}
+      name="experience"
+      label="Required experience"
+      type="select"
+      options={[
+        { value: 'Fresher', label: 'Fresher (no prior experience)' },
+        { value: '0-2', label: '0–2 years' },
+        { value: '2-5', label: '2–5 years' },
+        { value: '5-8', label: '5–8 years' },
+        { value: '8-12', label: '8–12 years' },
+        { value: '12+', label: 'More than 12 years' },
+      ]}
+    />
+    <Field
+      id={p('employment')}
+      name="employmentType"
+      label="Employment type"
+      type="select"
+      required
+      options={[
+        { value: 'Permanent', label: 'Permanent (full-time)' },
+        { value: 'Part-time', label: 'Part-time' },
+        { value: 'Contract', label: 'Contract or fixed-term' },
+        { value: 'Internship', label: 'Internship' },
+        { value: 'Not sure', label: 'Not decided yet' },
+      ]}
+    />
+    <Field id={p('skills')} name="skills" label="Required skills" type="textarea" rows={3} span required hint="The skills, tools or exposure the person must have." />
+    <Choices name="workArrangement" legend="Work arrangement" options={['On-site', 'Hybrid', 'Remote']} span />
+    <Field id={p('budget')} name="budget" label="Salary or budget range" hint="Include the period, e.g. per year or per month." />
+    <Field
+      id={p('urgency')}
+      name="urgency"
+      label="Hiring urgency"
+      type="select"
+      options={[
+        { value: 'Immediate', label: 'Immediate (within 2 weeks)' },
+        { value: 'Within a month', label: 'Within a month' },
+        { value: 'Within 1-3 months', label: 'Within 1–3 months' },
+        { value: 'Flexible', label: 'Flexible or planning ahead' },
+      ]}
+    />
+    <Field id={p('joining')} name="joiningDate" label="Expected joining date" type="date" minToday />
+    <Field id={p('additional')} name="additional" label="Additional requirements" type="textarea" rows={4} span hint="Anything else that matters: reporting line, interview stages, shifts, travel, or confidentiality." />
+  </Step>
+</InquiryShell>

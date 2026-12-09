@@ -1,0 +1,58 @@
+---
+/**
+ * NorthBridge logo, drawn inline from outlined paths so it renders crisply
+ * without waiting for web fonts. Standalone files live in /public/brand.
+ *   variant: full (symbol + NorthBridge + Consultancy), compact, symbol
+ *   tone:    'dark' when placed on a dark background, 'light' on a light one
+ */
+import paths from '../../assets/brand/inline-paths.json';
+
+interface Props {
+  variant?: 'full' | 'compact' | 'symbol';
+  tone?: 'dark' | 'light';
+  class?: string;
+  title?: string;
+}
+const { variant = 'full', tone = 'dark', class: className, title = 'NorthBridge Consultancy' } = Astro.props;
+
+const textX = 52;
+const width = variant === 'symbol' ? 40 : Math.ceil(textX + Math.max(paths.wordWidth, variant === 'full' ? paths.subWidth : 0) + 2);
+const height = 42;
+---
+<svg
+  class:list={['nb-logo', `nb-logo--${tone}`, className]}
+  viewBox={`0 0 ${width} ${height}`}
+  width={width}
+  height={height}
+  role="img"
+  aria-label={title}
+  focusable="false"
+>
+  <g transform="scale(0.625) translate(0 3)">
+    <path class="nb-ink" d="M12 10h8v44h-8zM44 10h8v44h-8zM12 10h8l32 44h-8z" />
+    <path class="nb-deck-line" d="M5 44H10.5M21.6 44H35.1M53.4 44H59" />
+    <circle class="nb-deck" cx="5" cy="44" r="4" />
+    <circle class="nb-node" cx="59" cy="44" r="4" />
+  </g>
+  {variant !== 'symbol' && (
+    <g transform={`translate(${textX} 1)`}>
+      <path class="nb-ink" d={paths.word} />
+      {variant === 'full' && <path class="nb-sub" d={paths.sub} />}
+    </g>
+  )}
+</svg>
+
+<style>
+  .nb-logo { height: 2.6rem; width: auto; overflow: visible; }
+  .nb-deck-line { fill: none; stroke-width: 3; }
+  .nb-logo--dark .nb-ink { fill: var(--on-dark); }
+  .nb-logo--dark .nb-deck { fill: var(--glacier); }
+  .nb-logo--dark .nb-deck-line { stroke: var(--glacier); }
+  .nb-logo--dark .nb-node { fill: var(--champagne); }
+  .nb-logo--dark .nb-sub { fill: var(--on-dark-muted); }
+  .nb-logo--light .nb-ink { fill: var(--midnight); }
+  .nb-logo--light .nb-deck { fill: var(--signal); }
+  .nb-logo--light .nb-deck-line { stroke: var(--signal); }
+  .nb-logo--light .nb-node { fill: var(--champagne-deep); }
+  .nb-logo--light .nb-sub { fill: var(--slate); }
+</style>

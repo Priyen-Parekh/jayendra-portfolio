@@ -1,0 +1,79 @@
+---
+/** Candidate career inquiry builder: prepares an email to the career address. */
+import InquiryShell from './InquiryShell.astro';
+import Step from './Step.astro';
+import Field from './Field.astro';
+import Choices from './Choices.astro';
+import { careerAreas, site } from '../../lib/data';
+
+interface Props { id?: string }
+const { id = 'career-inquiry' } = Astro.props;
+const steps = ['About you', 'Experience', 'Next role', 'In your words'];
+const total = steps.length + 1;
+const p = (s: string) => `${id}-${s}`;
+---
+<InquiryShell
+  kind="career"
+  id={id}
+  label="Career inquiry"
+  steps={steps}
+  audience="candidate"
+  email={site.emails.career}
+  openLabel="Prepare Career Inquiry Email"
+  reviewHeading="Review your career inquiry"
+  attachNote=" Please attach your latest resume to the email before sending it to our recruitment team. This website does not upload or store resumes."
+>
+  <Step index={0} total={total} title="Personal information" heading="About you">
+    <Field id={p('name')} name="fullName" label="Full name" required autocomplete="name" />
+    <Field id={p('email')} name="email" label="Email address" type="email" inputmode="email" required autocomplete="email" />
+    <Field
+      id={p('phone')}
+      name="phone"
+      label="Phone number"
+      type="tel"
+      inputmode="tel"
+      autocomplete="tel"
+      pattern="[+()0-9\\s\\-]{7,20}"
+      msgPattern="Enter a phone number using digits, spaces and + only."
+    />
+    <Field id={p('city')} name="currentCity" label="Current city" required autocomplete="address-level2" />
+    <Field id={p('preferred')} name="preferredLocation" label="Preferred job location" required span hint="One or more cities, or 'open to relocation'." />
+  </Step>
+
+  <Step index={1} total={total} title="Professional information" heading="Your experience">
+    <Field id={p('qualification')} name="qualification" label="Highest qualification" required placeholder="e.g. B.Com, B.Tech, MBA" />
+    <Field id={p('current-title')} name="currentTitle" label="Current or most recent job title" hint="Leave blank if you are a fresh graduate." />
+    <Field
+      id={p('experience')}
+      name="totalExperience"
+      label="Total years of experience"
+      type="select"
+      required
+      options={['Fresh graduate', 'Less than 1 year', '1–2 years', '2–5 years', '5–8 years', '8–12 years', 'More than 12 years']}
+    />
+    <Field id={p('industry')} name="industry" label="Industry or field" type="select" options={[...careerAreas.map((a) => a.name), 'Other']} />
+    <Field id={p('skills')} name="skills" label="Key skills" type="textarea" rows={3} span required hint="The skills, tools and areas you know best." />
+  </Step>
+
+  <Step index={2} total={total} title="Career preferences" heading="What you are looking for">
+    <Field id={p('desired')} name="desiredRole" label="Desired job title or role" required />
+    <Field
+      id={p('notice')}
+      name="noticePeriod"
+      label="Notice period"
+      type="select"
+      options={['Available immediately', '15 days', '30 days', '60 days', '90 days', 'Not currently employed']}
+    />
+    <Choices name="employmentType" legend="Preferred employment type" options={['Full-time', 'Part-time', 'Contract', 'Internship', 'Open to options']} span />
+    <Field id={p('availability')} name="availability" label="Availability for interviews" placeholder="e.g. weekdays after 5 pm" />
+    <Field id={p('compensation')} name="compensation" label="Expected compensation" hint="Share a range if you are comfortable doing so." />
+    <Field id={p('linkedin')} name="linkedin" label="LinkedIn profile" type="url" inputmode="url" placeholder="linkedin.com/in/yourname" />
+    <Field id={p('portfolio')} name="portfolio" label="Portfolio or website" type="url" inputmode="url" />
+  </Step>
+
+  <Step index={3} total={total} title="Additional information" heading="In your own words" intro="Optional, but a few lines help our team understand where you want to go next." cols={1}>
+    <Field id={p('summary')} name="summary" label="Professional summary" type="textarea" rows={4} hint="Two or three sentences about your experience and strengths." />
+    <Field id={p('preferences')} name="preferences" label="Career preferences" type="textarea" rows={3} hint="Industries, company types, shifts or travel you prefer or want to avoid." />
+    <Field id={p('additional')} name="additional" label="Additional details" type="textarea" rows={3} />
+  </Step>
+</InquiryShell>

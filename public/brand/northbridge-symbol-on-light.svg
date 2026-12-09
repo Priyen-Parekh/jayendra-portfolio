@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="NorthBridge symbol">
+  <title>NorthBridge</title>
+  
+  <path fill="#081426" d="M12 10h8v44h-8zM44 10h8v44h-8zM12 10h8l32 44h-8z"/>
+  <path fill="none" stroke="#315EFB" stroke-width="3" d="M5 44H10.5M21.6 44H35.1M53.4 44H59"/>
+  <circle cx="5" cy="44" r="4" fill="#315EFB"/><circle cx="59" cy="44" r="4" fill="#A8863F"/>
+</svg>

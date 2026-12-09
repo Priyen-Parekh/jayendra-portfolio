@@ -1,0 +1,25 @@
+{
+  "_help": "Company-wide settings. See docs/CONTENT-GUIDE.md. Leave a value as null when it has not been confirmed: the website hides anything that is null or empty.",
+  "name": "NorthBridge Consultancy",
+  "shortName": "NorthBridge",
+  "url": "https://northbridge.fit",
+  "tagline": "Great connections. Greater futures.",
+  "footerTagline": "Building bridges. Connecting futures.",
+  "description": "NorthBridge Consultancy is a recruitment consultancy that connects organizations with qualified professionals, and professionals with relevant career opportunities.",
+  "emails": {
+    "client": "client@northbridge.fit",
+    "career": "career@northbridge.fit"
+  },
+  "phone": null,
+  "address": null,
+  "serviceAreas": [],
+  "languages": [],
+  "foundingYear": null,
+  "social": [],
+  "legal": {
+    "registeredName": null,
+    "jurisdiction": null,
+    "reviewedByCounsel": false,
+    "lastUpdated": "2026-12-09"
+  }
+}

@@ -1,0 +1,230 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/ui/Icon.astro';
+import { site, absoluteUrl } from '../lib/data';
+
+export interface Crumb { name: string; href: string }
+interface Props {
+  title: string;
+  description: string;
+  /** Path of this page, e.g. "/about". Used for the canonical URL. */
+  path: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  breadcrumbs?: Crumb[];
+  structuredData?: Record<string, unknown>[];
+  /** Hide the mobile Hire Talent / Find a Job bar (used on form pages). */
+  hideActionBar?: boolean;
+  /** Use the plain title without the brand suffix (homepage). */
+  bareTitle?: boolean;
+}
+
+const {
+  title,
+  description,
+  path,
+  ogImage = '/brand/northbridge-social.png',
+  ogType = 'website',
+  noindex = false,
+  breadcrumbs = [],
+  structuredData = [],
+  hideActionBar = false,
+  bareTitle = false,
+} = Astro.props;
+
+const fullTitle = bareTitle ? title : `${title} | ${site.name}`;
+const canonical = absoluteUrl(path);
+const ogUrl = absoluteUrl(ogImage);
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${site.url}/#organization`,
+  name: site.name,
+  alternateName: site.shortName,
+  url: site.url,
+  logo: absoluteUrl('/brand/northbridge-symbol-512.png'),
+  description: site.description,
+  slogan: site.tagline,
+  ...(site.legal.registeredName ? { legalName: site.legal.registeredName } : {}),
+  ...(site.foundingYear ? { foundingDate: String(site.foundingYear) } : {}),
+  ...(site.social.length ? { sameAs: site.social.map((s) => s.url) } : {}),
+  ...(site.phone ? { telephone: site.phone } : {}),
+  ...(site.address ? { address: site.address } : {}),
+  ...(site.serviceAreas.length ? { areaServed: site.serviceAreas } : {}),
+  ...(site.languages.length ? { knowsLanguage: site.languages } : {}),
+  contactPoint: [
+    { '@type': 'ContactPoint', contactType: 'sales', email: site.emails.client, description: 'Hiring requirements and business inquiries' },
+    { '@type': 'ContactPoint', contactType: 'customer support', email: site.emails.career, description: 'Career inquiries and resumes' },
+  ],
+};
+
+const breadcrumbLd = breadcrumbs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ name: 'Home', href: '/' }, ...breadcrumbs].map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: absoluteUrl(c.href),
+      })),
+    }
+  : null;
+
+const ld = [organization, ...(breadcrumbLd ? [breadcrumbLd] : []), ...structuredData];
+const current = path;
+---
+<!doctype html>
+<html lang="en-IN" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#081426" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NorthBridge Consultancy: Great connections. Greater futures." />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+
+    {ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj).replace(/</g, '\\u003c')} />)}
+    <noscript><style>[role="tablist"]{display:none!important}[data-panel][hidden]{display:block!important}[data-panel]{margin-bottom:2rem}</style></noscript>
+    <slot name="head" />
+  </head>
+  <body class:list={{ 'has-action-bar': !hideActionBar }}>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Header current={current} />
+    <main id="main" tabindex="-1">
+      {breadcrumbs.length > 0 && (
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <div class="wrap">
+            <ol>
+              <li><a href="/">Home</a></li>
+              {breadcrumbs.map((c, i) => (
+                <li>
+                  {i === breadcrumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.href}>{c.name}</a>}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </nav>
+      )}
+      <slot />
+    </main>
+    <Footer />
+
+    {!hideActionBar && (
+      <nav class="action-bar" aria-label="Quick actions" data-action-bar>
+        <a class="action-bar-link action-bar-link--employer" href="/hire-talent">
+          <Icon name="building" size={20} /> Hire Talent
+        </a>
+        <a class="action-bar-link action-bar-link--candidate" href="/careers">
+          <Icon name="compass" size={20} /> Find a Job
+        </a>
+      </nav>
+    )}
+
+    <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>
+
+<style>
+  main:focus { outline: none; }
+  .breadcrumbs {
+    background: var(--midnight);
+    color: var(--on-dark-muted);
+    font-size: 0.86rem;
+    padding-top: 0.75rem;
+  }
+  .breadcrumbs ol { display: flex; flex-wrap: wrap; list-style: none; gap: 0.25rem 0; }
+  .breadcrumbs li { display: inline-flex; align-items: center; }
+  .breadcrumbs li + li::before {
+    content: '';
+    width: 0.9rem;
+    height: 1px;
+    margin: 0 0.55rem;
+    background: currentColor;
+    opacity: 0.5;
+  }
+  .breadcrumbs a { text-decoration: none; font-weight: 600; color: var(--on-dark-muted); }
+  .breadcrumbs a:hover { color: var(--on-dark); text-decoration: underline; }
+  .breadcrumbs [aria-current] { color: var(--on-dark); font-weight: 600; }
+
+  .action-bar { display: none; }
+  @media (max-width: 760px) {
+    body.has-action-bar { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
+    .action-bar {
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 90;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+      background: color-mix(in srgb, var(--midnight) 94%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--ocean-line);
+      transition: transform 0.3s var(--ease-out);
+    }
+    .action-bar[data-hidden] { transform: translateY(110%); }
+    .action-bar-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 3rem;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .action-bar-link--employer { background: var(--signal); color: #fff; }
+    .action-bar-link--candidate { background: var(--glacier); color: var(--midnight); }
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 1.25rem;
+    z-index: 150;
+    max-width: min(92vw, 30rem);
+    padding: 0.8rem 1.1rem;
+    border-radius: 12px;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: 0 20px 40px -12px rgba(3, 10, 22, 0.5);
+    transform: translateX(-50%);
+  }
+  @media (max-width: 760px) {
+    body.has-action-bar .toast { bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
+  }
+</style>

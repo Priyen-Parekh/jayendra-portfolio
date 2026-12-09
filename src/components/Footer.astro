@@ -1,0 +1,174 @@
+---
+import Logo from './ui/Logo.astro';
+import Icon from './ui/Icon.astro';
+import EmailLine from './ui/EmailLine.astro';
+import { site } from '../lib/data';
+
+const year = new Date().getFullYear();
+const columns = [
+  {
+    title: 'Employers',
+    links: [
+      { label: 'Hire talent', href: '/hire-talent' },
+      { label: 'Recruitment services', href: '/services' },
+      { label: 'Industries', href: '/industries' },
+      { label: 'Hiring inquiry', href: '/hire-talent#brief' },
+      { label: 'For employers', href: '/employers' },
+    ],
+  },
+  {
+    title: 'Candidates',
+    links: [
+      { label: 'Career opportunities', href: '/careers' },
+      { label: 'Email your resume', href: '/submit-resume' },
+      { label: 'Career resources', href: '/insights#for-candidates' },
+      { label: 'Candidate FAQs', href: '/faq#candidates' },
+      { label: 'For candidates', href: '/candidates' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About us', href: '/about' },
+      { label: 'Recruitment process', href: '/process' },
+      { label: 'Insights', href: '/insights' },
+      { label: 'Contact', href: '/contact' },
+      { label: 'Privacy policy', href: '/privacy-policy' },
+      { label: 'Terms and conditions', href: '/terms' },
+    ],
+  },
+];
+---
+<footer class="site-footer band--dark" id="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <Logo variant="full" tone="dark" />
+        <p class="footer-tagline">{site.footerTagline}</p>
+        <p class="footer-desc">{site.description}</p>
+      </div>
+      <div class="footer-contact">
+        <div class="footer-mail footer-mail--employer">
+          <p>Hiring requirements and business inquiries</p>
+          <EmailLine email={site.emails.client} />
+        </div>
+        <div class="footer-mail footer-mail--candidate">
+          <p>Resumes and career inquiries</p>
+          <EmailLine email={site.emails.career} />
+        </div>
+        {(site.phone || site.address) && (
+          <div class="footer-other">
+            {site.phone && <p><a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a></p>}
+            {site.address && <address>{site.address}</address>}
+          </div>
+        )}
+      </div>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer">
+      {columns.map((c) => (
+        <div class="footer-col">
+          <h2 class="footer-col-title">{c.title}</h2>
+          <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+      ))}
+      {site.social.length > 0 && (
+        <div class="footer-col">
+          <h2 class="footer-col-title">Follow</h2>
+          <ul>{site.social.map((s) => <li><a href={s.url} rel="noopener noreferrer me" target="_blank">{s.name}<span class="visually-hidden"> (opens in a new tab)</span></a></li>)}</ul>
+        </div>
+      )}
+    </nav>
+
+    <div class="footer-bottom">
+      <p>© <span data-year>{year}</span> {site.legal.registeredName ?? site.name}. All rights reserved.</p>
+      <a class="to-top" href="#top" data-to-top>
+        Back to top <Icon name="up" size={18} />
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding: var(--space-2xl) 0 2rem; border-top: 1px solid var(--ocean-line); }
+  .footer-top {
+    display: grid;
+    gap: var(--space-xl);
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--ocean-line);
+  }
+  .footer-brand :global(.nb-logo) { height: 3rem; }
+  .footer-tagline {
+    margin: 1.5rem 0 0.75rem;
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    max-width: 18ch;
+  }
+  .footer-desc { color: var(--on-dark-muted); max-width: 46ch; }
+  .footer-contact { display: grid; gap: 1.5rem; align-content: end; }
+  .footer-mail { padding-left: 1.1rem; border-left: 2px solid var(--signal); }
+  .footer-mail--candidate { border-left-color: var(--glacier); }
+  .footer-mail p { margin: 0 0 0.35rem; color: var(--on-dark-muted); font-size: 0.92rem; }
+  .footer-mail :global(.email-line a) { font-size: var(--step-2); }
+  .footer-other { display: grid; gap: 0.35rem; color: var(--on-dark-muted); font-style: normal; }
+  .footer-other p, .footer-other address { margin: 0; font-style: normal; }
+  .footer-other a { color: var(--on-dark); }
+
+  .footer-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+    padding-block: var(--space-xl);
+  }
+  .footer-col-title {
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--on-dark-muted);
+    margin-bottom: 0.9rem;
+  }
+  .footer-col ul { list-style: none; display: grid; gap: 0.15rem; }
+  .footer-col a {
+    display: inline-block;
+    padding: 0.3rem 0;
+    text-decoration: none;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--on-dark) 90%, transparent);
+  }
+  .footer-col a:hover { color: #fff; text-decoration: underline; }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--ocean-line);
+    font-size: 0.88rem;
+    color: var(--on-dark-muted);
+  }
+  .footer-bottom p { margin: 0; }
+  .to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 1px solid var(--ocean-line);
+    border-radius: 999px;
+    color: var(--on-dark);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .to-top:hover { border-color: var(--on-dark-muted); }
+
+  @media (min-width: 860px) {
+    .footer-top { grid-template-columns: 1.2fr 1fr; }
+    .footer-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+/**
+ * Careers on the homepage: live vacancies if jobs.json has any, otherwise
+ * the no-vacancy message. Career areas are shown either way.
+ */
+import JobCard from '../careers/JobCard.astro';
+import NoVacancies from '../careers/NoVacancies.astro';
+import { careerAreas, jobs } from '../../lib/data';
+const latest = jobs.slice(0, 3);
+---
+<section class="band band--mist careers-band" aria-labelledby="careers-title">
+  <div class="wrap careers-grid">
+    <div class="careers-copy">
+      <div class="section-head section-head--stack">
+        <h2 id="careers-title">Your next chapter starts with a conversation.</h2>
+        <p class="lede">We recruit across functions and experience levels, from first roles to management. Here are the areas we work in most.</p>
+      </div>
+      {latest.length > 0 ? (
+        <div class="careers-jobs" data-jobs>
+          {latest.map((job) => <JobCard job={job} />)}
+          <a class="link link--candidate" href="/careers">See all openings</a>
+        </div>
+      ) : (
+        <NoVacancies />
+      )}
+    </div>
+
+    <div class="areas">
+      <h3 class="areas-title">Career areas</h3>
+      <ul class="areas-list" role="list">
+        {careerAreas.map((a) => (
+          <li>
+            <span class="area-name">{a.name}</span>
+            <span class="area-text">{a.examples.join(', ')}</span>
+          </li>
+        ))}
+      </ul>
+      <a class="link link--candidate" href="/careers">How we work with candidates</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .careers-grid { display: grid; gap: var(--space-xl); }
+  .careers-copy { display: grid; gap: 1.5rem; align-content: start; }
+  .careers-copy .section-head { margin-bottom: 0; }
+  .careers-jobs { display: grid; gap: 1rem; }
+  .areas { display: grid; gap: 1.25rem; align-content: start; }
+  .areas-title { font-size: var(--step-1); }
+  .areas-list { list-style: none; border-top: 1px solid var(--line); }
+  .areas-list li {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .area-name { font-family: var(--font-display); font-weight: 600; font-size: var(--step-1); letter-spacing: -0.015em; }
+  .area-text { color: var(--slate); font-size: 0.95rem; }
+  @media (min-width: 640px) {
+    .areas-list li { grid-template-columns: 11rem 1fr; align-items: baseline; gap: 1rem; }
+  }
+  @media (min-width: 1100px) {
+    .careers-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(3rem, 6vw, 6rem); }
+  }
+</style>
