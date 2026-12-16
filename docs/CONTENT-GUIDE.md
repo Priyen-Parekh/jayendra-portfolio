@@ -52,6 +52,8 @@ The `.json` files are lists and records:
 - **`social`**: a list of profiles, e.g. `[{ "name": "LinkedIn", "url": "https://www.linkedin.com/company/…" }]`. A
   "Follow" column appears in the footer when the list is not empty. Add only accounts that belong to NorthBridge.
 - **`foundingYear`**, **`serviceAreas`** (e.g. `["Mumbai", "Pune"]`) and **`languages`** are used only in search-engine data.
+- **`googleTagId`**: the Google tag container used for Google Ads (`GTM-TJ8PGTB9`). It loads on every page of the built site, but
+  not in local development. Set it to `null` to remove the tag, and update the privacy policy at the same time.
 - **`legal.registeredName`**: the registered company name. When set, it is used in the copyright line.
 - **`legal.reviewedByCounsel`**: set to `true` once a lawyer has reviewed the privacy policy and terms. This removes the
   "draft" notice on those pages. Update **`legal.lastUpdated`** whenever you change either page.

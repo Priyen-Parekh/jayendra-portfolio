@@ -77,10 +77,24 @@ const breadcrumbLd = breadcrumbs.length
 
 const ld = [organization, ...(breadcrumbLd ? [breadcrumbLd] : []), ...structuredData];
 const current = path;
+
+// Only in production builds, so local development never reaches Google Ads.
+const googleTagId = import.meta.env.PROD ? site.googleTagId : null;
 ---
 <!doctype html>
 <html lang="en-IN" id="top">
   <head>
+    {googleTagId && (
+      <Fragment>
+        {/* Google tag. If the inline script changes, update its sha256 in vercel.json (npm run test:links checks it). */}
+        <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${googleTagId}`}></script>
+        <script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+      </Fragment>
+    )}
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>

@@ -45,6 +45,7 @@ const SiteSchema = z.object({
   languages: z.array(z.string()),
   foundingYear: z.number().int().nullable(),
   social: z.array(z.object({ name: z.string(), url: z.url() })),
+  googleTagId: z.string().regex(/^(GTM|GT|G|AW)-[A-Z0-9]+$/).nullable(),
   legal: z.object({
     registeredName: z.string().nullable(),
     jurisdiction: z.string().nullable(),

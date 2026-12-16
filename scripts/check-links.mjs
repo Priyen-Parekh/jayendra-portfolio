@@ -1,8 +1,10 @@
 /**
  * Checks the built site (run `npm run build` first): every internal link and
  * asset reference in dist/*.html must resolve to a built file, and every
- * in-page #anchor must exist on its target page. Run with: npm run test:links
+ * in-page #anchor must exist on its target page. Inline scripts must be allowed
+ * by the Content-Security-Policy in vercel.json. Run with: npm run test:links
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -31,11 +33,17 @@ const idsOf = (file) => {
   return ids.get(file);
 };
 
+const csp = fs.readFileSync('vercel.json', 'utf8');
 const problems = [];
 let checked = 0;
 for (const page of pages) {
   const html = fs.readFileSync(page, 'utf8');
   const rel = '/' + path.relative(dist, page).replace(/\.html$/, '').replace(/index$/, '');
+  for (const [, attrs, code] of html.matchAll(/<script(?![^>]*\ssrc=)([^>]*)>([\s\S]*?)<\/script>/g)) {
+    if (attrs.includes('application/ld+json')) continue;
+    const hash = `'sha256-${crypto.createHash('sha256').update(code).digest('base64')}'`;
+    if (!csp.includes(hash)) problems.push(`${rel}: inline script is blocked by the Content-Security-Policy; add ${hash} to script-src in vercel.json`);
+  }
   for (const m of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
     const raw = m[1].replace(/&amp;/g, '&');
     if (/^(mailto:|tel:|https?:|data:)/.test(raw)) {

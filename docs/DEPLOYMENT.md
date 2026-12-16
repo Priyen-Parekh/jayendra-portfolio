@@ -110,13 +110,17 @@ the property from Search Console.
 
 ## 6. Security headers and HSTS
 
-`vercel.json` sends a strict Content-Security-Policy (only the site's own scripts, styles, fonts and images),
+`vercel.json` sends a strict Content-Security-Policy (only the site's own files, plus the Google domains its Google Ads tag needs),
 `X-Frame-Options: DENY`, `nosniff`, a privacy-friendly referrer policy, a permissions policy that disables camera,
 microphone and location, and HSTS for one year.
 
 HSTS deliberately **does not** include subdomains or preload, so a subdomain that still runs over plain HTTP (for
 example on an email or hosting provider) is not broken. Once every subdomain is confirmed to support HTTPS you can
 add `includeSubDomains`.
+
+The Google tag's short inline script is allowed by its `sha256` value in `script-src`. If you edit that script in
+`src/layouts/BaseLayout.astro`, the value must change too. `npm run test:links` fails and prints the new value if they differ.
+Google's country domains must be listed one by one; `google.com` and `google.co.in` are included.
 
 If you later add analytics, a chat widget, embedded video or a form service, its domains must be added to the
 Content-Security-Policy in `vercel.json`, or the browser will block it. Update the privacy policy at the same time.

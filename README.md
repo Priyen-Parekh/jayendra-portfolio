@@ -106,5 +106,6 @@ These were made deliberately and are easy to change. Please review them before l
   reviewed by a lawyer. A notice says so until `legal.reviewedByCounsel` is set to `true`.
 - **Photography.** The site uses original architectural line illustrations instead of stock photos. See the brand guide
   for how to add licensed photography later.
-- **Analytics.** None are installed. If you add analytics, choose a cookieless tool, update the privacy policy and the
-  Content Security Policy in `vercel.json`.
+- **Google Ads tag.** Every page loads the Google tag `GTM-TJ8PGTB9` (`googleTagId` in `site.json`). It sets advertising
+  cookies, which the privacy policy describes. There is no cookie consent banner; add one before advertising in places that
+  require consent, such as the EU and UK. No separate analytics are installed.
