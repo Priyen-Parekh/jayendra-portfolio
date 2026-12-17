@@ -54,6 +54,10 @@ The `.json` files are lists and records:
 - **`foundingYear`**, **`serviceAreas`** (e.g. `["Mumbai", "Pune"]`) and **`languages`** are used only in search-engine data.
 - **`googleTagId`**: the Google tag container used for Google Ads (`GTM-TJ8PGTB9`). It loads on every page of the built site, but
   not in local development. Set it to `null` to remove the tag, and update the privacy policy at the same time.
+- **`googleAdsConversions`**: the `send_to` values of two Google Ads conversion actions, e.g. `"AW-123456789/AbC-dEf"`.
+  `employer` is reported when a visitor finishes a form addressed to the client team and opens or copies the email;
+  `candidate` does the same for the career team. Each counts once per page view. The site cannot tell whether the email is
+  then sent. Leave as `null` to report nothing.
 - **`legal.registeredName`**: the registered company name. When set, it is used in the copyright line.
 - **`legal.reviewedByCounsel`**: set to `true` once a lawyer has reviewed the privacy policy and terms. This removes the
   "draft" notice on those pages. Update **`legal.lastUpdated`** whenever you change either page.

@@ -5,6 +5,7 @@
  * only in the page until the visitor opens the prepared email in their own
  * email application, or copies it. Reloading the page clears everything.
  */
+import { reportInquiry } from './ads';
 import { copyText, toast } from './clipboard';
 import {
   type Draft,
@@ -242,6 +243,7 @@ function initForm(form: HTMLFormElement) {
       return;
     }
     if (target.closest('[data-open]') && draft) {
+      reportInquiry(draft.to);
       const long = isTooLong(draft);
       if (long) {
         const ok = await copyText(draft.body);
@@ -263,6 +265,7 @@ function initForm(form: HTMLFormElement) {
     }
     if (target.closest('[data-copy-draft]') && draft) {
       const ok = await copyText(plainText(draft));
+      if (ok) reportInquiry(draft.to);
       toast(ok ? 'Email content copied. Paste it into a new email to send it.' : 'Copying is not available here. Select the text in the preview and copy it manually.', 4500);
       const details = form.querySelector<HTMLDetailsElement>('[data-preview-wrap]');
       if (!ok && details) details.open = true;

@@ -107,5 +107,7 @@ These were made deliberately and are easy to change. Please review them before l
 - **Photography.** The site uses original architectural line illustrations instead of stock photos. See the brand guide
   for how to add licensed photography later.
 - **Google Ads tag.** Every page loads the Google tag `GTM-TJ8PGTB9` (`googleTagId` in `site.json`). It sets advertising
-  cookies, which the privacy policy describes. There is no cookie consent banner; add one before advertising in places that
-  require consent, such as the EU and UK. No separate analytics are installed.
+  cookies, which the privacy policy describes, and is set up not to collect what visitors type. Finished inquiries are
+  reported to the Google Ads conversions "Employer enquiry" and "Candidate enquiry" (`googleAdsConversions` in
+  `site.json`). There is no cookie consent banner; add one before advertising in places that require consent, such as
+  the EU and UK. No separate analytics are installed.

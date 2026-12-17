@@ -31,6 +31,7 @@ const qa = z.object({ q: z.string().min(1), a: z.string().min(1) });
 const titled = z.object({ title: z.string().min(1), text: z.string().min(1) });
 
 /* ---------- Site ---------- */
+const conversion = z.string().regex(/^AW-\d+\/[\w-]+$/, 'Use the send_to value from Google Ads, such as AW-123456789/AbC-dEf').nullable();
 const SiteSchema = z.object({
   name: z.string(),
   shortName: z.string(),
@@ -46,6 +47,7 @@ const SiteSchema = z.object({
   foundingYear: z.number().int().nullable(),
   social: z.array(z.object({ name: z.string(), url: z.url() })),
   googleTagId: z.string().regex(/^(GTM|GT|G|AW)-[A-Z0-9]+$/).nullable(),
+  googleAdsConversions: z.object({ employer: conversion, candidate: conversion }),
   legal: z.object({
     registeredName: z.string().nullable(),
     jurisdiction: z.string().nullable(),

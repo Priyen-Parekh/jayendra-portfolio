@@ -86,11 +86,16 @@ const googleTagId = import.meta.env.PROD ? site.googleTagId : null;
   <head>
     {googleTagId && (
       <Fragment>
-        {/* Google tag. If the inline script changes, update its sha256 in vercel.json (npm run test:links checks it). */}
+        {/*
+          Google tag. The empty user_data stops the tag from detecting and sending what visitors type in the forms, even if
+          that is switched on in Google Ads. The privacy policy relies on it, so keep it before the 'js' line.
+          If the inline script changes, update its sha256 in vercel.json (npm run test:links checks it).
+        */}
         <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${googleTagId}`}></script>
         <script is:inline>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('set', 'user_data', {});
   gtag('js', new Date());
 </script>
       </Fragment>

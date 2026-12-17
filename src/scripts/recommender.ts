@@ -3,6 +3,7 @@
  * stored or sent. Suggestions only ever name services that are published
  * in services.json (passed in through data-services).
  */
+import { reportInquiry } from './ads';
 import { copyText } from './clipboard';
 import { isTooLong, mailtoUrl, openDraft, plainText, recommendationDraft, address } from './email';
 
@@ -115,6 +116,7 @@ function init(form: HTMLFormElement) {
 
   root.querySelector('[data-rec-email]')?.addEventListener('click', async () => {
     if (!lastDraft) return;
+    reportInquiry(lastDraft.to);
     if (isTooLong(lastDraft)) {
       const ok = await copyText(lastDraft.body);
       openDraft(lastDraft, { bodyOverride: '[Paste the requirements you copied from northbridge.fit here.]' });
@@ -130,6 +132,7 @@ function init(form: HTMLFormElement) {
   root.querySelector('[data-rec-copy]')?.addEventListener('click', async () => {
     if (!lastDraft) return;
     const ok = await copyText(plainText(lastDraft));
+    if (ok) reportInquiry(lastDraft.to);
     status.textContent = ok
       ? `Email content copied. Paste it into a new email to ${address('client')}.`
       : `Copying is not available in this browser. Email ${address('client')} directly with your requirements.`;

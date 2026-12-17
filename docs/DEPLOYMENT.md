@@ -120,6 +120,9 @@ add `includeSubDomains`.
 
 The Google tag's short inline script is allowed by its `sha256` value in `script-src`. If you edit that script in
 `src/layouts/BaseLayout.astro`, the value must change too. `npm run test:links` fails and prints the new value if they differ.
+That script also sends Google an empty `user_data` value. This stops the tag from picking up email addresses typed in the
+forms, which Google Ads can switch on from its own settings ("enhanced conversions"). The privacy policy depends on it.
+
 Google's country domains must be listed one by one; `google.com` and `google.co.in` are included.
 
 If you later add analytics, a chat widget, embedded video or a form service, its domains must be added to the
